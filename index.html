@@ -20,12 +20,9 @@
             --label-color: #5f6368;
             --footer-text: #70757a;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html, body { max-width: 100vw; overflow-x: hidden; font-family: 'Arial', sans-serif; background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; }
-        
         body.modal-open { overflow: hidden !important; }
-
         .global-loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
         .global-loader.active { opacity: 1; visibility: visible; }
         .loader-logo-wrapper { position: relative; width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; }
@@ -33,37 +30,30 @@
         .loader-logo-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 20px rgba(228, 0, 124, 0.25); animation: logoPulse 1.8s ease-in-out infinite; }
         .loader-text { font-size: 15px; font-weight: bold; color: var(--text-color); letter-spacing: 0.5px; display: flex; align-items: center; }
         .loading-dots::after { content: ''; animation: dots 1.5s steps(4, end) infinite; }
-
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes logoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
         @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
-
         .login-wrapper { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; background-color: var(--pink-transparent-50); }
         .login-card { background: var(--card-bg); padding: 30px 25px 20px 25px; border-radius: 20px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; }
         .logo-container { display: inline-block; background-color: var(--mexican-pink); color: white; font-weight: bold; font-size: 26px; padding: 10px 18px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.3); letter-spacing: 1px; align-self: center; }
         h1 { font-size: 20px; color: #111; margin-bottom: 5px; font-weight: 700; }
         .subtitle { font-size: 11px; color: var(--mexican-pink); font-weight: bold; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase; }
-
         .status-badge { background-color: var(--success-bg); color: var(--success-color); padding: 8px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 25px; width: 100%; }
         .form-group { margin-bottom: 18px; text-align: left; }
         label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: bold; color: var(--label-color); letter-spacing: 0.5px; }
         input, select { width: 100%; padding: 12px 14px; border: 1px solid #dadce0; border-radius: 10px; font-size: 14px; outline: none; background-color: #fff; color: var(--text-color); }
         input:focus, select:focus { border-color: var(--mexican-pink); box-shadow: 0 0 0 2px rgba(228, 0, 124, 0.2); }
         button.btn-primary { width: 100%; padding: 14px; background-color: var(--mexican-pink); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
-
         .mensaje { margin-top: 15px; text-align: center; font-size: 13px; font-weight: bold; }
         .error { color: var(--error-color); }
         .success { color: var(--success-color); }
-
         .login-footer { margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; font-size: 11px; color: var(--footer-text); line-height: 1.5; }
         .login-footer .author-highlight { color: var(--mexican-pink); font-weight: bold; }
-
         #dashboard { display: none; width: 100%; min-height: 100vh; flex-direction: column; flex-grow: 1; }
         .header-bar { background-color: var(--mexican-pink); height: 65px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); position: sticky; top: 0; z-index: 100; }
         .header-left { display: flex; align-items: center; gap: 15px; z-index: 105; }
         .menu-btn { background: none; border: none; color: white; font-size: 26px; cursor: pointer; padding: 5px; }
         .header-title { color: white; font-size: 18px; font-weight: bold; }
-
         .profile-container { position: relative; z-index: 1100; }
         .profile-btn { width: 44px; height: 44px; border-radius: 50%; background-color: white; border: 2px solid rgba(255, 255, 255, 0.9); cursor: pointer; overflow: hidden; padding: 0; }
         .profile-btn img { width: 100%; height: 100%; object-fit: cover; }
@@ -72,59 +62,39 @@
         .profile-dropdown h3 { font-size: 15px; color: #111; margin-bottom: 4px; border-bottom: 2px solid var(--mexican-pink); padding-bottom: 8px; }
         .profile-info-item { font-size: 13px; margin: 10px 0; color: var(--label-color); }
         .profile-info-item span { font-weight: bold; color: var(--text-color); display: block; }
-
         .badge-rango { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; margin-top: 5px; }
         .badge-admin { background-color: #e6f4ea; color: #137333; }
         .badge-user { background-color: #f1f3f4; color: #5f6368; }
-
         .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background-color: #ffffff; box-shadow: 5px 0 20px rgba(0, 0, 0, 0.2); transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1100; display: flex; flex-direction: column; }
         .sidebar.active { left: 0; }
         .sidebar-header { background-color: var(--mexican-pink); padding: 20px 15px; display: flex; align-items: center; gap: 12px; color: white; }
         .sidebar-header .logo-container { margin-bottom: 0; font-size: 18px; padding: 8px 12px; background-color: white; color: var(--mexican-pink); box-shadow: none; }
         .sidebar-header-text { font-size: 13px; font-weight: bold; line-height: 1.3; }
-
         .menu-list { list-style: none; padding: 10px 0; overflow-y: auto; flex-grow: 1; }
         .menu-item { padding: 14px 20px 14px 24px; font-size: 14px; font-weight: 600; color: var(--text-color); cursor: pointer; margin: 2px 10px; border-radius: 10px; transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between; }
         .menu-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); }
         .menu-item.selected { background-color: var(--mexican-pink); color: #ffffff; font-weight: bold; }
         .arrow-indicator { font-size: 11px; transition: transform 0.3s ease; }
         .menu-item.open .arrow-indicator { transform: rotate(90deg); }
-
         .submenu-list { list-style: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background-color: #f9f9f9; margin: 0 10px; border-radius: 8px; }
         .submenu-list.open { max-height: 180px; }
         .submenu-item { padding: 11px 15px 11px 36px; font-size: 13px; font-weight: 600; color: var(--label-color); cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
         .submenu-item:hover { color: var(--mexican-pink); background-color: rgba(228, 0, 124, 0.08); }
         .submenu-item.active { color: var(--mexican-pink); font-weight: bold; background-color: rgba(228, 0, 124, 0.12); }
-
-        .ticker-container { 
-            background: linear-gradient(90deg, #fff0f5 0%, #ffe4ee 100%); 
-            border-bottom: 2px solid rgba(228, 0, 124, 0.15); 
-            height: 38px; 
-            line-height: 38px; 
-            overflow: hidden; 
-            white-space: nowrap; 
-            position: sticky; 
-            top: 65px; 
-            z-index: 90; 
-            margin-bottom: 15px; 
-            width: 100%; 
-        }
+        .ticker-container { background: linear-gradient(90deg, #fff0f5 0%, #ffe4ee 100%); border-bottom: 2px solid rgba(228, 0, 124, 0.15); height: 38px; line-height: 38px; overflow: hidden; white-space: nowrap; position: sticky; top: 65px; z-index: 90; margin-bottom: 15px; width: 100%; }
         .ticker-track { display: inline-block; white-space: nowrap; will-change: transform; }
         .ticker-item { display: inline-flex; align-items: center; gap: 10px; margin-right: 60px; font-size: 13px; }
         .ticker-stars { font-size: 12px; }
         .ticker-comment { font-style: italic; }
         .ticker-client { font-weight: bold; color: var(--mexican-pink); }
         @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
         .main-content { padding: 15px 15px 25px 15px; max-width: 1000px; margin: 0 auto; flex-grow: 1; width: 100%; display: flex; flex-direction: column; overflow-x: hidden; }
         .content-card { background: #ffffff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); margin-bottom: 20px; width: 100%; }
         .section-pane { display: none; flex-grow: 1; width: 100%; }
         .section-pane.active { display: block; }
         .btn-logout { background-color: #c5221f; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
-
         .report-subpane { display: none; width: 100%; }
         .report-subpane.active { display: block; }
-
         .upload-bar-compact { background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%); border: 2px dashed rgba(228, 0, 124, 0.4); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; width: 100%; }
         .upload-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex-grow: 1; }
         .upload-icon { font-size: 26px; flex-shrink: 0; }
@@ -132,81 +102,44 @@
         .upload-text-title { font-size: 13px; font-weight: bold; color: var(--text-color); white-space: normal; word-break: break-word; }
         .upload-text-sub { font-size: 11px; color: var(--label-color); white-space: normal; word-break: break-word; line-height: 1.3; }
         .btn-upload-trigger { background-color: var(--mexican-pink); color: white; border: none; padding: 9px 16px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 8px rgba(228, 0, 124, 0.25); }
-
         .preview-tabs { display: flex; gap: 10px; margin-bottom: 12px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
         .tab-btn { background: #f1f3f4; color: var(--label-color); border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .tab-btn.active { background: var(--mexican-pink); color: white; box-shadow: 0 2px 8px rgba(228,0,124,0.25); }
-
         .negados-header-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; width: 100%; }
         .negados-title { font-size: 15px; font-weight: bold; color: #111; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
         .negados-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
         .btn-action-limpiar { background-color: #5f6368; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-action-editar { background-color: #f29900; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-action-escanear { background-color: #1a73e8; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-action-confirmar { background-color: #137333; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(19, 115, 51, 0.25); }
-
         .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: 600; color: var(--label-color); background-color: #fff; width: auto; max-width: 100%; }
-
         .negados-table-container { max-height: 580px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; padding: 8px; width: 100%; }
         .negados-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-
         .negado-card-item { background: white; border-radius: 12px; padding: 12px; border: 1px solid #e5e5e5; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); width: 100%; }
         .negado-card-top { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
-        
-        .negado-img-wrapper { 
-            position: relative; 
-            width: 55px !important; 
-            height: 55px !important; 
-            min-width: 55px !important;
-            min-height: 55px !important;
-            flex-shrink: 0 !important; 
-            background-color: #f1f3f4;
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #ddd;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
+        .negado-img-wrapper { position: relative; width: 55px !important; height: 55px !important; min-width: 55px !important; min-height: 55px !important; flex-shrink: 0 !important; background-color: #f1f3f4; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; cursor: pointer; transition: transform 0.2s; }
         .negado-img-wrapper:hover { transform: scale(1.05); border-color: var(--mexican-pink); }
-        
-        .negado-img-thumb { 
-            width: 100% !important; 
-            height: 100% !important; 
-            object-fit: cover !important; 
-            background-color: #ffffff; 
-            display: block !important; 
-        }
-
+        .negado-img-thumb { width: 100% !important; height: 100% !important; object-fit: cover !important; background-color: #ffffff; display: block !important; }
         .image-zoom-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 20000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s ease; backdrop-filter: blur(5px); }
         .image-zoom-modal.active { opacity: 1; visibility: visible; }
         .zoom-modal-content { position: relative; max-width: 90%; max-height: 80vh; display: flex; justify-content: center; align-items: center; }
         .zoom-modal-img { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); transition: transform 0.3s ease; cursor: zoom-in; }
         .zoom-close-btn { position: absolute; top: -45px; right: 0; background: #c5221f; color: white; border: none; font-size: 16px; font-weight: bold; padding: 8px 16px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         .zoom-hint { color: #fff; font-size: 12px; margin-top: 15px; letter-spacing: 0.5px; opacity: 0.8; text-align: center; }
-
         .negado-details { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0; }
         .negado-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; flex-wrap: wrap; }
         .negado-sku { font-size: 11px; font-weight: bold; color: var(--label-color); letter-spacing: 0.5px; }
         .negado-desc { font-size: 13px; font-weight: bold; color: var(--text-color); word-break: break-word; line-height: 1.35; width: 100%; }
-
         .input-edit-sku { font-size: 11px; font-weight: bold; padding: 2px 4px; border: 1px solid var(--mexican-pink); border-radius: 4px; width: 110px; }
         .input-edit-desc { font-size: 13px; font-weight: bold; padding: 4px; border: 1px solid var(--mexican-pink); border-radius: 4px; width: 100%; }
         .input-edit-cant { font-size: 12px; font-weight: bold; padding: 4px; border: 1px solid var(--mexican-pink); border-radius: 6px; width: 60px; text-align: center; }
-        
         .input-edit-depto { font-size: 10px; font-weight: bold; padding: 3px 4px; border: 1px solid var(--mexican-pink); border-radius: 6px; background: #fff; color: var(--mexican-pink); width: 100%; max-width: 125px; outline: none; }
-
         .negado-depto-badge { background-color: rgba(228, 0, 124, 0.1); color: var(--mexican-pink); padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: bold; white-space: nowrap; flex-shrink: 0; align-self: flex-start; }
         .negado-card-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed #eee; padding-top: 8px; width: 100%; }
         .negado-inv-badge { background-color: #f1f3f4; color: #3c4043; padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
         .negado-inv-dot { width: 6px; height: 6px; border-radius: 50%; background-color: #34a853; }
-
         .btn-regresar-pendiente { background-color: #1a73e8; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(26,115,232,0.25); flex-shrink: 0; transition: transform 0.2s; }
         .btn-regresar-pendiente:hover { transform: scale(1.08); }
-
         .folder-card-item { background: #ffffff; border: 1px solid #e0e0e0; border-left: 4px solid var(--mexican-pink); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,0.03); gap: 10px; }
         .folder-card-item:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(228,0,124,0.12); }
         .folder-info { display: flex; flex-direction: column; gap: 2px; cursor: pointer; flex-grow: 1; }
@@ -214,53 +147,41 @@
         .folder-sub { font-size: 10px; color: var(--label-color); font-weight: 600; }
         .folder-badge-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .folder-badge { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 10px; }
-
         .folder-checkbox { width: 18px; height: 18px; accent-color: var(--mexican-pink); cursor: pointer; flex-shrink: 0; display: none; }
         .folder-checkbox.active { display: inline-block; }
-
         .btn-global-delete-admin { background-color: #c5221f; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(197,34,31,0.25); }
         .btn-global-delete-admin:hover { background-color: #a51a17; }
-
         .reason-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 10500; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .reason-modal.active { opacity: 1; visibility: visible; }
         .reason-modal-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 380px; text-align: center; }
         .reason-btn { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: 1px solid #dadce0; font-weight: bold; cursor: pointer; font-size: 11px; background: #f8f9fa; color: var(--text-color); transition: 0.2s; text-align: left; display: flex; align-items: center; gap: 8px; }
         .reason-btn:hover { background: var(--pink-transparent-30); border-color: var(--mexican-pink); color: var(--mexican-pink); }
-
         .scanner-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .scanner-modal.active { opacity: 1; visibility: visible; }
         .scanner-box { background: white; padding: 20px; border-radius: 16px; width: 92%; max-width: 420px; text-align: center; }
         #reader { width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 15px; }
         .scan-status-indicator { font-size: 13px; font-weight: bold; color: #137333; background: #e6f4ea; padding: 6px 10px; border-radius: 8px; margin-bottom: 12px; display: none; }
-
         .autocomplete-container { position: relative; width: 100%; margin-bottom: 12px; text-align: left; }
         .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; max-height: 150px; overflow-y: auto; background: white; border: 1px solid #dadce0; border-radius: 8px; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: none; }
         .autocomplete-item { padding: 10px; font-size: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: var(--text-color); }
         .autocomplete-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-weight: bold; }
-
-        .btn-report-error { background: #ffebee; color: #c5221f; border: 1px solid #ffcdd2; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s; flex-shrink: 0; }
-        .btn-report-error:hover { transform: scale(1.1); background: #ffcdd2; }
         .action-select-opcion { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: bold; color: var(--text-color); background-color: #f8f9fa; margin-top: 6px; }
-
         .metrics-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; margin-bottom: 15px; }
         .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 10px 6px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
         .metric-icon { font-size: 18px; margin-bottom: 2px; display: block; }
         .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; }
         .metric-value { font-size: 16px; font-weight: bold; color: var(--mexican-pink); margin-top: 2px; }
-
         @media (max-width: 600px) {
             .upload-bar-compact { flex-direction: column; align-items: stretch; text-align: center; gap: 15px; }
             .upload-info { flex-direction: column; align-items: center; text-align: center; }
             .btn-upload-trigger { width: 100%; text-align: center; }
         }
-
         .empty-negados { padding: 40px 20px; text-align: center; color: var(--label-color); font-size: 14px; }
         .dashboard-footer { margin-top: auto; padding: 20px 0 10px 0; text-align: center; font-size: 11px; color: var(--footer-text); border-top: 1px solid #e0e0e0; line-height: 1.5; }
         .dashboard-footer .author-highlight { color: var(--mexican-pink); font-weight: bold; }
     </style>
 </head>
 <body>
-
     <div id="globalLoader" class="global-loader">
         <div class="loader-logo-wrapper">
             <div class="loader-spin-ring"></div>
@@ -268,7 +189,6 @@
         </div>
         <div class="loader-text" id="loaderText">Verificando acceso<span class="loading-dots"></span></div>
     </div>
-
     <div id="imageZoomModal" class="image-zoom-modal" onclick="cerrarZoomImagen()">
         <div class="zoom-modal-content" onclick="event.stopPropagation()">
             <button class="zoom-close-btn" onclick="cerrarZoomImagen()">✕ Cerrar</button>
@@ -276,7 +196,6 @@
         </div>
         <div class="zoom-hint">💡 Toca la imagen para acercar/alejar o toca fuera para cerrar</div>
     </div>
-
     <div id="errorReportModal" class="reason-modal">
         <div class="reason-modal-box">
             <h3 style="margin-bottom: 8px; color: #c5221f;">⚠️ Reportar Inconsistencia</h3>
@@ -288,12 +207,11 @@
             <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 15px;" onclick="cerrarModalReporteError()">Cancelar</button>
         </div>
     </div>
-
     <div id="deleteConfirmModal" class="reason-modal">
         <div class="reason-modal-box" style="max-width: 400px; text-align: left;">
             <h3 style="margin-bottom: 8px; color: #c5221f; text-align: center;">⚠️ Aviso de Eliminación</h3>
             <p style="font-size: 12px; color: var(--text-color); margin-bottom: 12px; line-height: 1.4;">
-                Los siguientes reportes independientes seleccionados serán <strong>eliminados permanentemente</strong> de la base de datos (REPORTES_HISTORIAL):
+                Los siguientes reportes independientes seleccionados serán <strong>eliminados permanentemente</strong> de Firebase:
             </p>
             <div id="deleteModalSummaryList" style="max-height: 150px; overflow-y: auto; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; margin-bottom: 15px; font-size: 11px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -302,7 +220,6 @@
             </div>
         </div>
     </div>
-
     <div id="reasonModal" class="reason-modal">
         <div class="reason-modal-box">
             <h3 style="margin-bottom: 8px; color: #111;">↩️ Devolver a Pendientes</h3>
@@ -313,7 +230,6 @@
             <button class="btn-primary" style="background: #c5221f; color: white; margin-top: 15px;" onclick="cerrarModalRazon()">Cancelar</button>
         </div>
     </div>
-
     <div id="scannerModal" class="scanner-modal">
         <div class="scanner-box">
             <h3 style="margin-bottom: 8px; color: #111;">🔍 Escanear / Buscar Producto</h3>
@@ -330,7 +246,6 @@
             </div>
         </div>
     </div>
-
     <div id="login-section" class="login-wrapper">
         <div class="login-card">
             <div class="logo-container">LC</div>
@@ -361,7 +276,6 @@
             </footer>
         </div>
     </div>
-
     <div id="dashboard">
         <header class="header-bar">
             <div class="header-left">
@@ -382,11 +296,9 @@
                 </div>
             </div>
         </header>
-
         <div class="ticker-container" id="tickerContainer">
             <div class="ticker-track" id="tickerTrack"></div>
         </div>
-
         <nav class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">LC</div>
@@ -409,7 +321,6 @@
                 <li class="menu-item" data-section="ayuda" onclick="cambiarSeccion('ayuda', 'Ayuda', this)">Ayuda</li>
             </ul>
         </nav>
-
         <main class="main-content">
             <div id="pane-inicio" class="section-pane active">
                 <div class="content-card">
@@ -420,10 +331,8 @@
                     <p class="success" style="margin-top: 15px;">Acceso autorizado correctamente por la base de datos.</p>
                 </div>
             </div>
-
             <div id="pane-departamento" class="section-pane"><div class="content-card"><h2>Mi departamento</h2><p style="margin-top: 10px; color: #5f6368;">Gestión, tareas y control operativo del departamento asignado.</p></div></div>
             <div id="pane-indicadores" class="section-pane"><div class="content-card"><h2>Indicadores</h2><p style="margin-top: 10px; color: #5f6368;">Panel de métricas, rendimiento y cumplimiento.</p></div></div>
-            
             <div id="pane-reportes" class="section-pane">
                 <div class="content-card">
                     <div id="subpane-alta-reportes" class="report-subpane active">
@@ -438,12 +347,10 @@
                             <input type="file" id="fileInput" accept=".pdf,.xlsx,.csv,.txt" style="display:none;" onchange="procesarArchivoAdjunto(this.files[0])">
                             <button class="btn-upload-trigger" onclick="document.getElementById('fileInput').click()">📁 Subir archivo</button>
                         </div>
-
                         <div class="preview-tabs">
                             <button class="tab-btn active" id="tabPendientes" onclick="cambiarPestanaPreview('pendientes')">📦 Pendientes (<span id="countPendientes">0</span>)</button>
                             <button class="tab-btn" id="tabRevisados" onclick="cambiarPestanaPreview('revisados')">🔍 Revisados / Eliminados (<span id="countRevisados">0</span>)</button>
                         </div>
-
                         <div class="negados-header-bar">
                             <div class="negados-title"><span id="tituloSeccionPreview">📋 ARTÍCULOS PENDIENTES</span></div>
                             <div class="negados-actions">
@@ -467,18 +374,15 @@
                                 </select>
                             </div>
                         </div>
-
                         <div class="negados-table-container">
                             <div class="negados-list" id="negadosListContainer">
                                 <div class="empty-negados" id="emptyStateMsg">Adjunta un archivo para extraer automáticamente los productos negados.</div>
                             </div>
                         </div>
                     </div>
-
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos Independientes</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Listado de carpetas individuales generadas por fecha y hora.</p>
-
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Listado de carpetas individuales sincronizadas en tiempo real.</p>
                         <div class="metrics-panel">
                             <div class="metric-card">
                                 <span class="metric-icon">📦</span>
@@ -496,8 +400,6 @@
                                 <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">0%</div>
                             </div>
                         </div>
-
-                        <!-- VISTA 1: Carpetas Independientes -->
                         <div id="vistaListaCarpetasReportes">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
                                 <h4 style="font-size: 13px; font-weight: bold; color: var(--text-color);">📁 CARPETAS INDEPENDIENTES</h4>
@@ -507,30 +409,24 @@
                                 <div class="empty-negados">No hay reportes activos registrados. Sube un archivo y confirma.</div>
                             </div>
                         </div>
-
-                        <!-- VISTA 2: Detalle Carpeta Abierta -->
                         <div id="vistaDetalleReporteSeleccionado" style="display: none; margin-top: 15px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
                                 <button class="tab-btn" onclick="cerrarCarpetaReporte()" style="background:#5f6368; color:white;">← Volver a Carpetas</button>
                                 <span style="font-weight: bold; font-size: 14px; color: var(--mexican-pink);" id="tituloCarpetaAbierta">Carpeta: -</span>
                                 <button class="btn-action-escanear" id="btnEscanearActivoDepto" onclick="abrirEscanerActivo()">📷 Escanear / Buscar</button>
                             </div>
-
                             <div id="contenedorProductosReporteAbierto"></div>
                         </div>
                     </div>
-
                     <div id="subpane-historial-reportes" class="report-subpane">
                         <h3>📜 Historial General de Negados</h3>
-                        <p style="margin-top: 8px; color: var(--label-color); font-size: 13px;">Consulta de reportes pasados registrados en Google Sheets.</p>
+                        <p style="margin-top: 8px; color: var(--label-color); font-size: 13px;">Los reportes activos y sus acciones ahora se gestionan en tiempo real desde Firebase.</p>
                     </div>
                 </div>
             </div>
-
             <div id="pane-nps-casos" class="section-pane"><div class="content-card"><h2>NPS y Casos</h2><p style="margin-top: 10px; color: #5f6368;">Gestión de evaluaciones de clientes.</p></div></div>
             <div id="pane-saber-mas" class="section-pane"><div class="content-card"><h2>Saber más</h2><p style="margin-top: 10px; color: #5f6368;">Documentación de procesos y manuales.</p></div></div>
             <div id="pane-ayuda" class="section-pane"><div class="content-card"><h2>Ayuda</h2><p style="margin-top: 10px; color: #5f6368;">Soporte técnico y asistencia.</p></div></div>
-
             <footer class="dashboard-footer">
                 © 2026 La Comer en tu Casa — Sistema de Control & Abasto.<br>
                 Desarrollado por <span class="author-highlight">Angelo Arturo</span>.
@@ -538,40 +434,126 @@
         </main>
     </div>
 
+    <!-- Integración Firebase Realtime Database (sin guardar reportes en hoja de historial) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+        import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyChsoK0xPYIbxnul-sw2yRwjCnkl-bpI1M",
+            authDomain: "lcc-control-abasto.firebaseapp.com",
+            databaseURL: "https://lcc-control-abasto-default-rtdb.firebaseio.com",
+            projectId: "lcc-control-abasto",
+            storageBucket: "lcc-control-abasto.firebasestorage.app",
+            messagingSenderId: "66411538674",
+            appId: "1:66411538674:web:95cf496e1c1bef3398086b",
+            measurementId: "G-KT17ZRZEQL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        try { getAnalytics(app); } catch (e) {}
+        const db = getDatabase(app);
+        const reportesDbRef = ref(db, "reportes_activos");
+
+        onValue(reportesDbRef, (snapshot) => {
+            const raw = snapshot.val() || {};
+            const listaSincronizada = Object.keys(raw).map((key) => {
+                const c = raw[key];
+                const prodsObj = c.productos || {};
+                const productosArr = Object.keys(prodsObj).map((skuKey) => {
+                    const p = prodsObj[skuKey];
+                    return {
+                        sku: String(p.sku || skuKey).trim(),
+                        desc: p.desc || "",
+                        depto: p.depto || c.depto || "Abarrotes",
+                        cant: p.cant || "",
+                        img: p.img || `productos-img/${String(p.sku || skuKey).trim()}.jpg`,
+                        accionAplicada: p.accionAplicada || null
+                    };
+                });
+                return {
+                    id: c.id || key,
+                    depto: c.depto || "Abarrotes",
+                    fechaCreacion: c.fechaCreacion || "",
+                    productos: productosArr,
+                    seleccionadoParaEliminar: false
+                };
+            });
+
+            window.reportesActivosList = listaSincronizada;
+            if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
+            if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
+            if (window.idCarpetaAbiertaActual && typeof renderizarDetalleCarpetaAbierta === "function") {
+                renderizarDetalleCarpetaAbierta();
+            }
+        });
+
+        window.guardarCarpetaEnFirebase = async function(carpeta) {
+            const productosMap = {};
+            carpeta.productos.forEach((p) => {
+                const skuKey = String(p.sku || "").trim();
+                if (!skuKey) return;
+                productosMap[skuKey] = {
+                    sku: skuKey,
+                    desc: p.desc || "",
+                    depto: p.depto || carpeta.depto || "Abarrotes",
+                    cant: p.cant || "",
+                    img: p.img || `productos-img/${skuKey}.jpg`,
+                    accionAplicada: p.accionAplicada || null
+                };
+            });
+
+            await set(ref(db, `reportes_activos/${carpeta.id}`), {
+                id: carpeta.id,
+                depto: carpeta.depto,
+                fechaCreacion: carpeta.fechaCreacion,
+                productos: productosMap
+            });
+        };
+
+        window.actualizarAccionEnFirebase = async function(idCarpeta, sku, accionAplicada) {
+            const skuKey = String(sku || "").trim();
+            if (!idCarpeta || !skuKey) return;
+            await update(ref(db, `reportes_activos/${idCarpeta}/productos/${skuKey}`), {
+                accionAplicada: accionAplicada || null
+            });
+        };
+
+        window.eliminarCarpetasEnFirebase = async function(ids) {
+            if (!Array.isArray(ids)) return;
+            for (const id of ids) {
+                await remove(ref(db, `reportes_activos/${id}`));
+            }
+        };
+    </script>
+
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyc7tXRLUR4aiguUk2mq-liDOyG8irBb8tRVG8bmoayNspMvSjkhh_eIghTNx-S9D0HwQ/exec";
-
         const DEPARTAMENTOS_PREDETERMINADOS = [
             "Alimentación", "Panadería", "Perecederos", "Abarrotes", "Hogar",
             "Carnes", "Salchichonería", "Tortillería", "Repostería",
             "Alimentos Preparados", "Pescados y Mariscos", "Gerencia", "Mesa de Control"
         ];
-
         const form = document.getElementById('accessForm');
         const mensajeAlerta = document.getElementById('mensajeAlerta');
         const loginSection = document.getElementById('login-section');
         const dashboard = document.getElementById('dashboard');
-        
         const userNameDisplay = document.getElementById('userNameDisplay');
         const userEmpDisplay = document.getElementById('userEmpDisplay');
         const userDeptoDisplay = document.getElementById('userDeptoDisplay');
         const adminBadge = document.getElementById('adminBadge');
         const selectDepartamento = document.getElementById('departamento');
-
         const sidebar = document.getElementById('sidebar');
         const menuToggle = document.getElementById('menuToggle');
         const headerTitleDisplay = document.getElementById('headerTitleDisplay');
-
         const profileToggle = document.getElementById('profileToggle');
         const profileDropdown = document.getElementById('profileDropdown');
-
         const profileName = document.getElementById('profileName');
         const profileEmp = document.getElementById('profileEmp');
         const profileDept = document.getElementById('profileDept');
         const profileRango = document.getElementById('profileRango');
-
         const globalLoader = document.getElementById('globalLoader');
         const loaderText = document.getElementById('loaderText');
 
@@ -586,11 +568,10 @@
         let escaneoBloqueadoEnfriamiento = false;
         let temporizadorInactividad;
         const TIEMPO_INACTIVIDAD = 20 * 60 * 1000;
-
-        let reportesActivosList = []; 
-        let idCarpetaAbiertaActual = null;
+        window.reportesActivosList = [];
+        window.idCarpetaAbiertaActual = null;
         let indexProductoReporteError = null;
-        let contextoEscanerActual = 'alta'; 
+        let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
 
         function mostrarLoader(mensaje = "Verificando acceso") {
@@ -598,42 +579,28 @@
             if (globalLoader) globalLoader.classList.add('active');
             document.body.classList.add('modal-open');
         }
-
-        function ocultarLoader() { 
-            if (globalLoader) globalLoader.classList.remove('active'); 
+        function ocultarLoader() {
+            if (globalLoader) globalLoader.classList.remove('active');
             verificarEstadoModalesGlobal();
         }
-
         function abrirModal(idModal) {
             const modal = document.getElementById(idModal);
-            if (modal) {
-                modal.classList.add('active');
-                document.body.classList.add('modal-open');
-            }
+            if (modal) { modal.classList.add('active'); document.body.classList.add('modal-open'); }
         }
-
         function cerrarModal(idModal) {
             const modal = document.getElementById(idModal);
-            if (modal) {
-                modal.classList.remove('active');
-            }
+            if (modal) { modal.classList.remove('active'); }
             verificarEstadoModalesGlobal();
         }
-
         function verificarEstadoModalesGlobal() {
             const modalesActivos = document.querySelectorAll('.image-zoom-modal.active, .scanner-modal.active, .reason-modal.active, .global-loader.active');
-            if (modalesActivos.length === 0) {
-                document.body.classList.remove('modal-open');
-            } else {
-                document.body.classList.add('modal-open');
-            }
+            if (modalesActivos.length === 0) document.body.classList.remove('modal-open');
+            else document.body.classList.add('modal-open');
         }
-
         function generarEstrellas(puntuacion) {
             let num = parseInt(puntuacion) || 5;
             return "⭐".repeat(Math.max(1, Math.min(num, 5)));
         }
-
         async function cargarEvaluacionesNPS() {
             try {
                 const response = await fetch(`${WEB_APP_URL}?action=getNps`);
@@ -650,7 +617,6 @@
                 tickerTrack.style.animation = `tickerScroll ${Math.max(lista.length * 14, 40)}s linear infinite`;
             } catch (error) {}
         }
-
         let tabId = sessionStorage.getItem('lcc_tab_id');
         if (!tabId) { tabId = 'tab_' + Math.random().toString(36).substring(2); sessionStorage.setItem('lcc_tab_id', tabId); }
 
@@ -682,24 +648,20 @@
                     cargarDatosPersistidos(datos.empleado);
                     iniciarControlInactividad();
                     cargarEvaluacionesNPS();
-                    sincronizarReportesActivosDesdeCloud();
                 } catch (e) { localStorage.removeItem('lcc_sesion'); }
             } else { loginSection.style.display = "flex"; dashboard.style.display = "none"; }
         }
-
         function reiniciarTemporizadorInactividad() {
             if (!localStorage.getItem('lcc_sesion')) return;
             clearTimeout(temporizadorInactividad);
             temporizadorInactividad = setTimeout(() => { alert("Su sesión ha expirado por inactividad (20 minutos)."); cerrarSesion(); }, TIEMPO_INACTIVIDAD);
         }
-
         function iniciarControlInactividad() {
             window.addEventListener('mousemove', reiniciarTemporizadorInactividad);
             window.addEventListener('mousedown', reiniciarTemporizadorInactividad);
             window.addEventListener('keypress', reiniciarTemporizadorInactividad);
             reiniciarTemporizadorInactividad();
         }
-
         function poblarSelectDepartamentos(lista) {
             selectDepartamento.innerHTML = '<option value="" disabled selected>Seleccione su departamento</option>';
             lista.forEach(depto => {
@@ -708,7 +670,6 @@
                 selectDepartamento.appendChild(option);
             });
         }
-
         async function cargarDepartamentos() {
             poblarSelectDepartamentos(DEPARTAMENTOS_PREDETERMINADOS);
             try {
@@ -722,7 +683,6 @@
                 }
             } catch (error) {}
         }
-
         cargarDepartamentos();
         verificarSesionGuardada();
 
@@ -739,13 +699,11 @@
         window.addEventListener('click', function(e) {
             if (!sidebar.contains(e.target) && !menuToggle.contains(e.target) && !profileDropdown.contains(e.target) && !profileToggle.contains(e.target)) cerrarTodo();
         });
-
         function toggleSubmenuReportes(e) {
             e.stopPropagation();
             document.getElementById('menuReportesToggle').classList.toggle('open');
             document.getElementById('submenuReportes').classList.toggle('open');
         }
-
         function seleccionarSubreporte(subId, tituloSub, elementoSub) {
             document.querySelectorAll('.submenu-item').forEach(item => item.classList.remove('active'));
             if (elementoSub) elementoSub.classList.add('active');
@@ -753,12 +711,9 @@
             document.querySelectorAll('.report-subpane').forEach(sp => sp.classList.remove('active'));
             const targetPane = document.getElementById(`subpane-${subId}`);
             if (targetPane) targetPane.classList.add('active');
-            if (subId === 'reportes-activos') {
-                sincronizarReportesActivosDesdeCloud();
-            }
+            if (subId === 'reportes-activos') renderizarReportesActivosGUI();
             cerrarTodo();
         }
-
         function cambiarSeccion(nombreSeccion, tituloFranja, elementoMenu, guardar = true) {
             document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('selected'));
             if (elementoMenu) elementoMenu.classList.add('selected');
@@ -772,12 +727,10 @@
             }
             cerrarTodo();
         }
-
         function cerrarSesion() {
             mostrarLoader("Cerrando sesión");
             setTimeout(() => { localStorage.removeItem('lcc_sesion'); localStorage.removeItem('lcc_active_tab_owner'); location.reload(); }, 500);
         }
-
         function guardarEstadoCompleto() {
             if (!sesionActualGlobal) return;
             localStorage.setItem(`lcc_estado_completo_${sesionActualGlobal.empleado}`, JSON.stringify({
@@ -785,10 +738,9 @@
                 subArchivo: document.getElementById('uploadSub').textContent,
                 pendientes: listaPendientesGlobal,
                 revisados: listaRevisadosGlobal,
-                reportesActivos: reportesActivosList
+                reportesActivos: window.reportesActivosList
             }));
         }
-
         function cargarDatosPersistidos(empId) {
             const guardados = localStorage.getItem(`lcc_estado_completo_${empId}`);
             if (guardados) {
@@ -798,37 +750,28 @@
                     document.getElementById('uploadSub').textContent = parsed.subArchivo || "Sesión restaurada.";
                     listaPendientesGlobal = parsed.pendientes || [];
                     listaRevisadosGlobal = parsed.revisados || [];
-                    reportesActivosList = parsed.reportesActivos || [];
+                    if (Array.isArray(parsed.reportesActivos) && parsed.reportesActivos.length > 0 && window.reportesActivosList.length === 0) {
+                        window.reportesActivosList = parsed.reportesActivos;
+                    }
                     renderizarVistaActual();
                     renderizarReportesActivosGUI();
                 } catch (e) {}
             }
         }
-
         function obtenerUrlImagenProducto(sku) {
             let skuLimpio = String(sku).trim();
             return `productos-img/${skuLimpio}.jpg`;
         }
-
         function abrirZoomImagen(urlImg) {
             const img = document.getElementById('zoomModalImg');
             img.src = urlImg;
             img.style.transform = "scale(1)";
             abrirModal('imageZoomModal');
         }
-
-        function cerrarZoomImagen() {
-            cerrarModal('imageZoomModal');
-        }
-
+        function cerrarZoomImagen() { cerrarModal('imageZoomModal'); }
         function toggleZoomEfecto(imgElement) {
-            if (imgElement.style.transform === "scale(1.8)") {
-                imgElement.style.transform = "scale(1)";
-            } else {
-                imgElement.style.transform = "scale(1.8)";
-            }
+            imgElement.style.transform = imgElement.style.transform === "scale(1.8)" ? "scale(1)" : "scale(1.8)";
         }
-
         async function procesarArchivoAdjunto(file) {
             if (!file) return;
             mostrarLoader(`Analizando reporte oficial: "${file.name}"`);
@@ -853,7 +796,6 @@
                 reader.readAsText(file);
             }
         }
-
         async function extraerTablasYProductos(bloquesTablas, nombreArchivo) {
             document.getElementById('uploadTitle').textContent = `Archivo cargado: ${nombreArchivo}`;
             let nuevosProductos = [];
@@ -873,7 +815,6 @@
                 let i = 0;
                 while (i < tokens.length) {
                     let tokenUpper = tokens[i].toUpperCase();
-                    
                     if (tokenUpper.includes("ALIMENTACION") || tokenUpper.includes("ALIMENTACIÓN")) deptoActual = "Alimentación";
                     else if (tokenUpper.includes("PANADERIA") || tokenUpper.includes("PANADERÍA")) deptoActual = "Panadería";
                     else if (tokenUpper.includes("PERECEDEROS")) deptoActual = "Perecederos";
@@ -890,35 +831,20 @@
                         let skuVal = tokens[i];
                         let descTokens = [];
                         let j = i + 1;
-                        
                         while (j < tokens.length) {
                             let sigToken = tokens[j];
                             let sigUpper = sigToken.toUpperCase();
-                            
                             if (/^\d{7,14}$/.test(sigToken)) break;
                             if (sigToken.includes("/")) break;
                             if (palabrasExcluidas.some(p => sigUpper.includes(p))) break;
                             if (sigToken === "%") break;
-                            
-                            if (!/^\d+\.\d+$/.test(sigToken)) {
-                                descTokens.push(sigToken);
-                            }
+                            if (!/^\d+\.\d+$/.test(sigToken)) descTokens.push(sigToken);
                             j++;
                         }
-                        
                         let descVal = descTokens.join(" ").replace(/PÁGINA.*$/i, "").trim();
-                        
                         if (descVal.length > 3 && !nuevosProductos.some(p => p.sku === skuVal)) {
                             let imgUrl = obtenerUrlImagenProducto(skuVal);
-
-                            nuevosProductos.push({ 
-                                sku: skuVal, 
-                                desc: descVal.toUpperCase(), 
-                                cant: "", 
-                                depto: deptoActual, // Respeta el departamento detectado
-                                img: imgUrl,
-                                accionAplicada: null
-                            });
+                            nuevosProductos.push({ sku: skuVal, desc: descVal.toUpperCase(), cant: "", depto: deptoActual, img: imgUrl, accionAplicada: null });
                         }
                         i = j - 1;
                     }
@@ -962,7 +888,6 @@
                 if (pestanaActualPreview === 'revisados') {
                     htmlBottom = `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:#ea4335;"></span> Revisado</div><button class="btn-regresar-pendiente" title="Regresar a pendientes" onclick="abrirModalRazon(${indexReal})">↩️</button>`;
                 }
-                
                 card.innerHTML = `
                     <div class="negado-card-top">
                         <div class="negado-img-wrapper" onclick="abrirZoomImagen('${item.img}')" title="Toca para ampliar imagen">
@@ -983,14 +908,8 @@
             if (modoEdicionActivo && pestanaActualPreview === 'pendientes') aplicarModoEdicionDOM(true);
         }
 
-        function abrirModalRazon(index) { 
-            indexRetornandoRevisado = index; 
-            abrirModal('reasonModal');
-        }
-        function cerrarModalRazon() { 
-            indexRetornandoRevisado = null; 
-            cerrarModal('reasonModal');
-        }
+        function abrirModalRazon(index) { indexRetornandoRevisado = index; abrirModal('reasonModal'); }
+        function cerrarModalRazon() { indexRetornandoRevisado = null; cerrarModal('reasonModal'); }
         function confirmarRetornoPendiente(motivo) {
             if (indexRetornandoRevisado !== null && listaRevisadosGlobal[indexRetornandoRevisado]) {
                 let devuelto = listaRevisadosGlobal.splice(indexRetornandoRevisado, 1)[0];
@@ -1021,9 +940,7 @@
                         listaPendientesGlobal[idx].sku = skuInput.value.trim();
                         listaPendientesGlobal[idx].desc = descInput.value.trim();
                         if (cantInput) listaPendientesGlobal[idx].cant = cantInput.value.trim();
-                        if (deptoSelect && deptoSelect.value) {
-                            listaPendientesGlobal[idx].depto = deptoSelect.value; // Solo cambia si el usuario lo editó expresamente
-                        }
+                        if (deptoSelect && deptoSelect.value) listaPendientesGlobal[idx].depto = deptoSelect.value;
                         listaPendientesGlobal[idx].img = obtenerUrlImagenProducto(listaPendientesGlobal[idx].sku);
                     }
                 });
@@ -1034,18 +951,13 @@
         function aplicarModoEdicionDOM(activar) {
             const excluidos = ["La Comer en tu Casa", "Gerencia", "Mesa de Control", "Recursos Humanos"];
             let departamentosDisponibles = [];
-            
             if (selectDepartamento && selectDepartamento.options.length > 1) {
                 for (let i = 0; i < selectDepartamento.options.length; i++) {
                     let val = selectDepartamento.options[i].value;
-                    if (val && !excluidos.includes(val)) {
-                        departamentosDisponibles.push(val);
-                    }
+                    if (val && !excluidos.includes(val)) departamentosDisponibles.push(val);
                 }
             }
-            if (departamentosDisponibles.length === 0) {
-                departamentosDisponibles = DEPARTAMENTOS_PREDETERMINADOS;
-            }
+            if (departamentosDisponibles.length === 0) departamentosDisponibles = DEPARTAMENTOS_PREDETERMINADOS;
 
             document.querySelectorAll('.negado-card-item').forEach((card, idx) => {
                 const skuSpan = card.querySelector('.sku-val'), descSpan = card.querySelector('.desc-val'), cantSpan = card.querySelector('.cant-val'), deptoContainer = card.querySelector('.negado-depto-badge');
@@ -1053,13 +965,8 @@
                     skuSpan.innerHTML = `<input type="text" class="input-edit-sku" value="${skuSpan.textContent.trim()}">`;
                     descSpan.innerHTML = `<input type="text" class="input-edit-desc" value="${descSpan.textContent.trim()}">`;
                     cantSpan.innerHTML = `<input type="number" class="input-edit-cant" placeholder="0" value="${listaPendientesGlobal[idx] ? listaPendientesGlobal[idx].cant : ''}">`;
-                    
                     let deptoActual = deptoContainer.querySelector('.depto-val') ? deptoContainer.querySelector('.depto-val').textContent.trim() : deptoContainer.textContent.trim();
-                    
-                    if (deptoActual && !departamentosDisponibles.includes(deptoActual)) {
-                        departamentosDisponibles.push(deptoActual);
-                    }
-
+                    if (deptoActual && !departamentosDisponibles.includes(deptoActual)) departamentosDisponibles.push(deptoActual);
                     let optionsHtml = "";
                     departamentosDisponibles.forEach(d => {
                         let isSelected = d.trim().toLowerCase() === deptoActual.trim().toLowerCase() ? 'selected' : '';
@@ -1077,19 +984,13 @@
             document.getElementById('scanSubtitleInfo').textContent = "Escribe el código o nombre del producto:";
             abrirModalEscanerGenerico();
         }
-
         function abrirEscanerActivo() {
             contextoEscanerActual = 'activo';
-            let carpetaActual = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             let nombreDepto = carpetaActual ? carpetaActual.depto : "";
-
-            const areasConEscaneo = [
-                'Perecederos', 'Carnes', 'Salchichonería', 'Panadería', 
-                'Tortillería', 'Repostería', 'Alimentos Preparados', 'Pescados y Mariscos'
-            ];
+            const areasConEscaneo = ['Perecederos', 'Carnes', 'Salchichonería', 'Panadería', 'Tortillería', 'Repostería', 'Alimentos Preparados', 'Pescados y Mariscos'];
             const manualInput = document.getElementById('manualScanInput');
             const btnReg = document.getElementById('btnRegistrarManual');
-            
             if (areasConEscaneo.includes(nombreDepto)) {
                 manualInput.style.display = "block";
                 btnReg.style.display = "block";
@@ -1101,7 +1002,6 @@
             }
             abrirModalEscanerGenerico();
         }
-
         function abrirModalEscanerGenerico() {
             abrirModal('scannerModal');
             escaneoBloqueadoEnfriamiento = false;
@@ -1110,53 +1010,39 @@
             html5QrCode = new Html5Qrcode("reader");
             html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 150 } }, onScanSuccess, () => {}).catch(() => {});
         }
-
         function onScanSuccess(decodedText) {
             if (escaneoBloqueadoEnfriamiento) return;
             escaneoBloqueadoEnfriamiento = true;
             document.getElementById('scanStatus').style.display = "block";
-            if (contextoEscanerActual === 'alta') {
-                procesarSkuEscaneado(decodedText);
-            } else {
-                procesarSkuEscaneadoReporteActivo(decodedText);
-            }
+            if (contextoEscanerActual === 'alta') procesarSkuEscaneado(decodedText);
+            else procesarSkuEscaneadoReporteActivo(decodedText);
             setTimeout(() => { escaneoBloqueadoEnfriamiento = false; document.getElementById('scanStatus').style.display = "none"; }, 4000);
         }
-
         function cerrarEscaner() {
             cerrarModal('scannerModal');
             if (html5QrCode) html5QrCode.stop().then(() => html5QrCode.clear()).catch(() => {});
         }
-
         function filtrarSugerenciasManuales(texto) {
             const list = document.getElementById('autocompleteList');
             list.innerHTML = "";
             if (!texto || !texto.trim()) { list.style.display = "none"; return; }
             const q = texto.toUpperCase();
-            
             let fuente = [];
-            if (contextoEscanerActual === 'alta') {
-                fuente = listaPendientesGlobal;
-            } else {
-                let carpetaActual = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            if (contextoEscanerActual === 'alta') fuente = listaPendientesGlobal;
+            else {
+                let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
                 if (carpetaActual) fuente = carpetaActual.productos.filter(item => !item.accionAplicada);
             }
-
             let matches = fuente.filter(item => item.desc.includes(q) || item.sku.includes(q));
             if (matches.length === 0) { list.innerHTML = `<div class="autocomplete-item" style="color:red;">No encontrado.</div>`; list.style.display = "block"; return; }
             matches.forEach(m => {
                 let div = document.createElement('div'); div.className = 'autocomplete-item';
                 div.innerHTML = `<strong>SKU: ${m.sku}</strong> — ${m.desc}`;
-                div.onclick = () => { 
-                    document.getElementById('manualScanInput').value = m.sku; 
-                    list.style.display = "none"; 
-                    procesarSkuEscaneadoManualInput(); 
-                };
+                div.onclick = () => { document.getElementById('manualScanInput').value = m.sku; list.style.display = "none"; procesarSkuEscaneadoManualInput(); };
                 list.appendChild(div);
             });
             list.style.display = "block";
         }
-
         function procesarSkuEscaneadoManualInput() {
             let val = document.getElementById('manualScanInput').value.trim();
             if (val) {
@@ -1166,7 +1052,6 @@
             document.getElementById('manualScanInput').value = "";
             document.getElementById('autocompleteList').style.display = "none";
         }
-
         function procesarSkuEscaneado(code) {
             let idx = listaPendientesGlobal.findIndex(item => item.sku.includes(code) || item.desc.includes(code.toUpperCase()));
             if (idx !== -1) {
@@ -1174,11 +1059,9 @@
                 guardarEstadoCompleto(); renderizarVistaActual(); cerrarEscaner();
             } else { alert("Artículo no encontrado en pendientes."); }
         }
-
         function procesarSkuEscaneadoReporteActivo(code) {
-            let carpetaActual = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             if (!carpetaActual) return;
-
             let idx = carpetaActual.productos.findIndex(item => (item.sku.includes(code) || item.desc.includes(code.toUpperCase())) && !item.accionAplicada);
             if (idx !== -1) {
                 ejecutarAccionOperativaCarpeta(idx, "Se exhibe en mueble");
@@ -1186,90 +1069,66 @@
             } else { alert("Artículo no encontrado o ya atendido en esta carpeta."); }
         }
 
-        async function sincronizarReportesActivosDesdeCloud() {
-            try {
-                const response = await fetch(`${WEB_APP_URL}?action=getReportesActivos`);
-                const result = await response.json();
-                if (result && result.status === "success") {
-                    reportesActivosList = result.reportes || [];
-                    renderizarReportesActivosGUI();
-                }
-            } catch (e) {
-                console.warn("Modo offline o error al conectar con Google Sheets.");
-            }
-        }
-
         function confirmarReporte() {
-            if (listaPendientesGlobal.length === 0) { 
-                alert("La lista de pendientes está vacía. Sube un archivo con artículos negados primero."); 
-                return; 
+            if (listaPendientesGlobal.length === 0) {
+                alert("La lista de pendientes está vacía. Sube un archivo con artículos negados primero.");
+                return;
             }
-            
-            mostrarLoader("Guardando en REPORTES_HISTORIAL de Google Sheets...");
-            
+            mostrarLoader("Publicando reporte en Firebase...");
             setTimeout(async () => {
                 let ahora = new Date();
                 let fechaHoraStr = ahora.toLocaleDateString() + ' - ' + ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                
                 let departamentosPresentes = [...new Set(listaPendientesGlobal.map(item => item.depto || "Abarrotes"))];
-                
+
                 for (let depto of departamentosPresentes) {
                     let productosDepto = listaPendientesGlobal
                         .filter(item => (item.depto || "Abarrotes") === depto)
                         .map(item => ({ ...item, accionAplicada: null }));
-                        
+
                     if (productosDepto.length > 0) {
                         let nuevaCarpeta = {
-                            id: 'REP-' + Date.now().toString().slice(-6),
+                            id: 'REP-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 90 + 10),
                             depto: depto,
                             fechaCreacion: fechaHoraStr,
                             productos: productosDepto,
                             seleccionadoParaEliminar: false
                         };
-                        
-                        reportesActivosList.push(nuevaCarpeta);
 
-                        try {
-                            await fetch(WEB_APP_URL, {
-                                method: "POST",
-                                body: JSON.stringify({
-                                    action: "guardarReporte",
-                                    id: nuevaCarpeta.id,
-                                    depto: depto,
-                                    productos: productosDepto.map(p => ({ ...p, accionAplicada: "" }))
-                                })
-                            });
-                        } catch (err) {}
+                        if (typeof window.guardarCarpetaEnFirebase === "function") {
+                            try {
+                                await window.guardarCarpetaEnFirebase(nuevaCarpeta);
+                            } catch (e) {
+                                console.error("Error al guardar en Firebase:", e);
+                            }
+                        }
+
+                        if (!window.reportesActivosList.some(c => c.id === nuevaCarpeta.id)) {
+                            window.reportesActivosList.push(nuevaCarpeta);
+                        }
                     }
                 }
 
-                listaPendientesGlobal = []; 
+                listaPendientesGlobal = [];
                 listaRevisadosGlobal = [];
                 modoSeleccionEliminacionActivo = false;
-                guardarEstadoCompleto(); 
-                
+                guardarEstadoCompleto();
                 renderizarVistaActual();
                 renderizarReportesActivosGUI();
                 ocultarLoader();
-                
                 const subitems = document.querySelectorAll('#submenuReportes .submenu-item');
                 seleccionarSubreporte('reportes-activos', 'Reportes activos', subitems[1] || null);
-            }, 800);
+            }, 400);
         }
 
         function filtrarNegadosPorDepto() { renderizarVistaActual(); }
 
         function renderizarReportesActivosGUI() {
-            let totalNegados = 0;
-            let totalTrabajados = 0;
-
-            reportesActivosList.forEach(carpeta => {
+            let totalNegados = 0, totalTrabajados = 0;
+            window.reportesActivosList.forEach(carpeta => {
                 totalNegados += carpeta.productos.length;
-                totalTrabajados += carpeta.productos.filter(p => p.accionAplicada !== null).length;
+                totalTrabajados += carpeta.productos.filter(p => p.accionAplicada !== null && p.accionAplicada !== "").length;
             });
-
             let porcentaje = totalNegados > 0 ? Math.round((totalTrabajados / totalNegados) * 100) : 0;
-
             document.getElementById('metricNegados').textContent = totalNegados;
             document.getElementById('metricTrabajados').textContent = totalTrabajados;
             document.getElementById('metricAbasto').textContent = `${porcentaje}%`;
@@ -1279,21 +1138,19 @@
             containerCarpetas.innerHTML = "";
             containerAdminBtn.innerHTML = "";
 
-            if (reportesActivosList.length === 0) {
-                containerCarpetas.innerHTML = `<div class="empty-negados">No hay reportes activos registrados en Google Sheets. Sube un archivo y confirma.</div>`;
+            if (window.reportesActivosList.length === 0) {
+                containerCarpetas.innerHTML = `<div class="empty-negados">No hay reportes activos registrados. Sube un archivo y confirma.</div>`;
                 modoSeleccionEliminacionActivo = false;
                 return;
             }
 
             let esAdmin = sesionActualGlobal && sesionActualGlobal.isAdmin;
-
-            if (esAdmin && reportesActivosList.length > 0) {
+            if (esAdmin && window.reportesActivosList.length > 0) {
                 if (!modoSeleccionEliminacionActivo) {
                     containerAdminBtn.innerHTML = `<button class="btn-global-delete-admin" onclick="activarModoSeleccionEliminar()">🗑️ Eliminar Reportes</button>`;
                 } else {
-                    let todosSeleccionados = reportesActivosList.length > 0 && reportesActivosList.every(c => c.seleccionadoParaEliminar);
+                    let todosSeleccionados = window.reportesActivosList.length > 0 && window.reportesActivosList.every(c => c.seleccionadoParaEliminar);
                     let textoSeleccionarTodo = todosSeleccionados ? "Deseleccionar todo" : "Seleccionar todo";
-
                     containerAdminBtn.innerHTML = `
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                             <button class="tab-btn" style="background:#5f6368; color:white; padding:6px 10px; font-size:11px;" onclick="cancelarModoSeleccionEliminar()">Cancelar</button>
@@ -1305,11 +1162,10 @@
             }
 
             let htmlCarpetas = "";
-            reportesActivosList.forEach(carpeta => {
+            window.reportesActivosList.forEach(carpeta => {
                 let depto = carpeta.depto;
                 let pendientesCarpeta = carpeta.productos.filter(p => !p.accionAplicada).length;
                 let iconoDepto = "📁";
-                
                 if (depto === "Perecederos" || depto === "Carnes") iconoDepto = "🥩";
                 else if (depto === "Salchichonería") iconoDepto = "🥓";
                 else if (depto === "Alimentación") iconoDepto = "🥗";
@@ -1321,7 +1177,6 @@
                 else if (depto === "Hogar") iconoDepto = "🏠";
 
                 let checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" data-id="${carpeta.id}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onchange="toggleSeleccionCarpeta('${carpeta.id}', this.checked)">`;
-
                 htmlCarpetas += `
                     <div class="folder-card-item">
                         <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1; min-width: 0;">
@@ -1337,144 +1192,96 @@
                     </div>
                 `;
             });
-
             containerCarpetas.innerHTML = htmlCarpetas;
         }
 
-        function activarModoSeleccionEliminar() {
-            modoSeleccionEliminacionActivo = true;
-            reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false);
-            renderizarReportesActivosGUI();
-        }
-
-        function cancelarModoSeleccionEliminar() {
-            modoSeleccionEliminacionActivo = false;
-            reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false);
-            renderizarReportesActivosGUI();
-        }
-
+        function activarModoSeleccionEliminar() { modoSeleccionEliminacionActivo = true; window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false); renderizarReportesActivosGUI(); }
+        function cancelarModoSeleccionEliminar() { modoSeleccionEliminacionActivo = false; window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false); renderizarReportesActivosGUI(); }
         function toggleSeleccionarTodasCarpetas() {
-            let todosSeleccionados = reportesActivosList.every(c => c.seleccionadoParaEliminar);
-            let nuevoEstado = !todosSeleccionados;
-            reportesActivosList.forEach(c => c.seleccionadoParaEliminar = nuevoEstado);
+            let todosSeleccionados = window.reportesActivosList.every(c => c.seleccionadoParaEliminar);
+            window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = !todosSeleccionados);
             renderizarReportesActivosGUI();
         }
-
         function toggleSeleccionCarpeta(idCarpeta, seleccionado) {
-            let carpeta = reportesActivosList.find(c => c.id === idCarpeta);
-            if (carpeta) {
-                carpeta.seleccionadoParaEliminar = seleccionado;
-            }
+            let carpeta = window.reportesActivosList.find(c => c.id === idCarpeta);
+            if (carpeta) carpeta.seleccionadoParaEliminar = seleccionado;
         }
-
         function confirmarSeleccionEliminar() {
-            let seleccionados = reportesActivosList.filter(c => c.seleccionadoParaEliminar);
-            if (seleccionados.length === 0) {
-                alert("Por favor, selecciona al menos una carpeta para eliminar.");
-                return;
-            }
-
+            let seleccionados = window.reportesActivosList.filter(c => c.seleccionadoParaEliminar);
+            if (seleccionados.length === 0) { alert("Selecciona al menos una carpeta."); return; }
             const summaryListContainer = document.getElementById('deleteModalSummaryList');
             summaryListContainer.innerHTML = "";
-            
             seleccionados.forEach(c => {
                 let div = document.createElement('div');
-                div.style.padding = "4px 0";
-                div.style.borderBottom = "1px solid #eee";
+                div.style.padding = "4px 0"; div.style.borderBottom = "1px solid #eee";
                 div.innerHTML = `• <strong>${c.depto}</strong> (${c.id} — ${c.productos.length} ítems)`;
                 summaryListContainer.appendChild(div);
             });
-
             abrirModal('deleteConfirmModal');
         }
-
-        function cerrarModalConfirmacionEliminar() {
-            cerrarModal('deleteConfirmModal');
-        }
-
+        function cerrarModalConfirmacionEliminar() { cerrarModal('deleteConfirmModal'); }
         async function ejecutarEliminacionSeleccionados() {
-            let seleccionados = reportesActivosList.filter(c => c.seleccionadoParaEliminar);
+            let seleccionados = window.reportesActivosList.filter(c => c.seleccionadoParaEliminar);
             let idsAEliminar = seleccionados.map(c => c.id);
-
-            reportesActivosList = reportesActivosList.filter(c => !c.seleccionadoParaEliminar);
+            window.reportesActivosList = window.reportesActivosList.filter(c => !c.seleccionadoParaEliminar);
             modoSeleccionEliminacionActivo = false;
             guardarEstadoCompleto();
             cerrarModalConfirmacionEliminar();
             renderizarReportesActivosGUI();
-
-            mostrarLoader("Eliminando registros en Google Sheets...");
-            try {
-                await fetch(WEB_APP_URL, {
-                    method: "POST",
-                    body: JSON.stringify({
-                        action: "eliminarReportes",
-                        ids: idsAEliminar
-                    })
-                });
-            } catch (e) {}
+            mostrarLoader("Eliminando carpetas en Firebase...");
+            if (typeof window.eliminarCarpetasEnFirebase === "function") {
+                try { await window.eliminarCarpetasEnFirebase(idsAEliminar); } catch (e) {}
+            }
             ocultarLoader();
         }
 
         function abrirCarpetaIndependiente(idCarpeta) {
-            idCarpetaAbiertaActual = idCarpeta;
+            window.idCarpetaAbiertaActual = idCarpeta;
             pestanaCarpetaAbierta = 'pendientes';
-            let carpeta = reportesActivosList.find(c => c.id === idCarpeta);
+            let carpeta = window.reportesActivosList.find(c => c.id === idCarpeta);
             if (!carpeta) return;
-
             document.getElementById('vistaListaCarpetasReportes').style.display = "none";
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "block";
             document.getElementById('tituloCarpetaAbierta').textContent = `${carpeta.depto} (${carpeta.id})`;
             renderizarDetalleCarpetaAbierta();
         }
-
         function cerrarCarpetaReporte() {
-            idCarpetaAbiertaActual = null;
+            window.idCarpetaAbiertaActual = null;
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "none";
             document.getElementById('vistaListaCarpetasReportes').style.display = "block";
             renderizarReportesActivosGUI();
         }
-
         function cambiarPestanaCarpetaAbierta(pestana) {
             pestanaCarpetaAbierta = pestana;
             renderizarDetalleCarpetaAbierta();
         }
-
         function renderizarDetalleCarpetaAbierta() {
             const container = document.getElementById('contenedorProductosReporteAbierto');
             container.innerHTML = "";
-            let carpeta = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
-
+            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             if (!carpeta || carpeta.productos.length === 0) {
                 container.innerHTML = `<div class="empty-negados">No hay productos en esta carpeta.</div>`;
                 return;
             }
-
             let pendientes = carpeta.productos.filter(p => !p.accionAplicada);
             let resueltos = carpeta.productos.filter(p => p.accionAplicada);
-
             let htmlTabs = `
                 <div class="preview-tabs" style="margin-bottom: 12px;">
                     <button class="tab-btn ${pestanaCarpetaAbierta === 'pendientes' ? 'active' : ''}" onclick="cambiarPestanaCarpetaAbierta('pendientes')">📦 Pendientes (${pendientes.length})</button>
                     <button class="tab-btn ${pestanaCarpetaAbierta === 'resueltos' ? 'active' : ''}" onclick="cambiarPestanaCarpetaAbierta('resueltos')">🔍 Resueltos / Atendidos (${resueltos.length})</button>
                 </div>
             `;
-
             let fuenteActual = pestanaCarpetaAbierta === 'pendientes' ? pendientes : resueltos;
-
             if (fuenteActual.length === 0) {
                 container.innerHTML = htmlTabs + `<div class="empty-negados">No hay elementos en esta sección.</div>`;
                 return;
             }
-
             let htmlRes = htmlTabs + `<div style="display:flex; flex-direction:column; gap:10px;">`;
-            
             fuenteActual.forEach((item) => {
                 let indexReal = carpeta.productos.findIndex(p => p.sku === item.sku);
-
-                let statusBadge = item.accionAplicada 
+                let statusBadge = item.accionAplicada
                     ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:#137333;"></span> ${item.accionAplicada}</div>`
                     : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Pendiente de atención en piso</div>`;
-
                 let selectAccion = !item.accionAplicada ? `
                     <select class="action-select-opcion" onchange="ejecutarAccionOperativaCarpeta(${indexReal}, this.value)">
                         <option value="" disabled selected>-- Seleccionar Acción Operativa --</option>
@@ -1512,65 +1319,37 @@
 
         async function ejecutarAccionOperativaCarpeta(indexProd, opcion) {
             if (!opcion) return;
-            let carpeta = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             if (carpeta && carpeta.productos[indexProd]) {
                 carpeta.productos[indexProd].accionAplicada = opcion;
                 let productoActualizado = carpeta.productos[indexProd];
-                
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
-
-                try {
-                    await fetch(WEB_APP_URL, {
-                        method: "POST",
-                        body: JSON.stringify({
-                            action: "actualizarAccionProducto",
-                            idCarpeta: carpeta.id,
-                            sku: productoActualizado.sku,
-                            accionAplicada: opcion
-                        })
-                    });
-                } catch (e) {}
+                if (typeof window.actualizarAccionEnFirebase === "function") {
+                    try { await window.actualizarAccionEnFirebase(carpeta.id, productoActualizado.sku, opcion); } catch (e) {}
+                }
             }
         }
 
         async function quitarAccionOperativaCarpeta(indexProd) {
-            let carpeta = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             if (carpeta && carpeta.productos[indexProd]) {
                 carpeta.productos[indexProd].accionAplicada = null;
                 let productoActualizado = carpeta.productos[indexProd];
-                
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
-
-                try {
-                    await fetch(WEB_APP_URL, {
-                        method: "POST",
-                        body: JSON.stringify({
-                            action: "actualizarAccionProducto",
-                            idCarpeta: carpeta.id,
-                            sku: productoActualizado.sku,
-                            accionAplicada: ""
-                        })
-                    });
-                } catch (e) {}
+                if (typeof window.actualizarAccionEnFirebase === "function") {
+                    try { await window.actualizarAccionEnFirebase(carpeta.id, productoActualizado.sku, null); } catch (e) {}
+                }
             }
         }
 
-        function abrirModalReporteError(index) {
-            indexProductoReporteError = index;
-            abrirModal('errorReportModal');
-        }
-
-        function cerrarModalReporteError() {
-            indexProductoReporteError = null;
-            cerrarModal('errorReportModal');
-        }
-
+        function abrirModalReporteError(index) { indexProductoReporteError = index; abrirModal('errorReportModal'); }
+        function cerrarModalReporteError() { indexProductoReporteError = null; cerrarModal('errorReportModal'); }
         function confirmarReporteErrorDato(tipoError) {
-            let carpeta = reportesActivosList.find(c => c.id === idCarpetaAbiertaActual);
+            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
             if (carpeta && indexProductoReporteError !== null && carpeta.productos[indexProductoReporteError]) {
                 let prod = carpeta.productos[indexProductoReporteError];
                 alert(`Inconsistencia reportada en SKU ${prod.sku}: "${tipoError}". Se notificó al administrador.`);
