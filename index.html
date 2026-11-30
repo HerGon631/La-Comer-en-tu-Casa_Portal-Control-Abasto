@@ -77,7 +77,7 @@
         .arrow-indicator { font-size: 11px; transition: transform 0.3s ease; }
         .menu-item.open .arrow-indicator { transform: rotate(90deg); }
         .submenu-list { list-style: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background-color: #f9f9f9; margin: 0 10px; border-radius: 8px; }
-        .submenu-list.open { max-height: 180px; }
+        .submenu-list.open { max-height: 220px; }
         .submenu-item { padding: 11px 15px 11px 36px; font-size: 13px; font-weight: 600; color: var(--label-color); cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 8px; }
         .submenu-item:hover { color: var(--mexican-pink); background-color: rgba(228, 0, 124, 0.08); }
         .submenu-item.active { color: var(--mexican-pink); font-weight: bold; background-color: rgba(228, 0, 124, 0.12); }
@@ -102,7 +102,7 @@
         .upload-text-title { font-size: 13px; font-weight: bold; color: var(--text-color); white-space: normal; word-break: break-word; }
         .upload-text-sub { font-size: 11px; color: var(--label-color); white-space: normal; word-break: break-word; line-height: 1.3; }
         .btn-upload-trigger { background-color: var(--mexican-pink); color: white; border: none; padding: 9px 16px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 8px rgba(228, 0, 124, 0.25); }
-        .preview-tabs { display: flex; gap: 10px; margin-bottom: 12px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        .preview-tabs { display: flex; gap: 10px; margin-bottom: 12px; border-bottom: 2px solid #eee; padding-bottom: 8px; flex-wrap: wrap; }
         .tab-btn { background: #f1f3f4; color: var(--label-color); border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .tab-btn.active { background: var(--mexican-pink); color: white; box-shadow: 0 2px 8px rgba(228,0,124,0.25); }
         .negados-header-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; width: 100%; }
@@ -112,6 +112,8 @@
         .btn-action-editar { background-color: #f29900; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-action-escanear { background-color: #1a73e8; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-action-confirmar { background-color: #137333; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(19, 115, 51, 0.25); }
+        .btn-finalizar-reporte { background-color: #137333; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-validar-acciones { background-color: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: 600; color: var(--label-color); background-color: #fff; width: auto; max-width: 100%; }
         .negados-table-container { max-height: 580px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; padding: 8px; width: 100%; }
         .negados-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -140,17 +142,25 @@
         .negado-inv-dot { width: 6px; height: 6px; border-radius: 50%; background-color: #34a853; }
         .btn-regresar-pendiente { background-color: #1a73e8; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(26,115,232,0.25); flex-shrink: 0; transition: transform 0.2s; }
         .btn-regresar-pendiente:hover { transform: scale(1.08); }
-        .folder-card-item { background: #ffffff; border: 1px solid #e0e0e0; border-left: 4px solid var(--mexican-pink); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,0.03); gap: 10px; }
+        .folder-card-item { background: #ffffff; border: 1px solid #e0e0e0; border-left: 4px solid var(--mexican-pink); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,0.03); gap: 10px; flex-wrap: wrap; }
+        .folder-card-item.gerencia-folder { border-left-color: #1a73e8; background: #f8fbff; }
         .folder-card-item:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(228,0,124,0.12); }
-        .folder-info { display: flex; flex-direction: column; gap: 2px; cursor: pointer; flex-grow: 1; }
-        .folder-title { font-size: 13px; font-weight: bold; color: var(--text-color); display: flex; align-items: center; gap: 5px; }
-        .folder-sub { font-size: 10px; color: var(--label-color); font-weight: 600; }
-        .folder-badge-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .folder-info { display: flex; flex-direction: column; gap: 3px; cursor: pointer; flex-grow: 1; min-width: 180px; }
+        .folder-title { font-size: 13px; font-weight: bold; color: var(--text-color); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .folder-sub { font-size: 11px; color: var(--label-color); font-weight: 600; }
+        .timer-pill { display: inline-flex; align-items: center; gap: 4px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+        .timer-pill.expired { background: #fce8e6; color: #c5221f; border-color: #fad2cf; }
+        .admin-timer-controls { display: inline-flex; align-items: center; gap: 4px; background: #f1f3f4; padding: 3px 6px; border-radius: 8px; }
+        .admin-timer-input { width: 64px; padding: 3px 6px; font-size: 11px; font-weight: bold; border: 1px solid #dadce0; border-radius: 6px; text-align: center; }
+        .admin-timer-btn { background: #1a73e8; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; cursor: pointer; }
+        .gerencia-divider { border: 0; height: 2px; background: linear-gradient(90deg, transparent, #1a73e8, var(--mexican-pink), transparent); margin: 20px 0 18px 0; }
+        .subreport-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .subreport-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .folder-badge-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
         .folder-badge { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 10px; }
         .folder-checkbox { width: 18px; height: 18px; accent-color: var(--mexican-pink); cursor: pointer; flex-shrink: 0; display: none; }
         .folder-checkbox.active { display: inline-block; }
         .btn-global-delete-admin { background-color: #c5221f; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(197,34,31,0.25); }
-        .btn-global-delete-admin:hover { background-color: #a51a17; }
         .reason-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 10500; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .reason-modal.active { opacity: 1; visibility: visible; }
         .reason-modal-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 380px; text-align: center; }
@@ -176,7 +186,7 @@
             .upload-info { flex-direction: column; align-items: center; text-align: center; }
             .btn-upload-trigger { width: 100%; text-align: center; }
         }
-        .empty-negados { padding: 40px 20px; text-align: center; color: var(--label-color); font-size: 14px; }
+        .empty-negados { padding: 30px 20px; text-align: center; color: var(--label-color); font-size: 13px; }
         .dashboard-footer { margin-top: auto; padding: 20px 0 10px 0; text-align: center; font-size: 11px; color: var(--footer-text); border-top: 1px solid #e0e0e0; line-height: 1.5; }
         .dashboard-footer .author-highlight { color: var(--mexican-pink); font-weight: bold; }
     </style>
@@ -211,7 +221,7 @@
         <div class="reason-modal-box" style="max-width: 400px; text-align: left;">
             <h3 style="margin-bottom: 8px; color: #c5221f; text-align: center;">⚠️ Aviso de Eliminación</h3>
             <p style="font-size: 12px; color: var(--text-color); margin-bottom: 12px; line-height: 1.4;">
-                Los siguientes reportes independientes seleccionados serán <strong>eliminados permanentemente</strong> de Firebase:
+                Las carpetas departamentales seleccionadas serán <strong>eliminadas permanentemente</strong> de Firebase:
             </p>
             <div id="deleteModalSummaryList" style="max-height: 150px; overflow-y: auto; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; margin-bottom: 15px; font-size: 11px;"></div>
             <div style="display: flex; gap: 10px;">
@@ -380,9 +390,10 @@
                             </div>
                         </div>
                     </div>
+
                     <div id="subpane-reportes-activos" class="report-subpane">
-                        <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos Independientes</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Listado de carpetas individuales sincronizadas en tiempo real.</p>
+                        <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas por departamento con folios <code>aaaammdd(#registro)</code>, contador de 36 horas y control gerencial.</p>
                         <div class="metrics-panel">
                             <div class="metric-card">
                                 <span class="metric-icon">📦</span>
@@ -400,15 +411,23 @@
                                 <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">0%</div>
                             </div>
                         </div>
+
                         <div id="vistaListaCarpetasReportes">
+                            <div id="seccionGerenciaReportes" style="display: none;">
+                                <h4 style="font-size: 13px; font-weight: bold; color: #1a73e8; margin-bottom: 8px;">🏢 GERENCIA — REPORTES FINALIZADOS PARA VALIDACIÓN</h4>
+                                <div id="contenedorCarpetasGerencia"></div>
+                                <hr class="gerencia-divider">
+                            </div>
+
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-                                <h4 style="font-size: 13px; font-weight: bold; color: var(--text-color);">📁 CARPETAS INDEPENDIENTES</h4>
+                                <h4 style="font-size: 13px; font-weight: bold; color: var(--text-color);">📁 CARPETAS DE DEPARTAMENTOS</h4>
                                 <div id="containerAdminGlobalDelete"></div>
                             </div>
                             <div id="contenedorCarpetasReportes">
-                                <div class="empty-negados">No hay reportes activos registrados. Sube un archivo y confirma.</div>
+                                <div class="empty-negados">No hay reportes activos registrados.</div>
                             </div>
                         </div>
+
                         <div id="vistaDetalleReporteSeleccionado" style="display: none; margin-top: 15px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
                                 <button class="tab-btn" onclick="cerrarCarpetaReporte()" style="background:#5f6368; color:white;">← Volver a Carpetas</button>
@@ -418,9 +437,13 @@
                             <div id="contenedorProductosReporteAbierto"></div>
                         </div>
                     </div>
+
                     <div id="subpane-historial-reportes" class="report-subpane">
-                        <h3>📜 Historial General de Negados</h3>
-                        <p style="margin-top: 8px; color: var(--label-color); font-size: 13px;">Los reportes activos y sus acciones ahora se gestionan en tiempo real desde Firebase.</p>
+                        <h3 style="font-size: 16px; font-weight: bold; color: #111;">📜 Historial de Reportes Validados</h3>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 12px;">Reportes validados por Gerencia y enviados a historial.</p>
+                        <div id="contenedorHistorialReportes">
+                            <div class="empty-negados">Aún no hay reportes validados en el historial.</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -434,7 +457,6 @@
         </main>
     </div>
 
-    <!-- Integración Firebase Realtime Database (sin guardar reportes en hoja de historial) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
@@ -454,76 +476,162 @@
         const app = initializeApp(firebaseConfig);
         try { getAnalytics(app); } catch (e) {}
         const db = getDatabase(app);
-        const reportesDbRef = ref(db, "reportes_activos");
 
-        onValue(reportesDbRef, (snapshot) => {
-            const raw = snapshot.val() || {};
-            const listaSincronizada = Object.keys(raw).map((key) => {
-                const c = raw[key];
-                const prodsObj = c.productos || {};
-                const productosArr = Object.keys(prodsObj).map((skuKey) => {
-                    const p = prodsObj[skuKey];
-                    return {
-                        sku: String(p.sku || skuKey).trim(),
-                        desc: p.desc || "",
-                        depto: p.depto || c.depto || "Abarrotes",
-                        cant: p.cant || "",
-                        img: p.img || `productos-img/${String(p.sku || skuKey).trim()}.jpg`,
-                        accionAplicada: p.accionAplicada || null
-                    };
-                });
+        function normalizarProductosObj(prodsObj, deptoFallback) {
+            const mapa = prodsObj || {};
+            return Object.keys(mapa).map((skuKey) => {
+                const p = mapa[skuKey];
                 return {
-                    id: c.id || key,
-                    depto: c.depto || "Abarrotes",
-                    fechaCreacion: c.fechaCreacion || "",
-                    productos: productosArr,
+                    sku: String(p.sku || skuKey).trim(),
+                    desc: p.desc || "",
+                    depto: p.depto || deptoFallback || "Abarrotes",
+                    cant: p.cant || "",
+                    img: p.img || `productos-img/${String(p.sku || skuKey).trim()}.jpg`,
+                    accionAplicada: p.accionAplicada || null
+                };
+            });
+        }
+
+        onValue(ref(db, "carpetas_depto"), (snapshot) => {
+            const raw = snapshot.val() || {};
+            const carpetas = Object.keys(raw).map((deptoKey) => {
+                const dObj = raw[deptoKey] || {};
+                const deptoNombre = dObj.depto || deptoKey;
+                const subMap = dObj.subreportes || {};
+                const subreportes = Object.keys(subMap).map((subId) => {
+                    const s = subMap[subId];
+                    return {
+                        id: s.id || subId,
+                        depto: s.depto || deptoNombre,
+                        creadoEnMs: Number(s.creadoEnMs || Date.now()),
+                        duracionMs: Number(s.duracionMs || (36 * 60 * 60 * 1000)),
+                        fechaCreacion: s.fechaCreacion || "",
+                        estado: s.estado || "activo",
+                        finalizadoEnMs: s.finalizadoEnMs || null,
+                        productos: normalizarProductosObj(s.productos, deptoNombre)
+                    };
+                }).sort((a, b) => b.creadoEnMs - a.creadoEnMs);
+
+                return {
+                    depto: deptoNombre,
+                    subreportes,
                     seleccionadoParaEliminar: false
                 };
             });
 
-            window.reportesActivosList = listaSincronizada;
+            window.carpetasDeptoList = carpetas;
             if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
             if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
-            if (window.idCarpetaAbiertaActual && typeof renderizarDetalleCarpetaAbierta === "function") {
+            if (window.contextoCarpetaAbierta && typeof renderizarDetalleCarpetaAbierta === "function") {
                 renderizarDetalleCarpetaAbierta();
             }
         });
 
-        window.guardarCarpetaEnFirebase = async function(carpeta) {
+        onValue(ref(db, "historial_validado"), (snapshot) => {
+            const raw = snapshot.val() || {};
+            window.historialValidadoList = Object.keys(raw).map((key) => {
+                const item = raw[key];
+                return {
+                    id: item.id || key,
+                    depto: item.depto || "Abarrotes",
+                    fechaCreacion: item.fechaCreacion || "",
+                    validadoEn: item.validadoEn || "",
+                    validadoEnMs: Number(item.validadoEnMs || 0),
+                    validadoPor: item.validadoPor || "",
+                    productos: normalizarProductosObj(item.productos, item.depto)
+                };
+            }).sort((a, b) => (b.validadoEnMs || 0) - (a.validadoEnMs || 0));
+
+            if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
+            if (typeof renderizarHistorialGUI === "function") renderizarHistorialGUI();
+        });
+
+        window.agregarSubreporteEnFirebase = async function(subreporte) {
             const productosMap = {};
-            carpeta.productos.forEach((p) => {
+            subreporte.productos.forEach((p) => {
                 const skuKey = String(p.sku || "").trim();
                 if (!skuKey) return;
                 productosMap[skuKey] = {
                     sku: skuKey,
                     desc: p.desc || "",
-                    depto: p.depto || carpeta.depto || "Abarrotes",
+                    depto: p.depto || subreporte.depto,
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || null
                 };
             });
 
-            await set(ref(db, `reportes_activos/${carpeta.id}`), {
-                id: carpeta.id,
-                depto: carpeta.depto,
-                fechaCreacion: carpeta.fechaCreacion,
+            await update(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}`), {
+                depto: subreporte.depto
+            });
+
+            await set(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}/subreportes/${encodeURIComponent(subreporte.id)}`), {
+                id: subreporte.id,
+                depto: subreporte.depto,
+                creadoEnMs: subreporte.creadoEnMs,
+                duracionMs: subreporte.duracionMs || (36 * 60 * 60 * 1000),
+                fechaCreacion: subreporte.fechaCreacion,
+                estado: "activo",
                 productos: productosMap
             });
         };
 
-        window.actualizarAccionEnFirebase = async function(idCarpeta, sku, accionAplicada) {
+        window.actualizarContadorSubreporteEnFirebase = async function(depto, idSubreporte, creadoEnMs, duracionMs) {
+            await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), {
+                creadoEnMs: Number(creadoEnMs),
+                duracionMs: Number(duracionMs)
+            });
+        };
+
+        window.actualizarAccionSubreporteEnFirebase = async function(depto, idSubreporte, sku, accionAplicada) {
             const skuKey = String(sku || "").trim();
-            if (!idCarpeta || !skuKey) return;
-            await update(ref(db, `reportes_activos/${idCarpeta}/productos/${skuKey}`), {
+            if (!depto || !idSubreporte || !skuKey) return;
+            await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}/productos/${skuKey}`), {
                 accionAplicada: accionAplicada || null
             });
         };
 
-        window.eliminarCarpetasEnFirebase = async function(ids) {
-            if (!Array.isArray(ids)) return;
-            for (const id of ids) {
-                await remove(ref(db, `reportes_activos/${id}`));
+        window.moverSubreporteAGerenciaEnFirebase = async function(depto, idSubreporte) {
+            await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), {
+                estado: "gerencia",
+                finalizadoEnMs: Date.now()
+            });
+        };
+
+        window.validarYEnviarAHistorialEnFirebase = async function(subreporte, usuarioValidador) {
+            const ahora = new Date();
+            const productosMap = {};
+            subreporte.productos.forEach((p) => {
+                const skuKey = String(p.sku || "").trim();
+                if (!skuKey) return;
+                productosMap[skuKey] = {
+                    sku: skuKey,
+                    desc: p.desc || "",
+                    depto: p.depto || subreporte.depto,
+                    cant: p.cant || "",
+                    img: p.img || `productos-img/${skuKey}.jpg`,
+                    accionAplicada: p.accionAplicada || null
+                };
+            });
+
+            const historialId = `${subreporte.id.replace(/[^a-zA-Z0-9_-]/g, "_")}-${Date.now()}`;
+            await set(ref(db, `historial_validado/${historialId}`), {
+                id: subreporte.id,
+                depto: subreporte.depto,
+                fechaCreacion: subreporte.fechaCreacion || "",
+                validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+                validadoEnMs: Date.now(),
+                validadoPor: usuarioValidador || "",
+                productos: productosMap
+            });
+
+            await remove(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}/subreportes/${encodeURIComponent(subreporte.id)}`));
+        };
+
+        window.eliminarCarpetasDeptoEnFirebase = async function(deptos) {
+            if (!Array.isArray(deptos)) return;
+            for (const d of deptos) {
+                await remove(ref(db, `carpetas_depto/${encodeURIComponent(d)}`));
             }
         };
     </script>
@@ -534,8 +642,12 @@
         const DEPARTAMENTOS_PREDETERMINADOS = [
             "Alimentación", "Panadería", "Perecederos", "Abarrotes", "Hogar",
             "Carnes", "Salchichonería", "Tortillería", "Repostería",
-            "Alimentos Preparados", "Pescados y Mariscos", "Gerencia", "Mesa de Control"
+            "Alimentos Preparados", "Pescados y Mariscos", "Gerencia", "La Comer en tu Casa",
+            "Mesa de Control", "Recursos Humanos"
         ];
+        const DEPTOS_VISION_TODOS = ["Gerencia", "La Comer en tu Casa", "Mesa de Control", "Recursos Humanos"];
+        const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
+
         const form = document.getElementById('accessForm');
         const mensajeAlerta = document.getElementById('mensajeAlerta');
         const loginSection = document.getElementById('login-section');
@@ -568,8 +680,10 @@
         let escaneoBloqueadoEnfriamiento = false;
         let temporizadorInactividad;
         const TIEMPO_INACTIVIDAD = 20 * 60 * 1000;
-        window.reportesActivosList = [];
-        window.idCarpetaAbiertaActual = null;
+
+        window.carpetasDeptoList = [];
+        window.historialValidadoList = [];
+        window.contextoCarpetaAbierta = null;
         let indexProductoReporteError = null;
         let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
@@ -617,6 +731,7 @@
                 tickerTrack.style.animation = `tickerScroll ${Math.max(lista.length * 14, 40)}s linear infinite`;
             } catch (error) {}
         }
+
         let tabId = sessionStorage.getItem('lcc_tab_id');
         if (!tabId) { tabId = 'tab_' + Math.random().toString(36).substring(2); sessionStorage.setItem('lcc_tab_id', tabId); }
 
@@ -651,6 +766,7 @@
                 } catch (e) { localStorage.removeItem('lcc_sesion'); }
             } else { loginSection.style.display = "flex"; dashboard.style.display = "none"; }
         }
+
         function reiniciarTemporizadorInactividad() {
             if (!localStorage.getItem('lcc_sesion')) return;
             clearTimeout(temporizadorInactividad);
@@ -679,7 +795,8 @@
                 clearTimeout(timeoutId);
                 const result = await response.json();
                 if (result && result.departments && result.departments.length > 0) {
-                    poblarSelectDepartamentos(result.departments);
+                    const mezclados = [...new Set([...result.departments, ...DEPARTAMENTOS_PREDETERMINADOS])];
+                    poblarSelectDepartamentos(mezclados);
                 }
             } catch (error) {}
         }
@@ -712,6 +829,7 @@
             const targetPane = document.getElementById(`subpane-${subId}`);
             if (targetPane) targetPane.classList.add('active');
             if (subId === 'reportes-activos') renderizarReportesActivosGUI();
+            if (subId === 'historial-reportes') renderizarHistorialGUI();
             cerrarTodo();
         }
         function cambiarSeccion(nombreSeccion, tituloFranja, elementoMenu, guardar = true) {
@@ -731,6 +849,7 @@
             mostrarLoader("Cerrando sesión");
             setTimeout(() => { localStorage.removeItem('lcc_sesion'); localStorage.removeItem('lcc_active_tab_owner'); location.reload(); }, 500);
         }
+
         function guardarEstadoCompleto() {
             if (!sesionActualGlobal) return;
             localStorage.setItem(`lcc_estado_completo_${sesionActualGlobal.empleado}`, JSON.stringify({
@@ -738,7 +857,8 @@
                 subArchivo: document.getElementById('uploadSub').textContent,
                 pendientes: listaPendientesGlobal,
                 revisados: listaRevisadosGlobal,
-                reportesActivos: window.reportesActivosList
+                carpetasDepto: window.carpetasDeptoList,
+                historialValidado: window.historialValidadoList
             }));
         }
         function cargarDatosPersistidos(empId) {
@@ -750,28 +870,30 @@
                     document.getElementById('uploadSub').textContent = parsed.subArchivo || "Sesión restaurada.";
                     listaPendientesGlobal = parsed.pendientes || [];
                     listaRevisadosGlobal = parsed.revisados || [];
-                    if (Array.isArray(parsed.reportesActivos) && parsed.reportesActivos.length > 0 && window.reportesActivosList.length === 0) {
-                        window.reportesActivosList = parsed.reportesActivos;
+                    if (Array.isArray(parsed.carpetasDepto) && window.carpetasDeptoList.length === 0) {
+                        window.carpetasDeptoList = parsed.carpetasDepto;
+                    }
+                    if (Array.isArray(parsed.historialValidado) && window.historialValidadoList.length === 0) {
+                        window.historialValidadoList = parsed.historialValidado;
                     }
                     renderizarVistaActual();
                     renderizarReportesActivosGUI();
+                    renderizarHistorialGUI();
                 } catch (e) {}
             }
         }
-        function obtenerUrlImagenProducto(sku) {
-            let skuLimpio = String(sku).trim();
-            return `productos-img/${skuLimpio}.jpg`;
-        }
+
+        function obtenerUrlImagenProducto(sku) { return `productos-img/${String(sku).trim()}.jpg`; }
         function abrirZoomImagen(urlImg) {
             const img = document.getElementById('zoomModalImg');
-            img.src = urlImg;
-            img.style.transform = "scale(1)";
+            img.src = urlImg; img.style.transform = "scale(1)";
             abrirModal('imageZoomModal');
         }
         function cerrarZoomImagen() { cerrarModal('imageZoomModal'); }
         function toggleZoomEfecto(imgElement) {
             imgElement.style.transform = imgElement.style.transform === "scale(1.8)" ? "scale(1)" : "scale(1.8)";
         }
+
         async function procesarArchivoAdjunto(file) {
             if (!file) return;
             mostrarLoader(`Analizando reporte oficial: "${file.name}"`);
@@ -796,6 +918,7 @@
                 reader.readAsText(file);
             }
         }
+
         async function extraerTablasYProductos(bloquesTablas, nombreArchivo) {
             document.getElementById('uploadTitle').textContent = `Archivo cargado: ${nombreArchivo}`;
             let nuevosProductos = [];
@@ -803,8 +926,8 @@
             document.getElementById('uploadSub').textContent = `Se identificaron ${totalTablas} tablas en el documento. Analizando...`;
 
             const palabrasExcluidas = [
-                "PÁGINA", "COMERCIAL", "CITY", "FRESKO", "REPORTE", "AUDITORÍA", "ARTÍCULOS", 
-                "NEGADOS", "SUCURSAL", "CÓDIGO", "BARRAS", "DESCRIPCIÓN", "DIVISIÓN", "ESTATUS", 
+                "PÁGINA", "COMERCIAL", "CITY", "FRESKO", "REPORTE", "AUDITORÍA", "ARTÍCULOS",
+                "NEGADOS", "SUCURSAL", "CÓDIGO", "BARRAS", "DESCRIPCIÓN", "DIVISIÓN", "ESTATUS",
                 "FOLIO", "CREACIÓN", "FINALIZADO", "CANTIDAD", "PEDIDA", "ENTREGADA", "NEGADA", "HOGAR", "%",
                 "ALIMENTACION", "ALIMENTACIÓN", "ABARROTES", "PERECEDEROS", "PANADERIA", "PANADERÍA",
                 "CARNES", "SALCHICHONERIA", "SALCHICHONERÍA", "TORTILLERIA", "TORTILLERÍA", "REPOSTERIA", "REPOSTERÍA", "ALIMENTOS", "PREPARADOS", "PESCADOS", "MARISCOS"
@@ -949,16 +1072,7 @@
         }
 
         function aplicarModoEdicionDOM(activar) {
-            const excluidos = ["La Comer en tu Casa", "Gerencia", "Mesa de Control", "Recursos Humanos"];
-            let departamentosDisponibles = [];
-            if (selectDepartamento && selectDepartamento.options.length > 1) {
-                for (let i = 0; i < selectDepartamento.options.length; i++) {
-                    let val = selectDepartamento.options[i].value;
-                    if (val && !excluidos.includes(val)) departamentosDisponibles.push(val);
-                }
-            }
-            if (departamentosDisponibles.length === 0) departamentosDisponibles = DEPARTAMENTOS_PREDETERMINADOS;
-
+            let departamentosDisponibles = [...DEPARTAMENTOS_PREDETERMINADOS];
             document.querySelectorAll('.negado-card-item').forEach((card, idx) => {
                 const skuSpan = card.querySelector('.sku-val'), descSpan = card.querySelector('.desc-val'), cantSpan = card.querySelector('.cant-val'), deptoContainer = card.querySelector('.negado-depto-badge');
                 if (activar && !skuSpan.querySelector('input')) {
@@ -977,6 +1091,25 @@
             });
         }
 
+        function obtenerSubreporteActual() {
+            const ctx = window.contextoCarpetaAbierta;
+            if (!ctx) return null;
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === ctx.depto);
+            if (!carpeta) return null;
+            return carpeta.subreportes.find(s => s.id === ctx.idSubreporte) || null;
+        }
+
+        function puedeEditarSubreporte(sub) {
+            if (!sub || !sesionActualGlobal || sub.estado !== 'activo') return false;
+            if (sesionActualGlobal.departamento === 'Gerencia' && sesionActualGlobal.departamento !== sub.depto) {
+                return false;
+            }
+            if (sesionActualGlobal.isAdmin || DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento)) {
+                return true;
+            }
+            return sesionActualGlobal.departamento === sub.depto;
+        }
+
         function abrirEscanerAlta() {
             contextoEscanerActual = 'alta';
             document.getElementById('manualScanInput').style.display = "block";
@@ -985,16 +1118,19 @@
             abrirModalEscanerGenerico();
         }
         function abrirEscanerActivo() {
+            const sub = obtenerSubreporteActual();
+            if (!sub || !puedeEditarSubreporte(sub)) {
+                alert("Este reporte está en modo solo visualización y no admite cambios.");
+                return;
+            }
             contextoEscanerActual = 'activo';
-            let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            let nombreDepto = carpetaActual ? carpetaActual.depto : "";
             const areasConEscaneo = ['Perecederos', 'Carnes', 'Salchichonería', 'Panadería', 'Tortillería', 'Repostería', 'Alimentos Preparados', 'Pescados y Mariscos'];
             const manualInput = document.getElementById('manualScanInput');
             const btnReg = document.getElementById('btnRegistrarManual');
-            if (areasConEscaneo.includes(nombreDepto)) {
+            if (areasConEscaneo.includes(sub.depto)) {
                 manualInput.style.display = "block";
                 btnReg.style.display = "block";
-                document.getElementById('scanSubtitleInfo').textContent = `Escaneo / Búsqueda activa (${nombreDepto}):`;
+                document.getElementById('scanSubtitleInfo').textContent = `Escaneo / Búsqueda activa (${sub.depto}):`;
             } else {
                 manualInput.style.display = "none";
                 btnReg.style.display = "none";
@@ -1030,8 +1166,8 @@
             let fuente = [];
             if (contextoEscanerActual === 'alta') fuente = listaPendientesGlobal;
             else {
-                let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-                if (carpetaActual) fuente = carpetaActual.productos.filter(item => !item.accionAplicada);
+                const sub = obtenerSubreporteActual();
+                if (sub && puedeEditarSubreporte(sub)) fuente = sub.productos.filter(item => !item.accionAplicada);
             }
             let matches = fuente.filter(item => item.desc.includes(q) || item.sku.includes(q));
             if (matches.length === 0) { list.innerHTML = `<div class="autocomplete-item" style="color:red;">No encontrado.</div>`; list.style.display = "block"; return; }
@@ -1060,13 +1196,53 @@
             } else { alert("Artículo no encontrado en pendientes."); }
         }
         function procesarSkuEscaneadoReporteActivo(code) {
-            let carpetaActual = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            if (!carpetaActual) return;
-            let idx = carpetaActual.productos.findIndex(item => (item.sku.includes(code) || item.desc.includes(code.toUpperCase())) && !item.accionAplicada);
+            const sub = obtenerSubreporteActual();
+            if (!sub || !puedeEditarSubreporte(sub)) return;
+            let idx = sub.productos.findIndex(item => (item.sku.includes(code) || item.desc.includes(code.toUpperCase())) && !item.accionAplicada);
             if (idx !== -1) {
                 ejecutarAccionOperativaCarpeta(idx, "Se exhibe en mueble");
                 cerrarEscaner();
-            } else { alert("Artículo no encontrado o ya atendido en esta carpeta."); }
+            } else { alert("Artículo no encontrado o ya atendido en este reporte."); }
+        }
+
+        function generarFolioPersonalizado(fechaObj) {
+            const y = fechaObj.getFullYear();
+            const m = String(fechaObj.getMonth() + 1).padStart(2, '0');
+            const d = String(fechaObj.getDate()).padStart(2, '0');
+            const prefijo = `${y}${m}${d}`;
+
+            let maxNum = 0;
+            const regex = new RegExp(`^${prefijo}\\((\\d+)\\)$`);
+            window.carpetasDeptoList.forEach(c => {
+                c.subreportes.forEach(s => {
+                    const match = String(s.id || "").match(regex);
+                    if (match) {
+                        const n = parseInt(match[1], 10);
+                        if (n > maxNum) maxNum = n;
+                    }
+                });
+            });
+            window.historialValidadoList.forEach(h => {
+                const match = String(h.id || "").match(regex);
+                if (match) {
+                    const n = parseInt(match[1], 10);
+                    if (n > maxNum) maxNum = n;
+                }
+            });
+
+            const siguiente = String(maxNum + 1).padStart(2, '0');
+            return `${prefijo}(${siguiente})`;
+        }
+
+        function insertarSubreporteLocal(subreporte) {
+            let carpeta = window.carpetasDeptoList.find(c => c.depto === subreporte.depto);
+            if (!carpeta) {
+                carpeta = { depto: subreporte.depto, subreportes: [], seleccionadoParaEliminar: false };
+                window.carpetasDeptoList.push(carpeta);
+            }
+            if (!carpeta.subreportes.some(s => s.id === subreporte.id)) {
+                carpeta.subreportes.unshift(subreporte);
+            }
         }
 
         function confirmarReporte() {
@@ -1074,36 +1250,33 @@
                 alert("La lista de pendientes está vacía. Sube un archivo con artículos negados primero.");
                 return;
             }
-            mostrarLoader("Publicando reporte en Firebase...");
+            mostrarLoader("Publicando reportes en Firebase...");
             setTimeout(async () => {
-                let ahora = new Date();
-                let fechaHoraStr = ahora.toLocaleDateString() + ' - ' + ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                let departamentosPresentes = [...new Set(listaPendientesGlobal.map(item => item.depto || "Abarrotes"))];
+                const ahoraMs = Date.now();
+                const ahora = new Date(ahoraMs);
+                const fechaHoraStr = `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                const departamentosPresentes = [...new Set(listaPendientesGlobal.map(item => item.depto || "Abarrotes"))];
 
-                for (let depto of departamentosPresentes) {
-                    let productosDepto = listaPendientesGlobal
+                for (const depto of departamentosPresentes) {
+                    const productosDepto = listaPendientesGlobal
                         .filter(item => (item.depto || "Abarrotes") === depto)
                         .map(item => ({ ...item, accionAplicada: null }));
 
                     if (productosDepto.length > 0) {
-                        let nuevaCarpeta = {
-                            id: 'REP-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 90 + 10),
+                        const folioPersonalizado = generarFolioPersonalizado(ahora);
+                        const nuevoSub = {
+                            id: folioPersonalizado,
                             depto: depto,
+                            creadoEnMs: ahoraMs,
+                            duracionMs: DURACION_CONTADOR_DEFECTO_MS,
                             fechaCreacion: fechaHoraStr,
-                            productos: productosDepto,
-                            seleccionadoParaEliminar: false
+                            estado: "activo",
+                            productos: productosDepto
                         };
 
-                        if (typeof window.guardarCarpetaEnFirebase === "function") {
-                            try {
-                                await window.guardarCarpetaEnFirebase(nuevaCarpeta);
-                            } catch (e) {
-                                console.error("Error al guardar en Firebase:", e);
-                            }
-                        }
-
-                        if (!window.reportesActivosList.some(c => c.id === nuevaCarpeta.id)) {
-                            window.reportesActivosList.push(nuevaCarpeta);
+                        insertarSubreporteLocal(nuevoSub);
+                        if (typeof window.agregarSubreporteEnFirebase === "function") {
+                            try { await window.agregarSubreporteEnFirebase(nuevoSub); } catch (e) {}
                         }
                     }
                 }
@@ -1122,39 +1295,162 @@
 
         function filtrarNegadosPorDepto() { renderizarVistaActual(); }
 
+        function formatearContadorRestante(sub) {
+            const creadoEnMs = Number(sub.creadoEnMs || Date.now());
+            const duracionMs = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
+            const restante = (creadoEnMs + duracionMs) - Date.now();
+            if (restante <= 0) {
+                return { texto: "⏱️ 00:00:00 (Vencido)", vencido: true, horasRestantes: 0 };
+            }
+            const totalSeg = Math.floor(restante / 1000);
+            const horas = String(Math.floor(totalSeg / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((totalSeg % 3600) / 60)).padStart(2, '0');
+            const segs = String(totalSeg % 60).padStart(2, '0');
+            const horasDecimal = Number((restante / (1000 * 60 * 60)).toFixed(1));
+            return { texto: `⏳ ${horas}:${mins}:${segs}`, vencido: false, horasRestantes: horasDecimal };
+        }
+
+        async function ajustarContadorAdmin(depto, idSubreporte, inputId) {
+            if (!sesionActualGlobal || !sesionActualGlobal.isAdmin) {
+                alert("Solo los perfiles con Admin activado pueden modificar el contador.");
+                return;
+            }
+            const inputEl = document.getElementById(inputId);
+            if (!inputEl) return;
+            const nuevasHoras = parseFloat(inputEl.value);
+            if (isNaN(nuevasHoras) || nuevasHoras < 0) {
+                alert("Ingresa una cantidad válida de horas (0 o mayor).");
+                return;
+            }
+            const nuevaDuracionMs = Math.round(nuevasHoras * 60 * 60 * 1000);
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
+            if (!sub) return;
+
+            sub.creadoEnMs = Date.now();
+            sub.duracionMs = nuevaDuracionMs;
+            guardarEstadoCompleto();
+            renderizarReportesActivosGUI();
+            if (window.contextoCarpetaAbierta && window.contextoCarpetaAbierta.idSubreporte === idSubreporte) {
+                renderizarDetalleCarpetaAbierta();
+            }
+            if (typeof window.actualizarContadorSubreporteEnFirebase === "function") {
+                try { await window.actualizarContadorSubreporteEnFirebase(depto, idSubreporte, sub.creadoEnMs, sub.duracionMs); } catch (e) {}
+            }
+        }
+
+        function puedeVerTodosDepartamentos() {
+            if (!sesionActualGlobal) return false;
+            return Boolean(sesionActualGlobal.isAdmin) || DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento);
+        }
+
+        function puedeVerSeccionGerencia() {
+            if (!sesionActualGlobal) return false;
+            return Boolean(sesionActualGlobal.isAdmin) || sesionActualGlobal.departamento === "Gerencia";
+        }
+
+        function puedeValidarEnGerencia() {
+            if (!sesionActualGlobal) return false;
+            return sesionActualGlobal.departamento === "Gerencia";
+        }
+
+        function puedeVerCarpetaActiva(deptoCarpeta) {
+            if (!sesionActualGlobal) return false;
+            if (puedeVerTodosDepartamentos()) return true;
+            return sesionActualGlobal.departamento === deptoCarpeta;
+        }
+
         function renderizarReportesActivosGUI() {
             let totalNegados = 0, totalTrabajados = 0;
-            window.reportesActivosList.forEach(carpeta => {
-                totalNegados += carpeta.productos.length;
-                totalTrabajados += carpeta.productos.filter(p => p.accionAplicada !== null && p.accionAplicada !== "").length;
+            const verGerencia = puedeVerSeccionGerencia();
+
+            window.carpetasDeptoList.forEach(carpeta => {
+                if (puedeVerCarpetaActiva(carpeta.depto)) {
+                    carpeta.subreportes.forEach(sub => {
+                        if (sub.estado === 'activo') {
+                            totalNegados += sub.productos.length;
+                            totalTrabajados += sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+                        }
+                    });
+                }
+                if (verGerencia) {
+                    carpeta.subreportes.forEach(sub => {
+                        if (sub.estado === 'gerencia') {
+                            totalNegados += sub.productos.length;
+                            totalTrabajados += sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+                        }
+                    });
+                }
             });
-            let porcentaje = totalNegados > 0 ? Math.round((totalTrabajados / totalNegados) * 100) : 0;
+
+            const porcentaje = totalNegados > 0 ? Math.round((totalTrabajados / totalNegados) * 100) : 0;
             document.getElementById('metricNegados').textContent = totalNegados;
             document.getElementById('metricTrabajados').textContent = totalTrabajados;
             document.getElementById('metricAbasto').textContent = `${porcentaje}%`;
+
+            const seccionGerencia = document.getElementById('seccionGerenciaReportes');
+            const contenedorGerencia = document.getElementById('contenedorCarpetasGerencia');
+            if (verGerencia) {
+                seccionGerencia.style.display = "block";
+                const subsGerencia = [];
+                window.carpetasDeptoList.forEach(c => {
+                    c.subreportes.forEach(s => {
+                        if (s.estado === 'gerencia') subsGerencia.push(s);
+                    });
+                });
+
+                if (subsGerencia.length === 0) {
+                    contenedorGerencia.innerHTML = `<div class="empty-negados">No hay reportes finalizados pendientes en Gerencia.</div>`;
+                } else {
+                    let htmlGer = "";
+                    const permitirValidar = puedeValidarEnGerencia();
+                    subsGerencia.forEach(sub => {
+                        const trabajadosSub = sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+                        htmlGer += `
+                            <div class="folder-card-item gerencia-folder">
+                                <div class="folder-info" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">
+                                    <span class="folder-title">🏢 ${sub.depto} <span style="font-size:11px; color:var(--label-color);">(${sub.id})</span></span>
+                                    <span class="folder-sub">Solo visualización · Movimientos realizados: ${trabajadosSub}/${sub.productos.length}</span>
+                                </div>
+                                <div class="folder-badge-group">
+                                    <button class="tab-btn" style="background:#5f6368; color:white; padding:6px 10px; font-size:11px;" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">👁️ Ver movimientos</button>
+                                    ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Solo lectura</span>`}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    contenedorGerencia.innerHTML = htmlGer;
+                }
+            } else {
+                seccionGerencia.style.display = "none";
+            }
 
             const containerCarpetas = document.getElementById('contenedorCarpetasReportes');
             const containerAdminBtn = document.getElementById('containerAdminGlobalDelete');
             containerCarpetas.innerHTML = "";
             containerAdminBtn.innerHTML = "";
 
-            if (window.reportesActivosList.length === 0) {
-                containerCarpetas.innerHTML = `<div class="empty-negados">No hay reportes activos registrados. Sube un archivo y confirma.</div>`;
+            const carpetasVisiblesActivas = window.carpetasDeptoList.filter(carpeta => {
+                if (!puedeVerCarpetaActiva(carpeta.depto)) return false;
+                return carpeta.subreportes.some(s => s.estado === 'activo');
+            });
+
+            if (carpetasVisiblesActivas.length === 0) {
+                containerCarpetas.innerHTML = `<div class="empty-negados">No hay reportes activos para mostrar.</div>`;
                 modoSeleccionEliminacionActivo = false;
                 return;
             }
 
-            let esAdmin = sesionActualGlobal && sesionActualGlobal.isAdmin;
-            if (esAdmin && window.reportesActivosList.length > 0) {
+            const esAdmin = Boolean(sesionActualGlobal && sesionActualGlobal.isAdmin);
+            if (esAdmin) {
                 if (!modoSeleccionEliminacionActivo) {
-                    containerAdminBtn.innerHTML = `<button class="btn-global-delete-admin" onclick="activarModoSeleccionEliminar()">🗑️ Eliminar Reportes</button>`;
+                    containerAdminBtn.innerHTML = `<button class="btn-global-delete-admin" onclick="activarModoSeleccionEliminar()">🗑️ Eliminar Carpetas</button>`;
                 } else {
-                    let todosSeleccionados = window.reportesActivosList.length > 0 && window.reportesActivosList.every(c => c.seleccionadoParaEliminar);
-                    let textoSeleccionarTodo = todosSeleccionados ? "Deseleccionar todo" : "Seleccionar todo";
+                    const todosSeleccionados = carpetasVisiblesActivas.every(c => c.seleccionadoParaEliminar);
                     containerAdminBtn.innerHTML = `
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                             <button class="tab-btn" style="background:#5f6368; color:white; padding:6px 10px; font-size:11px;" onclick="cancelarModoSeleccionEliminar()">Cancelar</button>
-                            <button class="tab-btn" style="background:#1a73e8; color:white; padding:6px 10px; font-size:11px;" onclick="toggleSeleccionarTodasCarpetas()">${textoSeleccionarTodo}</button>
+                            <button class="tab-btn" style="background:#1a73e8; color:white; padding:6px 10px; font-size:11px;" onclick="toggleSeleccionarTodasCarpetas()">${todosSeleccionados ? "Deseleccionar todo" : "Seleccionar todo"}</button>
                             <button class="btn-global-delete-admin" style="background-color: #137333;" onclick="confirmarSeleccionEliminar()">Confirmar</button>
                         </div>
                     `;
@@ -1162,91 +1458,229 @@
             }
 
             let htmlCarpetas = "";
-            window.reportesActivosList.forEach(carpeta => {
-                let depto = carpeta.depto;
-                let pendientesCarpeta = carpeta.productos.filter(p => !p.accionAplicada).length;
-                let iconoDepto = "📁";
-                if (depto === "Perecederos" || depto === "Carnes") iconoDepto = "🥩";
-                else if (depto === "Salchichonería") iconoDepto = "🥓";
-                else if (depto === "Alimentación") iconoDepto = "🥗";
-                else if (depto === "Panadería" || depto === "Repostería") iconoDepto = "🥖";
-                else if (depto === "Tortillería") iconoDepto = "🌽";
-                else if (depto === "Alimentos Preparados") iconoDepto = "🍲";
-                else if (depto === "Pescados y Mariscos") iconoDepto = "🐟";
-                else if (depto === "Abarrotes") iconoDepto = "🛒";
-                else if (depto === "Hogar") iconoDepto = "🏠";
+            carpetasVisiblesActivas.forEach(carpeta => {
+                const subsActivos = carpeta.subreportes.filter(s => s.estado === 'activo');
+                const totalProds = subsActivos.reduce((acc, s) => acc + s.productos.length, 0);
+                const totalPend = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
+                const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onchange="toggleSeleccionCarpeta('${carpeta.depto}', this.checked)">`;
+                const editableCarpeta = puedeEditarSubreporte(subsActivos[0]);
 
-                let checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" data-id="${carpeta.id}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onchange="toggleSeleccionCarpeta('${carpeta.id}', this.checked)">`;
-                htmlCarpetas += `
-                    <div class="folder-card-item">
-                        <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1; min-width: 0;">
-                            ${checkboxHtml}
-                            <div class="folder-info" onclick="${modoSeleccionEliminacionActivo ? '' : `abrirCarpetaIndependiente('${carpeta.id}')`}">
-                                <span class="folder-title">${iconoDepto} ${depto} <span style="font-size:11px; color:var(--label-color);">(${carpeta.id})</span></span>
-                                <span class="folder-sub">Total productos: ${carpeta.productos.length} ítems</span>
+                let subHtml = "";
+                subsActivos.forEach((sub, idxSub) => {
+                    const trabajadosSub = sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+                    const timerInfo = formatearContadorRestante(sub);
+                    const puedeFinalizar = editableCarpeta && trabajadosSub > 0;
+                    const inputCounterId = `hrs-${carpeta.depto.replace(/[^a-zA-Z0-9]/g, "")}-${idxSub}`;
+                    const creadoBase = Number(sub.creadoEnMs || Date.now());
+                    const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
+
+                    subHtml += `
+                        <div class="subreport-box">
+                            <div class="subreport-header">
+                                <div>
+                                    <strong style="font-size:12px;">${sub.id}</strong>
+                                    <span class="folder-sub"> · ${sub.fechaCreacion || ""} · Trabajados: ${trabajadosSub}/${sub.productos.length}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}">${timerInfo.texto}</span>
+                                    ${esAdmin ? `
+                                        <span class="admin-timer-controls" title="Ajustar contador en horas">
+                                            <input id="${inputCounterId}" class="admin-timer-input" type="number" step="0.5" min="0" value="${timerInfo.horasRestantes}">
+                                            <button class="admin-timer-btn" onclick="ajustarContadorAdmin('${carpeta.depto}', '${sub.id}', '${inputCounterId}')">⏱️ Guardar</button>
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${carpeta.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">${editableCarpeta ? '📂 Abrir reporte' : '👁️ Solo visualizar'}</button>
+                                ${puedeFinalizar ? `<button class="btn-finalizar-reporte" onclick="finalizarReporteSub('${carpeta.depto}', '${sub.id}')">✅ Finalizar reporte</button>` : ''}
                             </div>
                         </div>
-                        <div class="folder-badge-group">
-                            <span class="folder-badge">${pendientesCarpeta} Pendientes</span>
+                    `;
+                });
+
+                htmlCarpetas += `
+                    <div class="folder-card-item">
+                        <div style="display:flex; align-items:center; gap:10px; width:100%;">
+                            ${checkboxHtml}
+                            <div class="folder-info">
+                                <span class="folder-title">📁 ${carpeta.depto} <span class="folder-badge">${subsActivos.length} reporte(s)</span></span>
+                                <span class="folder-sub">Total artículos: ${totalProds} · Pendientes: ${totalPend}</span>
+                            </div>
                         </div>
+                        <div style="width:100%; margin-top:6px;">${subHtml}</div>
                     </div>
                 `;
             });
             containerCarpetas.innerHTML = htmlCarpetas;
         }
 
-        function activarModoSeleccionEliminar() { modoSeleccionEliminacionActivo = true; window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false); renderizarReportesActivosGUI(); }
-        function cancelarModoSeleccionEliminar() { modoSeleccionEliminacionActivo = false; window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = false); renderizarReportesActivosGUI(); }
-        function toggleSeleccionarTodasCarpetas() {
-            let todosSeleccionados = window.reportesActivosList.every(c => c.seleccionadoParaEliminar);
-            window.reportesActivosList.forEach(c => c.seleccionadoParaEliminar = !todosSeleccionados);
+        setInterval(() => {
+            document.querySelectorAll('.timer-pill[data-creado]').forEach(el => {
+                const creado = Number(el.getAttribute('data-creado'));
+                const duracion = Number(el.getAttribute('data-duracion') || DURACION_CONTADOR_DEFECTO_MS);
+                const info = formatearContadorRestante({ creadoEnMs: creado, duracionMs: duracion });
+                el.textContent = info.texto;
+                if (info.vencido) el.classList.add('expired');
+                else el.classList.remove('expired');
+            });
+        }, 1000);
+
+        async function finalizarReporteSub(depto, idSubreporte) {
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
+            if (!sub || !puedeEditarSubreporte(sub)) return;
+            const trabajados = sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+            if (trabajados === 0) {
+                alert("Debes registrar al menos una acción en algún producto antes de finalizar el reporte.");
+                return;
+            }
+            if (!confirm(`¿Finalizar el reporte ${idSubreporte} de ${depto}? Pasará a Gerencia y ya no podrá modificarse.`)) return;
+
+            mostrarLoader("Enviando a Gerencia...");
+            sub.estado = "gerencia";
+            sub.finalizadoEnMs = Date.now();
+            guardarEstadoCompleto();
+            renderizarReportesActivosGUI();
+            if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
+                try { await window.moverSubreporteAGerenciaEnFirebase(depto, idSubreporte); } catch (e) {}
+            }
+            ocultarLoader();
+        }
+
+        async function validarAccionesReporte(depto, idSubreporte) {
+            if (!puedeValidarEnGerencia()) {
+                alert("Solo los perfiles asignados al departamento de Gerencia pueden Validar Acción.");
+                return;
+            }
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
+            if (!sub) return;
+            if (!confirm(`¿Validar las acciones del reporte ${idSubreporte} (${depto}) y enviarlo a Historial?`)) return;
+
+            mostrarLoader("Validando acciones y enviando a Historial...");
+            const ahora = new Date();
+            const itemHist = {
+                id: sub.id,
+                depto: sub.depto,
+                fechaCreacion: sub.fechaCreacion,
+                validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+                validadoEnMs: Date.now(),
+                validadoPor: sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "",
+                productos: [...sub.productos]
+            };
+
+            carpeta.subreportes = carpeta.subreportes.filter(s => s.id !== idSubreporte);
+            if (!window.historialValidadoList.some(h => h.id === itemHist.id && h.validadoEn === itemHist.validadoEn)) {
+                window.historialValidadoList.unshift(itemHist);
+            }
+
+            if (window.contextoCarpetaAbierta && window.contextoCarpetaAbierta.idSubreporte === idSubreporte) {
+                cerrarCarpetaReporte();
+            }
+
+            guardarEstadoCompleto();
+            renderizarReportesActivosGUI();
+            renderizarHistorialGUI();
+
+            if (typeof window.validarYEnviarAHistorialEnFirebase === "function") {
+                try {
+                    await window.validarYEnviarAHistorialEnFirebase(sub, itemHist.validadoPor);
+                } catch (e) {}
+            }
+            ocultarLoader();
+            const subitems = document.querySelectorAll('#submenuReportes .submenu-item');
+            seleccionarSubreporte('historial-reportes', 'Historial', subitems[2] || null);
+        }
+
+        function renderizarHistorialGUI() {
+            const cont = document.getElementById('contenedorHistorialReportes');
+            if (!cont) return;
+            const lista = window.historialValidadoList || [];
+            if (lista.length === 0) {
+                cont.innerHTML = `<div class="empty-negados">Aún no hay reportes validados en el historial.</div>`;
+                return;
+            }
+            let html = "";
+            lista.forEach(item => {
+                const trabajados = item.productos.filter(p => Boolean(p.accionAplicada));
+                let detalleProds = trabajados.map(p => `<div style="font-size:11px; padding:4px 0; border-bottom:1px dashed #eee;">• <strong>SKU ${p.sku}</strong> — ${p.desc} → <span style="color:#137333; font-weight:bold;">${p.accionAplicada}</span></div>`).join("");
+                if (!detalleProds) detalleProds = `<div style="font-size:11px; color:var(--label-color);">Sin acciones registradas.</div>`;
+                html += `
+                    <div class="folder-card-item gerencia-folder">
+                        <div class="folder-info" style="cursor:default;">
+                            <span class="folder-title">📜 ${item.depto} (${item.id}) <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span></span>
+                            <span class="folder-sub">Validado: ${item.validadoEn || "-"} · Por: ${item.validadoPor || "-"}</span>
+                            <div style="margin-top:8px;">${detalleProds}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            cont.innerHTML = html;
+        }
+
+        function activarModoSeleccionEliminar() {
+            modoSeleccionEliminacionActivo = true;
+            window.carpetasDeptoList.forEach(c => c.seleccionadoParaEliminar = false);
             renderizarReportesActivosGUI();
         }
-        function toggleSeleccionCarpeta(idCarpeta, seleccionado) {
-            let carpeta = window.reportesActivosList.find(c => c.id === idCarpeta);
+        function cancelarModoSeleccionEliminar() {
+            modoSeleccionEliminacionActivo = false;
+            window.carpetasDeptoList.forEach(c => c.seleccionadoParaEliminar = false);
+            renderizarReportesActivosGUI();
+        }
+        function toggleSeleccionarTodasCarpetas() {
+            const visibles = window.carpetasDeptoList.filter(c => puedeVerCarpetaActiva(c.depto) && c.subreportes.some(s => s.estado === 'activo'));
+            const todos = visibles.every(c => c.seleccionadoParaEliminar);
+            visibles.forEach(c => c.seleccionadoParaEliminar = !todos);
+            renderizarReportesActivosGUI();
+        }
+        function toggleSeleccionCarpeta(depto, seleccionado) {
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
             if (carpeta) carpeta.seleccionadoParaEliminar = seleccionado;
         }
         function confirmarSeleccionEliminar() {
-            let seleccionados = window.reportesActivosList.filter(c => c.seleccionadoParaEliminar);
+            const seleccionados = window.carpetasDeptoList.filter(c => c.seleccionadoParaEliminar);
             if (seleccionados.length === 0) { alert("Selecciona al menos una carpeta."); return; }
             const summaryListContainer = document.getElementById('deleteModalSummaryList');
             summaryListContainer.innerHTML = "";
             seleccionados.forEach(c => {
-                let div = document.createElement('div');
+                const div = document.createElement('div');
                 div.style.padding = "4px 0"; div.style.borderBottom = "1px solid #eee";
-                div.innerHTML = `• <strong>${c.depto}</strong> (${c.id} — ${c.productos.length} ítems)`;
+                div.innerHTML = `• <strong>${c.depto}</strong> (${c.subreportes.length} subreporte(s))`;
                 summaryListContainer.appendChild(div);
             });
             abrirModal('deleteConfirmModal');
         }
         function cerrarModalConfirmacionEliminar() { cerrarModal('deleteConfirmModal'); }
         async function ejecutarEliminacionSeleccionados() {
-            let seleccionados = window.reportesActivosList.filter(c => c.seleccionadoParaEliminar);
-            let idsAEliminar = seleccionados.map(c => c.id);
-            window.reportesActivosList = window.reportesActivosList.filter(c => !c.seleccionadoParaEliminar);
+            const seleccionados = window.carpetasDeptoList.filter(c => c.seleccionadoParaEliminar);
+            const deptosAEliminar = seleccionados.map(c => c.depto);
+            window.carpetasDeptoList = window.carpetasDeptoList.filter(c => !c.seleccionadoParaEliminar);
             modoSeleccionEliminacionActivo = false;
             guardarEstadoCompleto();
             cerrarModalConfirmacionEliminar();
             renderizarReportesActivosGUI();
             mostrarLoader("Eliminando carpetas en Firebase...");
-            if (typeof window.eliminarCarpetasEnFirebase === "function") {
-                try { await window.eliminarCarpetasEnFirebase(idsAEliminar); } catch (e) {}
+            if (typeof window.eliminarCarpetasDeptoEnFirebase === "function") {
+                try { await window.eliminarCarpetasDeptoEnFirebase(deptosAEliminar); } catch (e) {}
             }
             ocultarLoader();
         }
 
-        function abrirCarpetaIndependiente(idCarpeta) {
-            window.idCarpetaAbiertaActual = idCarpeta;
-            pestanaCarpetaAbierta = 'pendientes';
-            let carpeta = window.reportesActivosList.find(c => c.id === idCarpeta);
-            if (!carpeta) return;
+        function abrirSubreporte(depto, idSubreporte, modoVista) {
+            window.contextoCarpetaAbierta = { depto, idSubreporte, modoVista: modoVista || 'activo' };
+            pestanaCarpetaAbierta = modoVista === 'gerencia' ? 'resueltos' : 'pendientes';
             document.getElementById('vistaListaCarpetasReportes').style.display = "none";
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "block";
-            document.getElementById('tituloCarpetaAbierta').textContent = `${carpeta.depto} (${carpeta.id})`;
+            const sub = obtenerSubreporteActual();
+            const editable = puedeEditarSubreporte(sub);
+            document.getElementById('btnEscanearActivoDepto').style.display = editable ? "inline-flex" : "none";
+            document.getElementById('tituloCarpetaAbierta').textContent = `${depto} — ${idSubreporte} ${!editable ? '(Solo visualización)' : ''}`;
             renderizarDetalleCarpetaAbierta();
         }
         function cerrarCarpetaReporte() {
-            window.idCarpetaAbiertaActual = null;
+            window.contextoCarpetaAbierta = null;
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "none";
             document.getElementById('vistaListaCarpetasReportes').style.display = "block";
             renderizarReportesActivosGUI();
@@ -1255,43 +1689,68 @@
             pestanaCarpetaAbierta = pestana;
             renderizarDetalleCarpetaAbierta();
         }
+
         function renderizarDetalleCarpetaAbierta() {
             const container = document.getElementById('contenedorProductosReporteAbierto');
             container.innerHTML = "";
-            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            if (!carpeta || carpeta.productos.length === 0) {
-                container.innerHTML = `<div class="empty-negados">No hay productos en esta carpeta.</div>`;
+            const sub = obtenerSubreporteActual();
+            if (!sub || sub.productos.length === 0) {
+                container.innerHTML = `<div class="empty-negados">No hay productos en este reporte.</div>`;
                 return;
             }
-            let pendientes = carpeta.productos.filter(p => !p.accionAplicada);
-            let resueltos = carpeta.productos.filter(p => p.accionAplicada);
-            let htmlTabs = `
+            const editable = puedeEditarSubreporte(sub);
+            const soloLectura = !editable;
+            const enGerencia = sub.estado === 'gerencia';
+            const pendientes = sub.productos.filter(p => !p.accionAplicada);
+            const resueltos = sub.productos.filter(p => Boolean(p.accionAplicada));
+            const timerInfo = formatearContadorRestante(sub);
+            const creadoBase = Number(sub.creadoEnMs || Date.now());
+            const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
+
+            let htmlHeaderExtra = `<div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}">${timerInfo.texto}</span>
+                ${soloLectura ? `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">👁️ Modo solo visualización</span>` : ''}
+                ${editable && resueltos.length > 0 ? `<button class="btn-finalizar-reporte" onclick="finalizarReporteSub('${sub.depto}', '${sub.id}')">✅ Finalizar reporte</button>` : ''}
+                ${enGerencia && puedeValidarEnGerencia() ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : ''}
+            </div>`;
+
+            let htmlTabs = !enGerencia && editable ? `
                 <div class="preview-tabs" style="margin-bottom: 12px;">
                     <button class="tab-btn ${pestanaCarpetaAbierta === 'pendientes' ? 'active' : ''}" onclick="cambiarPestanaCarpetaAbierta('pendientes')">📦 Pendientes (${pendientes.length})</button>
                     <button class="tab-btn ${pestanaCarpetaAbierta === 'resueltos' ? 'active' : ''}" onclick="cambiarPestanaCarpetaAbierta('resueltos')">🔍 Resueltos / Atendidos (${resueltos.length})</button>
                 </div>
-            `;
-            let fuenteActual = pestanaCarpetaAbierta === 'pendientes' ? pendientes : resueltos;
+            ` : `<div class="preview-tabs" style="margin-bottom: 12px;"><button class="tab-btn active">🔍 Movimientos (${resueltos.length} trabajados / ${sub.productos.length} total)</button></div>`;
+
+            let fuenteActual = soloLectura || enGerencia ? sub.productos : (pestanaCarpetaAbierta === 'pendientes' ? pendientes : resueltos);
             if (fuenteActual.length === 0) {
-                container.innerHTML = htmlTabs + `<div class="empty-negados">No hay elementos en esta sección.</div>`;
+                container.innerHTML = htmlHeaderExtra + htmlTabs + `<div class="empty-negados">No hay elementos en esta sección.</div>`;
                 return;
             }
-            let htmlRes = htmlTabs + `<div style="display:flex; flex-direction:column; gap:10px;">`;
+
+            let htmlRes = htmlHeaderExtra + htmlTabs + `<div style="display:flex; flex-direction:column; gap:10px;">`;
             fuenteActual.forEach((item) => {
-                let indexReal = carpeta.productos.findIndex(p => p.sku === item.sku);
-                let statusBadge = item.accionAplicada
+                const indexReal = sub.productos.findIndex(p => p.sku === item.sku);
+                const statusBadge = item.accionAplicada
                     ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:#137333;"></span> ${item.accionAplicada}</div>`
-                    : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Pendiente de atención en piso</div>`;
-                let selectAccion = !item.accionAplicada ? `
-                    <select class="action-select-opcion" onchange="ejecutarAccionOperativaCarpeta(${indexReal}, this.value)">
-                        <option value="" disabled selected>-- Seleccionar Acción Operativa --</option>
-                        <option value="Mal conteo inv.">🔹 Mal conteo inv.</option>
-                        <option value="Proceso de merma.">🔹 Proceso de merma.</option>
-                        <option value="Venta no permitida.">🔹 Venta no permitida.</option>
-                        <option value="Faltante CEDIS.">🔹 Faltante CEDIS.</option>
-                        <option value="Transferencia.">🔹 Transferencia.</option>
-                    </select>
-                ` : `<button class="tab-btn" style="background:#c5221f; color:white; padding:6px 12px; margin-top:6px;" onclick="quitarAccionOperativaCarpeta(${indexReal})">↩️ Modificar / Devolver a Pendientes</button>`;
+                    : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Sin acción registrada</div>`;
+
+                let controlHtml = "";
+                if (soloLectura || enGerencia) {
+                    controlHtml = `<span style="font-size:11px; color:var(--label-color);">Solo visualización (sin edición).</span>`;
+                } else if (!item.accionAplicada) {
+                    controlHtml = `
+                        <select class="action-select-opcion" onchange="ejecutarAccionOperativaCarpeta(${indexReal}, this.value)">
+                            <option value="" disabled selected>-- Seleccionar Acción Operativa --</option>
+                            <option value="Mal conteo inv.">🔹 Mal conteo inv.</option>
+                            <option value="Proceso de merma.">🔹 Proceso de merma.</option>
+                            <option value="Venta no permitida.">🔹 Venta no permitida.</option>
+                            <option value="Faltante CEDIS.">🔹 Faltante CEDIS.</option>
+                            <option value="Transferencia.">🔹 Transferencia.</option>
+                        </select>
+                    `;
+                } else {
+                    controlHtml = `<button class="tab-btn" style="background:#c5221f; color:white; padding:6px 12px; margin-top:6px;" onclick="quitarAccionOperativaCarpeta(${indexReal})">↩️ Modificar / Devolver a Pendientes</button>`;
+                }
 
                 htmlRes += `
                     <div class="negado-card-item">
@@ -1309,7 +1768,7 @@
                         </div>
                         <div class="negado-card-bottom" style="flex-direction: column; align-items: stretch; gap: 6px;">
                             ${statusBadge}
-                            ${selectAccion}
+                            ${controlHtml}
                         </div>
                     </div>
                 `;
@@ -1319,29 +1778,31 @@
 
         async function ejecutarAccionOperativaCarpeta(indexProd, opcion) {
             if (!opcion) return;
-            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            if (carpeta && carpeta.productos[indexProd]) {
-                carpeta.productos[indexProd].accionAplicada = opcion;
-                let productoActualizado = carpeta.productos[indexProd];
+            const sub = obtenerSubreporteActual();
+            if (!sub || !puedeEditarSubreporte(sub)) return;
+            if (sub.productos[indexProd]) {
+                sub.productos[indexProd].accionAplicada = opcion;
+                const prod = sub.productos[indexProd];
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
-                if (typeof window.actualizarAccionEnFirebase === "function") {
-                    try { await window.actualizarAccionEnFirebase(carpeta.id, productoActualizado.sku, opcion); } catch (e) {}
+                if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion); } catch (e) {}
                 }
             }
         }
 
         async function quitarAccionOperativaCarpeta(indexProd) {
-            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            if (carpeta && carpeta.productos[indexProd]) {
-                carpeta.productos[indexProd].accionAplicada = null;
-                let productoActualizado = carpeta.productos[indexProd];
+            const sub = obtenerSubreporteActual();
+            if (!sub || !puedeEditarSubreporte(sub)) return;
+            if (sub.productos[indexProd]) {
+                sub.productos[indexProd].accionAplicada = null;
+                const prod = sub.productos[indexProd];
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
-                if (typeof window.actualizarAccionEnFirebase === "function") {
-                    try { await window.actualizarAccionEnFirebase(carpeta.id, productoActualizado.sku, null); } catch (e) {}
+                if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null); } catch (e) {}
                 }
             }
         }
@@ -1349,10 +1810,10 @@
         function abrirModalReporteError(index) { indexProductoReporteError = index; abrirModal('errorReportModal'); }
         function cerrarModalReporteError() { indexProductoReporteError = null; cerrarModal('errorReportModal'); }
         function confirmarReporteErrorDato(tipoError) {
-            let carpeta = window.reportesActivosList.find(c => c.id === window.idCarpetaAbiertaActual);
-            if (carpeta && indexProductoReporteError !== null && carpeta.productos[indexProductoReporteError]) {
-                let prod = carpeta.productos[indexProductoReporteError];
-                alert(`Inconsistencia reportada en SKU ${prod.sku}: "${tipoError}". Se notificó al administrador.`);
+            const sub = obtenerSubreporteActual();
+            if (sub && indexProductoReporteError !== null && sub.productos[indexProductoReporteError]) {
+                const prod = sub.productos[indexProductoReporteError];
+                alert(`Inconsistencia reportada en SKU ${prod.sku}: "${tipoError}".`);
                 cerrarModalReporteError();
             }
         }
