@@ -305,7 +305,7 @@
                 <div class="form-group">
                     <label for="departamento">DEPARTAMENTO</label>
                     <select id="departamento" required>
-                        <option value="" disabled selected>Seleccione su departamento</option>
+                        <option value="" disabled selected>Cargando departamentos (usuarios!G3:G1000)...</option>
                     </select>
                 </div>
                 <button type="submit" id="btnIngresar" class="btn-primary">Ingresar al Portal &rarr;</button>
@@ -407,17 +407,6 @@
                                     <button class="btn-action-confirmar" onclick="confirmarReporte()">✓ Confirmar</button>
                                     <select class="filter-select" id="filterDepto" onchange="filtrarNegadosPorDepto(this.value)">
                                         <option value="todos">Filtrar por depto.</option>
-                                        <option value="Alimentación">Alimentación</option>
-                                        <option value="Panadería">Panadería</option>
-                                        <option value="Perecederos">Perecederos</option>
-                                        <option value="Abarrotes">Abarrotes</option>
-                                        <option value="Hogar">Hogar</option>
-                                        <option value="Carnes">Carnes</option>
-                                        <option value="Salchichonería">Salchichonería</option>
-                                        <option value="Tortillería">Tortillería</option>
-                                        <option value="Repostería">Repostería</option>
-                                        <option value="Alimentos Preparados">Alimentos Preparados</option>
-                                        <option value="Pescados y Mariscos">Pescados y Mariscos</option>
                                     </select>
                                 </div>
                             </div>
@@ -801,12 +790,11 @@
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyc7tXRLUR4aiguUk2mq-liDOyG8irBb8tRVG8bmoayNspMvSjkhh_eIghTNx-S9D0HwQ/exec";
-        const DEPARTAMENTOS_PREDETERMINADOS = Object.freeze([
-            "Alimentación", "Panadería", "Perecederos", "Abarrotes", "Hogar",
-            "Carnes", "Salchichonería", "Tortillería", "Repostería",
-            "Alimentos Preparados", "Pescados y Mariscos", "Gerencia", "La Comer en tu Casa",
-            "Mesa de Control", "Recursos Humanos"
-        ]);
+        const RANGO_DEPTOS_USUARIOS = "usuarios!G3:G1000";
+        const CLAVE_CACHE_DEPTOS_USUARIOS = "lcc_deptos_usuarios_g3_g1000";
+
+        let departamentosDisponiblesGlobal = [];
+
         const DEPTOS_VISION_TODOS = Object.freeze(["Gerencia", "La Comer en tu Casa", "Recursos Humanos", "Mesa de Control"]);
         const DEPTOS_SOLO_LECTURA_ACTIVOS = Object.freeze(["Gerencia", "Recursos Humanos", "Mesa de Control"]);
         const DEPTOS_CON_BUSCADOR = Object.freeze([
@@ -837,11 +825,24 @@
                 .replace(/'/g, "&#39;");
         }
 
+        function normalizarListaDepartamentos(rawLista) {
+            if (!Array.isArray(rawLista)) return [];
+            const limpios = rawLista
+                .flat()
+                .map(d => String(d ?? "").trim())
+                .filter(d => d.length > 0 && d.toLowerCase() !== "departamento");
+            return [...new Set(limpios)];
+        }
+
         function validarEstructuraSesion(datos) {
             if (!datos || typeof datos !== "object") return false;
             const empValido = /^\d{9}$/.test(String(datos.empleado || "").trim());
             const nomValido = String(datos.nombre || "").trim().length >= 2;
-            const deptoValido = DEPARTAMENTOS_PREDETERMINADOS.includes(String(datos.departamento || "").trim());
+            const deptoElegido = String(datos.departamento || "").trim();
+            const deptoValido = deptoElegido.length > 0 && (
+                departamentosDisponiblesGlobal.length === 0 ||
+                departamentosDisponiblesGlobal.includes(deptoElegido)
+            );
             const tokenValido = typeof datos.sessionToken === "string" && datos.sessionToken.startsWith("token_") && datos.sessionToken.length >= 10;
             return empValido && nomValido && deptoValido && tokenValido;
         }
@@ -1196,28 +1197,86 @@
             window.addEventListener('keypress', reiniciarTemporizadorInactividad);
             reiniciarTemporizadorInactividad();
         }
-        function poblarSelectDepartamentos(lista) {
-            selectDepartamento.innerHTML = '<option value="" disabled selected>Seleccione su departamento</option>';
-            lista.forEach(depto => {
+
+        function poblarSelectDepartamentos(lista, placeholderMsg = "Seleccione su departamento") {
+            const limpios = normalizarListaDepartamentos(lista);
+            departamentosDisponiblesGlobal = limpios;
+
+            const valorPrevioLogin = selectDepartamento.value;
+            selectDepartamento.innerHTML = `<option value="" disabled ${!valorPrevioLogin ? 'selected' : ''}>${escaparHTML(placeholderMsg)}</option>`;
+            limpios.forEach(depto => {
                 const option = document.createElement('option');
-                option.value = depto; option.textContent = depto;
+                option.value = depto;
+                option.textContent = depto;
+                if (depto === valorPrevioLogin) option.selected = true;
                 selectDepartamento.appendChild(option);
             });
+
+            const filterDepto = document.getElementById('filterDepto');
+            if (filterDepto) {
+                const filtroPrevio = filterDepto.value || 'todos';
+                filterDepto.innerHTML = `<option value="todos">Filtrar por depto.</option>`;
+                limpios.forEach(depto => {
+                    const opt = document.createElement('option');
+                    opt.value = depto;
+                    opt.textContent = depto;
+                    if (depto === filtroPrevio) opt.selected = true;
+                    filterDepto.appendChild(opt);
+                });
+            }
         }
+
+        function leerCacheDepartamentosUsuarios() {
+            try {
+                const raw = localStorage.getItem(CLAVE_CACHE_DEPTOS_USUARIOS);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return normalizarListaDepartamentos(parsed.departments || parsed);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarCacheDepartamentosUsuarios(lista) {
+            try {
+                localStorage.setItem(CLAVE_CACHE_DEPTOS_USUARIOS, JSON.stringify({
+                    range: RANGO_DEPTOS_USUARIOS,
+                    updatedAt: Date.now(),
+                    departments: lista
+                }));
+            } catch (e) {}
+        }
+
         async function cargarDepartamentos() {
-            poblarSelectDepartamentos(DEPARTAMENTOS_PREDETERMINADOS);
+            const enCache = leerCacheDepartamentosUsuarios();
+            if (enCache.length > 0) {
+                poblarSelectDepartamentos(enCache);
+            }
+
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 4000);
-                const response = await fetch(`${WEB_APP_URL}?action=getDepartamentos`, { signal: controller.signal });
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                const url = `${WEB_APP_URL}?action=getDepartamentosUsuarios&sheet=usuarios&range=${encodeURIComponent("G3:G1000")}`;
+                const response = await fetch(url, { signal: controller.signal });
                 clearTimeout(timeoutId);
                 const result = await response.json();
-                if (result && result.departments && result.departments.length > 0) {
-                    const mezclados = [...new Set([...result.departments.filter(d => DEPARTAMENTOS_PREDETERMINADOS.includes(d)), ...DEPARTAMENTOS_PREDETERMINADOS])];
-                    poblarSelectDepartamentos(mezclados);
+
+                const candidatos = (result && (result.departments || result.departamentos || result.values)) || [];
+                const limpios = normalizarListaDepartamentos(candidatos);
+
+                if (limpios.length > 0) {
+                    guardarCacheDepartamentosUsuarios(limpios);
+                    poblarSelectDepartamentos(limpios);
+                } else if (enCache.length === 0) {
+                    poblarSelectDepartamentos([], "Sin departamentos en usuarios!G3:G1000");
                 }
-            } catch (error) {}
+            } catch (error) {
+                if (enCache.length === 0) {
+                    poblarSelectDepartamentos([], "No se pudo cargar usuarios!G3:G1000");
+                }
+            }
         }
+
         cargarDepartamentos();
         verificarSesionGuardada();
 
@@ -1509,7 +1568,7 @@
         }
 
         function aplicarModoEdicionDOM(activar) {
-            let departamentosDisponibles = [...DEPARTAMENTOS_PREDETERMINADOS];
+            let departamentosDisponibles = [...departamentosDisponiblesGlobal];
             document.querySelectorAll('.negado-card-item').forEach((card, idx) => {
                 const skuSpan = card.querySelector('.sku-val'), descSpan = card.querySelector('.desc-val'), cantSpan = card.querySelector('.cant-val'), deptoContainer = card.querySelector('.negado-depto-badge');
                 if (activar && !skuSpan.querySelector('input')) {
@@ -2588,12 +2647,21 @@
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
+                if (!depto) {
+                    mensajeAlerta.textContent = "Selecciona un departamento válido de la lista.";
+                    mensajeAlerta.className = "mensaje error";
+                    return;
+                }
                 mostrarLoader("Verificando acceso");
                 let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
                 try {
                     let res = await fetch(`${WEB_APP_URL}?nombre=${encodeURIComponent(nom)}&departamento=${encodeURIComponent(depto)}&sessionToken=${encodeURIComponent(token)}`);
                     let json = await res.json();
                     if (json && json.access) {
+                        if (Array.isArray(json.departments) && json.departments.length > 0) {
+                            poblarSelectDepartamentos(json.departments);
+                            guardarCacheDepartamentosUsuarios(departamentosDisponiblesGlobal);
+                        }
                         const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
                         if (!validarEstructuraSesion(sesionObj)) {
                             ocultarLoader();
