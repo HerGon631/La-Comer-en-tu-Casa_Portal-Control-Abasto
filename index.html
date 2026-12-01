@@ -180,11 +180,10 @@
         .autocomplete-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-weight: bold; }
         .action-select-opcion { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: bold; color: var(--text-color); background-color: #f8f9fa; margin-top: 6px; }
         .metrics-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; margin-bottom: 18px; }
-        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-        .metric-icon { font-size: 18px; margin-bottom: 2px; display: block; }
-        .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; }
-        .metric-value { font-size: 15px; font-weight: bold; color: var(--mexican-pink); margin-top: 4px; line-height: 1.25; }
-        .metric-sub { font-size: 11px; color: var(--label-color); margin-top: 4px; line-height: 1.3; }
+        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 14px 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .metric-icon { font-size: 18px; margin-bottom: 4px; display: block; }
+        .metric-title { font-size: 11px; font-weight: bold; color: var(--label-color); text-transform: uppercase; }
+        .metric-value { font-size: 20px; font-weight: bold; color: var(--mexican-pink); margin-top: 6px; line-height: 1.2; }
         .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .historial-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #eef0f2; margin-bottom: 10px; }
         .historial-meta { font-size: 12px; color: var(--label-color); line-height: 1.5; margin-bottom: 12px; }
@@ -422,32 +421,29 @@
 
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammdd(#registro)</code> y conversión por faltantes.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammddxxxx</code> y control de abasto.</p>
 
                         <div class="metrics-panel">
                             <div class="metric-card">
                                 <span class="metric-icon">📦</span>
-                                <div class="metric-title">Reportes Activos (100% Base)</div>
+                                <div class="metric-title">Reportes activos</div>
                                 <div class="metric-value" id="metricNegados">0</div>
-                                <div class="metric-sub" id="metricActivosEquiv">100% = 0 Faltantes</div>
                             </div>
                             <div class="metric-card">
                                 <span class="metric-icon">✅</span>
-                                <div class="metric-title">Reportes Finalizados</div>
-                                <div class="metric-value" id="metricTrabajados" style="color: #137333;">0%</div>
-                                <div class="metric-sub" id="metricFinalizadosEquiv">0% = 0 Faltantes trabajados</div>
+                                <div class="metric-title">Reportes finalizados</div>
+                                <div class="metric-value" id="metricTrabajados" style="color: #137333;">0</div>
                             </div>
                             <div class="metric-card">
                                 <span class="metric-icon">📊</span>
-                                <div class="metric-title">Abasto (%)</div>
-                                <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">100%</div>
-                                <div class="metric-sub" id="metricAbastoConversion">Escaneo = 1 · Opción = 0</div>
+                                <div class="metric-title">Abasto(%)</div>
+                                <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">0%</div>
                             </div>
                         </div>
 
                         <div id="vistaListaCarpetasReportes">
                             <div id="seccionGerenciaReportes">
-                                <h4 style="font-size: 13px; font-weight: bold; color: #1a73e8; margin-bottom: 10px;">🏢 GERENCIA — REPORTES FINALIZADOS (CLIC PARA VER PRODUCTOS)</h4>
+                                <h4 style="font-size: 13px; font-weight: bold; color: #1a73e8; margin-bottom: 10px;">🏢 GERENCIA — REPORTES FINALIZADOS</h4>
                                 <div id="contenedorCarpetasGerencia"></div>
                                 <hr class="gerencia-divider">
                             </div>
@@ -524,7 +520,8 @@
                     cant: p.cant || "",
                     img: p.img || `productos-img/${String(p.sku || skuKey).trim()}.jpg`,
                     accionAplicada: p.accionAplicada || null,
-                    escaneado: Boolean(p.escaneado)
+                    escaneado: Boolean(p.escaneado),
+                    trabajadoPor: p.trabajadoPor || ""
                 };
             });
         }
@@ -546,6 +543,8 @@
                         estado: s.estado || "activo",
                         finalizadoPorTiempo: Boolean(s.finalizadoPorTiempo),
                         finalizadoEnMs: s.finalizadoEnMs || null,
+                        estatusGerencia: s.estatusGerencia || null,
+                        usuarioTrabajo: s.usuarioTrabajo || "",
                         productos: normalizarProductosObj(s.productos, deptoNombre)
                     };
                 }).sort((a, b) => b.creadoEnMs - a.creadoEnMs);
@@ -597,7 +596,8 @@
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || null,
-                    escaneado: Boolean(p.escaneado)
+                    escaneado: Boolean(p.escaneado),
+                    trabajadoPor: p.trabajadoPor || ""
                 };
             });
 
@@ -613,6 +613,8 @@
                 fechaCreacion: subreporte.fechaCreacion,
                 estado: "activo",
                 finalizadoPorTiempo: false,
+                estatusGerencia: null,
+                usuarioTrabajo: "",
                 productos: productosMap
             });
         };
@@ -624,16 +626,22 @@
             });
         };
 
-        window.actualizarAccionSubreporteEnFirebase = async function(depto, idSubreporte, sku, accionAplicada, escaneado = false) {
+        window.actualizarAccionSubreporteEnFirebase = async function(depto, idSubreporte, sku, accionAplicada, escaneado = false, trabajadoPor = "") {
             const skuKey = String(sku || "").trim();
             if (!depto || !idSubreporte || !skuKey) return;
             await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}/productos/${skuKey}`), {
                 accionAplicada: accionAplicada || null,
-                escaneado: Boolean(escaneado)
+                escaneado: Boolean(escaneado),
+                trabajadoPor: trabajadoPor || ""
             });
+            if (trabajadoPor) {
+                await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), {
+                    usuarioTrabajo: trabajadoPor
+                });
+            }
         };
 
-        window.moverSubreporteAGerenciaEnFirebase = async function(depto, idSubreporte, productosArr, porTiempo = false) {
+        window.moverSubreporteAGerenciaEnFirebase = async function(depto, idSubreporte, productosArr, porTiempo = false, estatusGerencia = "", usuarioTrabajo = "") {
             const productosMap = {};
             (productosArr || []).forEach((p) => {
                 const skuKey = String(p.sku || "").trim();
@@ -645,7 +653,8 @@
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || (porTiempo ? "No trabajado" : null),
-                    escaneado: Boolean(p.escaneado)
+                    escaneado: Boolean(p.escaneado),
+                    trabajadoPor: p.trabajadoPor || usuarioTrabajo || ""
                 };
             });
 
@@ -653,6 +662,8 @@
                 estado: "gerencia",
                 finalizadoPorTiempo: Boolean(porTiempo),
                 finalizadoEnMs: Date.now(),
+                estatusGerencia: estatusGerencia || (porTiempo ? "Caducado" : "Finalizado"),
+                usuarioTrabajo: usuarioTrabajo || "",
                 productos: productosMap
             });
         };
@@ -670,7 +681,8 @@
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || "No trabajado",
-                    escaneado: Boolean(p.escaneado)
+                    escaneado: Boolean(p.escaneado),
+                    trabajadoPor: p.trabajadoPor || subreporte.usuarioTrabajo || ""
                 };
             });
 
@@ -706,6 +718,18 @@
             "Mesa de Control", "Recursos Humanos"
         ];
         const DEPTOS_VISION_TODOS = ["Gerencia", "La Comer en tu Casa", "Recursos Humanos", "Mesa de Control"];
+        const DEPTOS_CON_BUSCADOR = [
+            "Alimentos Preparados",
+            "Carnes",
+            "Carnicería",
+            "Salchichonería",
+            "Pescados y Mariscos",
+            "Panadería",
+            "Repostería",
+            "Panadería y Repostería",
+            "Perecederos",
+            "Frutas y Verduras"
+        ];
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
 
         const form = document.getElementById('accessForm');
@@ -757,6 +781,10 @@
         function tieneVisionGlobal() {
             if (!sesionActualGlobal) return false;
             return esUsuarioAdmin() || DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento);
+        }
+
+        function puedeVerReporteFinalizado() {
+            return tieneVisionGlobal();
         }
 
         function puntosAbastoProducto(prod) {
@@ -1074,7 +1102,7 @@
                         let descVal = descTokens.join(" ").replace(/PÁGINA.*$/i, "").trim();
                         if (descVal.length > 3 && !nuevosProductos.some(p => p.sku === skuVal)) {
                             let imgUrl = obtenerUrlImagenProducto(skuVal);
-                            nuevosProductos.push({ sku: skuVal, desc: descVal.toUpperCase(), cant: "", depto: deptoActual, img: imgUrl, accionAplicada: null, escaneado: false });
+                            nuevosProductos.push({ sku: skuVal, desc: descVal.toUpperCase(), cant: "", depto: deptoActual, img: imgUrl, accionAplicada: null, escaneado: false, trabajadoPor: "" });
                         }
                         i = j - 1;
                     }
@@ -1239,13 +1267,13 @@
                 return;
             }
             contextoEscanerActual = 'activo';
-            const areasConEscaneo = ['Perecederos', 'Carnes', 'Salchichonería', 'Panadería', 'Tortillería', 'Repostería', 'Alimentos Preparados', 'Pescados y Mariscos'];
+            const cuentaConBuscador = DEPTOS_CON_BUSCADOR.includes(sub.depto);
             const manualInput = document.getElementById('manualScanInput');
             const btnReg = document.getElementById('btnRegistrarManual');
-            if (areasConEscaneo.includes(sub.depto)) {
+            if (cuentaConBuscador) {
                 manualInput.style.display = "block";
                 btnReg.style.display = "block";
-                document.getElementById('scanSubtitleInfo').textContent = `Escaneo / Búsqueda activa (${sub.depto}):`;
+                document.getElementById('scanSubtitleInfo').textContent = `Escáner y buscador de código activos (${sub.depto}):`;
             } else {
                 manualInput.style.display = "none";
                 btnReg.style.display = "none";
@@ -1327,7 +1355,7 @@
             const prefijo = `${y}${m}${d}`;
 
             let maxNum = 0;
-            const regex = new RegExp(`^${prefijo}\\((\\d+)\\)$`);
+            const regex = new RegExp(`^${prefijo}(\\d{4})$`);
             window.carpetasDeptoList.forEach(c => {
                 c.subreportes.forEach(s => {
                     const match = String(s.id || "").match(regex);
@@ -1345,8 +1373,8 @@
                 }
             });
 
-            const siguiente = String(maxNum + 1).padStart(2, '0');
-            return `${prefijo}(${siguiente})`;
+            const siguiente = String(maxNum + 1).padStart(4, '0');
+            return `${prefijo}${siguiente}`;
         }
 
         function insertarSubreporteLocal(subreporte) {
@@ -1376,7 +1404,7 @@
                 for (const depto of departamentosPresentes) {
                     const productosDepto = listaPendientesGlobal
                         .filter(item => (item.depto || "Abarrotes") === depto)
-                        .map(item => ({ ...item, accionAplicada: null, escaneado: false }));
+                        .map(item => ({ ...item, accionAplicada: null, escaneado: false, trabajadoPor: "" }));
 
                     if (productosDepto.length > 0) {
                         const folioPersonalizado = generarFolioPersonalizado(ahora);
@@ -1388,6 +1416,8 @@
                             fechaCreacion: fechaHoraStr,
                             estado: "activo",
                             finalizadoPorTiempo: false,
+                            estatusGerencia: null,
+                            usuarioTrabajo: "",
                             productos: productosDepto
                         };
 
@@ -1417,20 +1447,20 @@
             const duracionMs = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
             const restante = (creadoEnMs + duracionMs) - Date.now();
             if (restante <= 0) {
-                return { texto: "⏱️ 00:00:00", vencido: true, horasRestantes: 0 };
+                return { texto: "[00:00:00]", vencido: true, horasRestantes: 0 };
             }
             const totalSeg = Math.floor(restante / 1000);
             const horas = String(Math.floor(totalSeg / 3600)).padStart(2, '0');
             const mins = String(Math.floor((totalSeg % 3600) / 60)).padStart(2, '0');
             const segs = String(totalSeg % 60).padStart(2, '0');
             const horasDecimal = Number((restante / (1000 * 60 * 60)).toFixed(1));
-            return { texto: `⏳ ${horas}:${mins}:${segs}`, vencido: false, horasRestantes: horasDecimal };
+            return { texto: `[${horas}:${mins}:${segs}]`, vencido: false, horasRestantes: horasDecimal };
         }
 
         function abrirModalContadorAdmin(depto, idSubreporte, horasActuales) {
             if (!esUsuarioAdmin()) return;
             subreporteEdicionContador = { depto, idSubreporte };
-            document.getElementById('timerModalSubinfo').textContent = `Reporte ${idSubreporte} (${depto}) — Nueva cuenta regresiva en horas:`;
+            document.getElementById('timerModalSubinfo').textContent = `Reporte #${idSubreporte} (${depto}) — Nueva cuenta regresiva en horas:`;
             document.getElementById('inputNuevaCuentaHoras').value = horasActuales;
             abrirModal('timerEditModal');
             setTimeout(() => document.getElementById('inputNuevaCuentaHoras').focus(), 100);
@@ -1460,6 +1490,7 @@
             sub.duracionMs = Math.round(valHoras * 60 * 60 * 1000);
             sub.estado = "activo";
             sub.finalizadoPorTiempo = false;
+            sub.estatusGerencia = null;
 
             cerrarModalContadorAdmin();
             guardarEstadoCompleto();
@@ -1490,6 +1521,7 @@
                             sub.estado = "gerencia";
                             sub.finalizadoPorTiempo = true;
                             sub.finalizadoEnMs = ahoraMs;
+                            sub.estatusGerencia = "Caducado";
                             huboCambio = true;
 
                             if (window.contextoCarpetaAbierta && window.contextoCarpetaAbierta.idSubreporte === sub.id) {
@@ -1497,7 +1529,7 @@
                             }
 
                             if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
-                                window.moverSubreporteAGerenciaEnFirebase(carpeta.depto, sub.id, sub.productos, true).catch(() => {});
+                                window.moverSubreporteAGerenciaEnFirebase(carpeta.depto, sub.id, sub.productos, true, "Caducado", sub.usuarioTrabajo || "").catch(() => {});
                             }
                         }
                     }
@@ -1523,6 +1555,18 @@
             return sesionActualGlobal.departamento === deptoCarpeta;
         }
 
+        function obtenerEstatusGerenciaSub(sub) {
+            if (sub.estatusGerencia) return sub.estatusGerencia;
+            if (sub.finalizadoPorTiempo) return "Caducado";
+            return "Finalizado";
+        }
+
+        function obtenerUsuarioTrabajoSub(sub) {
+            if (sub.usuarioTrabajo) return sub.usuarioTrabajo;
+            const prodConUsuario = (sub.productos || []).find(p => p.trabajadoPor);
+            return prodConUsuario ? prodConUsuario.trabajadoPor : "Sin registro";
+        }
+
         function seleccionarCarpetaDepartamento(depto) {
             if (!puedeVerCarpetaActiva(depto)) return;
             departamentoSeleccionadoActual = depto;
@@ -1535,28 +1579,16 @@
         }
 
         function renderizarReportesActivosGUI() {
-            let totalFaltantesActivos = 0;
-            let trabajadosActivos = 0;
-
-            let totalFaltantesFinalizados = 0;
-            let trabajadosFinalizados = 0;
+            let totalReportesActivos = 0;
+            let totalReportesFinalizados = 0;
 
             window.carpetasDeptoList.forEach(carpeta => {
                 if (!puedeVerCarpetaActiva(carpeta.depto)) return;
                 carpeta.subreportes.forEach(sub => {
-                    if (sub.estado === 'activo') {
-                        totalFaltantesActivos += sub.productos.length;
-                        trabajadosActivos += sub.productos.filter(p => Boolean(p.accionAplicada) && p.accionAplicada !== "No trabajado").length;
-                    } else if (sub.estado === 'gerencia') {
-                        totalFaltantesFinalizados += sub.productos.length;
-                        trabajadosFinalizados += sub.productos.filter(p => Boolean(p.accionAplicada) && p.accionAplicada !== "No trabajado").length;
-                    }
+                    if (sub.estado === 'activo') totalReportesActivos += 1;
+                    else if (sub.estado === 'gerencia') totalReportesFinalizados += 1;
                 });
             });
-
-            const pctFinalizados = totalFaltantesFinalizados > 0
-                ? Math.round((trabajadosFinalizados / totalFaltantesFinalizados) * 100)
-                : 0;
 
             let puntosAbasto = 0;
             let totalProductosAbasto = 0;
@@ -1578,50 +1610,52 @@
 
             const pctAbasto = totalProductosAbasto > 0
                 ? Math.round((puntosAbasto / totalProductosAbasto) * 100)
-                : 100;
+                : 0;
 
-            document.getElementById('metricNegados').textContent = `100% = ${totalFaltantesActivos} Faltantes`;
-            document.getElementById('metricActivosEquiv').textContent = `Trabajados: ${trabajadosActivos}/${totalFaltantesActivos}`;
-
-            document.getElementById('metricTrabajados').textContent = `${pctFinalizados}% = ${trabajadosFinalizados} Faltantes trabajados`;
-            document.getElementById('metricFinalizadosEquiv').textContent = `Total finalizados: ${totalFaltantesFinalizados}`;
-
+            document.getElementById('metricNegados').textContent = `${totalReportesActivos}`;
+            document.getElementById('metricTrabajados').textContent = `${totalReportesFinalizados}`;
             document.getElementById('metricAbasto').textContent = `${pctAbasto}%`;
-            document.getElementById('metricAbastoConversion').textContent = visionGlobal
-                ? `Gerencia (Revisión): ${puntosAbasto}/${totalProductosAbasto} pts (Escaneo=1 · Opción=0)`
-                : `${deptoUsuario}: ${puntosAbasto}/${totalProductosAbasto} pts (Escaneo=1 · Opción=0)`;
 
+            const seccionGerencia = document.getElementById('seccionGerenciaReportes');
             const contenedorGerencia = document.getElementById('contenedorCarpetasGerencia');
-            const subsGerencia = [];
-            window.carpetasDeptoList.forEach(c => {
-                if (!puedeVerCarpetaActiva(c.depto)) return;
-                c.subreportes.forEach(s => {
-                    if (s.estado === 'gerencia') subsGerencia.push(s);
-                });
-            });
+            const puedeVerFinalizados = puedeVerReporteFinalizado();
 
-            if (subsGerencia.length === 0) {
-                contenedorGerencia.innerHTML = `<div class="empty-negados">No hay reportes finalizados en Gerencia para tu vista actual.</div>`;
+            if (!puedeVerFinalizados) {
+                seccionGerencia.style.display = "none";
             } else {
-                let htmlGer = "";
-                const permitirValidar = puedeValidarEnGerencia();
-                subsGerencia.forEach(sub => {
-                    const trabajadosSub = sub.productos.filter(p => Boolean(p.accionAplicada) && p.accionAplicada !== "No trabajado").length;
-                    const pctSub = sub.productos.length > 0 ? Math.round((trabajadosSub / sub.productos.length) * 100) : 0;
-
-                    htmlGer += `
-                        <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">
-                            <div class="folder-info">
-                                <span class="folder-title">🏢 ${sub.depto} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${sub.id}</span></span>
-                                <span class="folder-sub">${pctSub}% = ${trabajadosSub} Faltantes trabajados (de ${sub.productos.length}) · Clic para ver productos</span>
-                            </div>
-                            <div class="folder-badge-group" onclick="event.stopPropagation();">
-                                ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver productos →</span>`}
-                            </div>
-                        </div>
-                    `;
+                seccionGerencia.style.display = "block";
+                const subsGerencia = [];
+                window.carpetasDeptoList.forEach(c => {
+                    c.subreportes.forEach(s => {
+                        if (s.estado === 'gerencia') subsGerencia.push(s);
+                    });
                 });
-                contenedorGerencia.innerHTML = htmlGer;
+
+                if (subsGerencia.length === 0) {
+                    contenedorGerencia.innerHTML = `<div class="empty-negados">No hay reportes finalizados en Gerencia.</div>`;
+                } else {
+                    let htmlGer = "";
+                    const permitirValidar = puedeValidarEnGerencia();
+                    subsGerencia.forEach(sub => {
+                        const escaneadosSub = sub.productos.filter(p => Boolean(p.escaneado) || p.accionAplicada === "Se exhibe en mueble").length;
+                        const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !p.escaneado && p.accionAplicada !== "Se exhibe en mueble" && p.accionAplicada !== "No trabajado").length;
+                        const estatusTxt = obtenerEstatusGerenciaSub(sub);
+                        const usuarioTxt = obtenerUsuarioTrabajoSub(sub);
+
+                        htmlGer += `
+                            <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">
+                                <div class="folder-info">
+                                    <span class="folder-title">${sub.depto} · #${sub.id} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">[${estatusTxt}]</span></span>
+                                    <span class="folder-sub">Faltantes (Opciones): ${opcionesSub} · Trabajados (Escaneados): ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
+                                </div>
+                                <div class="folder-badge-group" onclick="event.stopPropagation();">
+                                    ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>`}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    contenedorGerencia.innerHTML = htmlGer;
+                }
             }
 
             const containerCarpetas = document.getElementById('contenedorCarpetasReportes');
@@ -1665,13 +1699,13 @@
 
             if (!departamentoSeleccionadoActual) {
                 btnVolverDeptos.style.display = "none";
-                tituloLista.textContent = "📁 CARPETAS DE DEPARTAMENTOS (CLIC PARA VER SUBREPORTES)";
+                tituloLista.textContent = "📁 CARPETAS DE DEPARTAMENTOS";
 
                 let htmlCarpetas = "";
                 carpetasVisiblesActivas.forEach(carpeta => {
                     const subsActivos = carpeta.subreportes.filter(s => s.estado === 'activo');
-                    const totalProds = subsActivos.reduce((acc, s) => acc + s.productos.length, 0);
-                    const totalPend = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
+                    const reportesPendientes = subsActivos.filter(s => !todosProductosTrabajados(s)).length;
+                    const totalFaltantes = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
                     const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleSeleccionCarpeta('${carpeta.depto}', this.checked)">`;
 
                     htmlCarpetas += `
@@ -1679,11 +1713,11 @@
                             <div style="display:flex; align-items:center; gap:10px; flex-grow:1;">
                                 ${checkboxHtml}
                                 <div class="folder-info">
-                                    <span class="folder-title">📁 ${carpeta.depto} <span class="folder-badge">${subsActivos.length} subcarpeta(s)</span></span>
-                                    <span class="folder-sub">100% = ${totalProds} Faltantes · Pendientes: ${totalPend}</span>
+                                    <span class="folder-title">📁 ${carpeta.depto}</span>
+                                    <span class="folder-sub">Reportes pendientes: ${reportesPendientes} · Faltantes: ${totalFaltantes} · Departamento: ${carpeta.depto}</span>
                                 </div>
                             </div>
-                            <span class="folder-badge">Abrir carpeta →</span>
+                            <span class="folder-badge">Abrir →</span>
                         </div>
                     `;
                 });
@@ -1693,14 +1727,14 @@
 
             const carpetaSel = carpetasVisiblesActivas.find(c => c.depto === departamentoSeleccionadoActual);
             btnVolverDeptos.style.display = "inline-flex";
-            tituloLista.textContent = `📂 SUBCARPETAS — ${departamentoSeleccionadoActual}`;
+            tituloLista.textContent = `📂 ${departamentoSeleccionadoActual}`;
 
             const subsActivos = carpetaSel.subreportes.filter(s => s.estado === 'activo');
             const editableCarpeta = puedeEditarSubreporte(subsActivos[0]);
 
             let subHtml = "";
             subsActivos.forEach(sub => {
-                const trabajadosSub = sub.productos.filter(p => Boolean(p.accionAplicada)).length;
+                const faltantesSub = sub.productos.filter(p => !p.accionAplicada).length;
                 const completo = todosProductosTrabajados(sub);
                 const timerInfo = formatearContadorRestante(sub);
                 const creadoBase = Number(sub.creadoEnMs || Date.now());
@@ -1713,14 +1747,14 @@
                     <div class="subreport-box" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
                         <div class="subreport-header">
                             <div>
-                                <strong style="font-size:13px;">📄 Subreporte ${sub.id}</strong>
-                                <div class="folder-sub">${sub.fechaCreacion || ""} · 100% = ${sub.productos.length} Faltantes · Trabajados: ${trabajadosSub}/${sub.productos.length}</div>
+                                <strong style="font-size:13px;">#${sub.id}</strong>
+                                <div class="folder-sub">Faltantes: ${faltantesSub}</div>
                             </div>
                             <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esAdmin ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px;" onclick="event.stopPropagation();">
-                            <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">${editableCarpeta ? '🛒 Ver productos del reporte' : '👁️ Ver productos'}</button>
-                            ${editableCarpeta ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} title="${completo ? 'Finalizar reporte' : 'Debes trabajar todos los productos para finalizar'}" onclick="finalizarReporteSub('${carpetaSel.depto}', '${sub.id}')">${completo ? '✅ Finalizar reporte' : `🔒 Finalizar (${trabajadosSub}/${sub.productos.length})`}</button>` : ''}
+                            <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">${editableCarpeta ? 'Ver productos' : 'Ver productos'}</button>
+                            ${editableCarpeta ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${carpetaSel.depto}', '${sub.id}')">${completo ? 'Finalizar reporte' : 'Finalizar'}</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -1748,16 +1782,20 @@
                 alert("No puedes finalizar el reporte hasta haber trabajado todos los productos.");
                 return;
             }
-            if (!confirm(`¿Finalizar el reporte ${idSubreporte} de ${depto}? Pasará a Gerencia y ya no podrá modificarse.`)) return;
+            if (!confirm(`¿Finalizar el reporte #${idSubreporte} de ${depto}? Pasará a Gerencia y ya no podrá modificarse.`)) return;
 
             mostrarLoader("Enviando a Gerencia...");
+            const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
+            const estatusFinal = (sub.estatusGerencia === "Prioridad") ? "Prioridad" : "Finalizado";
             sub.estado = "gerencia";
             sub.finalizadoPorTiempo = false;
             sub.finalizadoEnMs = Date.now();
+            sub.estatusGerencia = estatusFinal;
+            if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
-                try { await window.moverSubreporteAGerenciaEnFirebase(depto, idSubreporte, sub.productos, false); } catch (e) {}
+                try { await window.moverSubreporteAGerenciaEnFirebase(depto, idSubreporte, sub.productos, false, estatusFinal, sub.usuarioTrabajo || ""); } catch (e) {}
             }
             ocultarLoader();
         }
@@ -1770,7 +1808,7 @@
             const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
             const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
             if (!sub) return;
-            if (!confirm(`¿Validar las acciones del reporte ${idSubreporte} (${depto}) y enviarlo a Historial?`)) return;
+            if (!confirm(`¿Validar las acciones del reporte #${idSubreporte} (${depto}) y enviarlo a Historial?`)) return;
 
             mostrarLoader("Validando acciones y enviando a Historial...");
             const ahora = new Date();
@@ -1819,7 +1857,7 @@
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
-                    const scanTag = p.escaneado ? " · 📷 Escaneado" : "";
+                    const scanTag = p.escaneado ? " · Escaneado" : "";
                     return `
                         <div class="historial-item-row">
                             <div>
@@ -1832,7 +1870,7 @@
                 html += `
                     <div class="historial-card">
                         <div class="historial-header">
-                            <span class="folder-title">📜 ${item.depto} <span class="folder-badge">${item.id}</span></span>
+                            <span class="folder-title">${item.depto} · #${item.id}</span>
                             <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
                         </div>
                         <div class="historial-meta">
@@ -1898,6 +1936,10 @@
         }
 
         function abrirSubreporte(depto, idSubreporte, modoVista) {
+            if (modoVista === 'gerencia' && !puedeVerReporteFinalizado()) {
+                alert("Solo Gerencia, La Comer en tu Casa, Recursos Humanos y Mesa de Control pueden visualizar el reporte finalizado.");
+                return;
+            }
             if (!puedeVerCarpetaActiva(depto)) {
                 alert("No tienes permisos para visualizar reportes de este departamento.");
                 return;
@@ -1909,10 +1951,7 @@
             const sub = obtenerSubreporteActual();
             const editable = puedeEditarSubreporte(sub);
             document.getElementById('btnEscanearActivoDepto').style.display = editable ? "inline-flex" : "none";
-            const etiquetaEstado = modoVista === 'gerencia'
-                ? '(Reporte Finalizado · Productos a trabajar/revisar)'
-                : (!editable ? '(Solo visualización)' : '');
-            document.getElementById('tituloCarpetaAbierta').textContent = `${depto} — ${idSubreporte} ${etiquetaEstado}`;
+            document.getElementById('tituloCarpetaAbierta').textContent = `${depto} — #${idSubreporte}`;
             renderizarDetalleCarpetaAbierta();
         }
         function cerrarCarpetaReporte() {
@@ -1948,9 +1987,8 @@
                 : "";
 
             let htmlHeaderExtra = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esAdmin ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">🏢 Reporte Finalizado (${sub.productos.length} productos)</span>`}
-                ${soloLectura ? `<span class="folder-badge" style="background:#f1f3f4; color:#5f6368;">👁️ Vista de productos</span>` : ''}
-                ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} title="${completo ? 'Finalizar reporte' : 'Debes trabajar todos los productos para finalizar'}" onclick="finalizarReporteSub('${sub.depto}', '${sub.id}')">${completo ? '✅ Finalizar reporte' : `🔒 Finalizar (${resueltos.length}/${sub.productos.length})`}</button>` : ''}
+                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esAdmin ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">[${obtenerEstatusGerenciaSub(sub)}]</span>`}
+                ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${sub.depto}', '${sub.id}')">Finalizar reporte</button>` : ''}
             </div>`;
 
             let htmlTabs = editable ? `
@@ -1969,14 +2007,14 @@
             let htmlRes = htmlHeaderExtra + htmlTabs + `<div style="display:flex; flex-direction:column; gap:10px;">`;
             fuenteActual.forEach((item) => {
                 const indexReal = sub.productos.findIndex(p => p.sku === item.sku);
-                const scanBadge = item.escaneado ? ` · 📷 Escaneado` : "";
+                const scanBadge = item.escaneado ? ` · Escaneado` : "";
                 const statusBadge = item.accionAplicada
                     ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:${item.accionAplicada === 'No trabajado' ? '#c5221f' : '#137333'};"></span> ${item.accionAplicada}${scanBadge}</div>`
                     : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Sin acción registrada</div>`;
 
                 let controlHtml = "";
                 if (soloLectura) {
-                    controlHtml = `<span style="font-size:11px; color:var(--label-color);">Estatus del producto en el reporte finalizado.</span>`;
+                    controlHtml = `<span style="font-size:11px; color:var(--label-color);">Estatus del producto: ${item.accionAplicada || 'Pendiente'}</span>`;
                 } else if (!item.accionAplicada) {
                     controlHtml = `
                         <select class="action-select-opcion" onchange="ejecutarAccionOperativaCarpeta(${indexReal}, this.value)">
@@ -2021,14 +2059,17 @@
             const sub = obtenerSubreporteActual();
             if (!sub || !puedeEditarSubreporte(sub)) return;
             if (sub.productos[indexProd]) {
+                const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
                 sub.productos[indexProd].accionAplicada = opcion;
                 if (esPorEscaneo) sub.productos[indexProd].escaneado = true;
+                sub.productos[indexProd].trabajadoPor = usuarioActual;
+                if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
                 const prod = sub.productos[indexProd];
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
                 if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion, prod.escaneado); } catch (e) {}
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion, prod.escaneado, usuarioActual); } catch (e) {}
                 }
             }
         }
@@ -2039,12 +2080,13 @@
             if (sub.productos[indexProd]) {
                 sub.productos[indexProd].accionAplicada = null;
                 sub.productos[indexProd].escaneado = false;
+                sub.productos[indexProd].trabajadoPor = "";
                 const prod = sub.productos[indexProd];
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
                 if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false); } catch (e) {}
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false, ""); } catch (e) {}
                 }
             }
         }
