@@ -425,7 +425,7 @@
 
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammddxxxx</code> y control de abasto.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammdd(n)</code> y control de abasto.</p>
 
                         <div class="metrics-panel">
                             <div class="metric-card">
@@ -476,7 +476,7 @@
 
                     <div id="subpane-historial-reportes" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">📜 Historial de Reportes Validados</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 16px;">Carpetas por departamento y fichas desplegables de verificación.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 16px;">Fichas desplegables de verificación por reporte validado.</p>
                         <div id="contenedorHistorialReportes">
                             <div class="empty-negados">Aún no hay reportes validados en el historial.</div>
                         </div>
@@ -786,11 +786,19 @@
         window.historialValidadoList = [];
         window.contextoCarpetaAbierta = null;
         let departamentoSeleccionadoActual = null;
-        let departamentoHistorialSeleccionado = null;
         let subreporteEdicionContador = null;
         let indexProductoReporteError = null;
         let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
+
+        function formatearNumeroReporte(idRaw) {
+            const limpio = String(idRaw || "").trim();
+            const match = limpio.match(/^(\d{8})(\d+)$/);
+            if (!match) return limpio;
+            const fechaStr = match[1];
+            const numConsecutivo = parseInt(match[2], 10);
+            return `${fechaStr}(${numConsecutivo})`;
+        }
 
         function esUsuarioAdmin() {
             return Boolean(sesionActualGlobal && sesionActualGlobal.isAdmin);
@@ -1490,7 +1498,7 @@
         function abrirModalContadorAdmin(depto, idSubreporte, horasActuales) {
             if (!esUsuarioAdmin()) return;
             subreporteEdicionContador = { depto, idSubreporte };
-            document.getElementById('timerModalSubinfo').textContent = `Reporte #${idSubreporte} (${depto}) — Nueva cuenta regresiva en horas:`;
+            document.getElementById('timerModalSubinfo').textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) — Nueva cuenta regresiva en horas:`;
             document.getElementById('inputNuevaCuentaHoras').value = horasActuales;
             abrirModal('timerEditModal');
             setTimeout(() => document.getElementById('inputNuevaCuentaHoras').focus(), 100);
@@ -1674,11 +1682,12 @@
                         const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
                         const estatusTxt = obtenerEstatusGerenciaSub(sub);
                         const usuarioTxt = obtenerUsuarioTrabajoSub(sub);
+                        const folioFormateado = formatearNumeroReporte(sub.id);
 
                         htmlGer += `
                             <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">
                                 <div class="folder-info">
-                                    <span class="folder-title">${sub.depto} · #${sub.id} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
+                                    <span class="folder-title">${sub.depto} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
                                     <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
                                 </div>
                                 <div class="folder-badge-group" onclick="event.stopPropagation();">
@@ -1772,6 +1781,7 @@
                 const timerInfo = formatearContadorRestante(sub);
                 const creadoBase = Number(sub.creadoEnMs || Date.now());
                 const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
+                const folioFormateado = formatearNumeroReporte(sub.id);
                 const timerClickAttr = esUsuarioAdmin()
                     ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${carpetaSel.depto}', '${sub.id}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
                     : "";
@@ -1780,7 +1790,7 @@
                     <div class="subreport-box" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
                         <div class="subreport-header">
                             <div>
-                                <strong style="font-size:13px;">#${sub.id}</strong>
+                                <strong style="font-size:13px;">#${folioFormateado}</strong>
                                 <div class="folder-sub">Faltantes: ${faltantesSub}</div>
                             </div>
                             <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
@@ -1815,7 +1825,7 @@
                 alert("No puedes finalizar el reporte hasta haber trabajado todos los productos.");
                 return;
             }
-            if (!confirm(`¿Finalizar el reporte #${idSubreporte} de ${depto}?`)) return;
+            if (!confirm(`¿Finalizar el reporte #${formatearNumeroReporte(idSubreporte)} de ${depto}?`)) return;
 
             mostrarLoader("Finalizando reporte...");
             const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
@@ -1866,7 +1876,7 @@
                 alert("Solo se pueden validar reportes finalizados.");
                 return;
             }
-            if (!confirm(`¿Validar las acciones del reporte #${idSubreporte} (${depto}) y enviarlo a Historial?`)) return;
+            if (!confirm(`¿Validar las acciones del reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) y enviarlo a Historial?`)) return;
 
             mostrarLoader("Validando acciones y enviando a Historial...");
             const ahora = new Date();
@@ -1904,16 +1914,6 @@
             ocultarLoader();
         }
 
-        function seleccionarCarpetaHistorial(depto) {
-            departamentoHistorialSeleccionado = depto;
-            renderizarHistorialGUI();
-        }
-
-        function volverACarpetasHistorial() {
-            departamentoHistorialSeleccionado = null;
-            renderizarHistorialGUI();
-        }
-
         function toggleFichaHistorial(cardEl) {
             if (!cardEl) return;
             cardEl.classList.toggle('open');
@@ -1924,48 +1924,13 @@
             if (!cont) return;
             const lista = (window.historialValidadoList || []).filter(item => puedeVerCarpetaActiva(item.depto));
             if (lista.length === 0) {
-                departamentoHistorialSeleccionado = null;
                 cont.innerHTML = `<div class="empty-negados">Aún no hay reportes validados en el historial para tu departamento.</div>`;
                 return;
             }
 
-            const mapaDeptos = new Map();
+            let htmlFichas = "";
             lista.forEach(item => {
-                const d = item.depto || "Abarrotes";
-                if (!mapaDeptos.has(d)) mapaDeptos.set(d, []);
-                mapaDeptos.get(d).push(item);
-            });
-
-            if (departamentoHistorialSeleccionado && !mapaDeptos.has(departamentoHistorialSeleccionado)) {
-                departamentoHistorialSeleccionado = null;
-            }
-
-            if (!departamentoHistorialSeleccionado) {
-                let htmlCarpetas = "";
-                mapaDeptos.forEach((itemsDepto, deptoNombre) => {
-                    htmlCarpetas += `
-                        <div class="folder-card-item clickable-folder" onclick="seleccionarCarpetaHistorial('${deptoNombre}')">
-                            <div class="folder-info">
-                                <span class="folder-title">📁 ${deptoNombre}</span>
-                                <span class="folder-sub">Reportes validados: ${itemsDepto.length} · Departamento: ${deptoNombre}</span>
-                            </div>
-                            <span class="folder-badge">Abrir →</span>
-                        </div>
-                    `;
-                });
-                cont.innerHTML = htmlCarpetas;
-                return;
-            }
-
-            const itemsSeleccionados = mapaDeptos.get(departamentoHistorialSeleccionado) || [];
-            let htmlDetalle = `
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-                    <h4 style="font-size:13px; font-weight:bold; color:var(--text-color);">📂 ${departamentoHistorialSeleccionado}</h4>
-                    <button class="tab-btn" style="background:#5f6368; color:white; padding:6px 12px; font-size:11px;" onclick="volverACarpetasHistorial()">← Todas las carpetas</button>
-                </div>
-            `;
-
-            itemsSeleccionados.forEach(item => {
+                const folioFormateado = formatearNumeroReporte(item.id);
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
@@ -1987,10 +1952,10 @@
                     `;
                 }).join("");
 
-                htmlDetalle += `
+                htmlFichas += `
                     <div class="historial-card">
                         <div class="historial-header" onclick="toggleFichaHistorial(this.parentElement)">
-                            <span class="folder-title">${item.depto} · #${item.id}</span>
+                            <span class="folder-title">${item.depto} · #${folioFormateado}</span>
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
                                 <span style="font-size:11px; font-weight:bold; color:var(--label-color);">▾</span>
@@ -2008,7 +1973,7 @@
                 `;
             });
 
-            cont.innerHTML = htmlDetalle;
+            cont.innerHTML = htmlFichas;
         }
 
         function activarModoSeleccionEliminar() {
@@ -2080,7 +2045,7 @@
             const sub = obtenerSubreporteActual();
             const editable = puedeEditarSubreporte(sub);
             document.getElementById('btnEscanearActivoDepto').style.display = editable ? "inline-flex" : "none";
-            document.getElementById('tituloCarpetaAbierta').textContent = `${depto} — #${idSubreporte}`;
+            document.getElementById('tituloCarpetaAbierta').textContent = `${depto} — #${formatearNumeroReporte(idSubreporte)}`;
             renderizarDetalleCarpetaAbierta();
         }
         function cerrarCarpetaReporte() {
