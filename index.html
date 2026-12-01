@@ -90,11 +90,11 @@
         .ticker-client { font-weight: bold; color: var(--mexican-pink); }
         @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .main-content { padding: 15px 15px 25px 15px; max-width: 1000px; margin: 0 auto; flex-grow: 1; width: 100%; display: flex; flex-direction: column; overflow-x: hidden; }
-        .content-card { background: #ffffff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); margin-bottom: 20px; width: 100%; }
+        .content-card { background: #ffffff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); margin-bottom: 20px; width: 100%; min-width: 0; overflow: hidden; }
         .section-pane { display: none; flex-grow: 1; width: 100%; }
         .section-pane.active { display: block; }
         .btn-logout { background-color: #c5221f; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
-        .report-subpane { display: none; width: 100%; }
+        .report-subpane { display: none; width: 100%; min-width: 0; }
         .report-subpane.active { display: block; }
         .upload-bar-compact { background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%); border: 2px dashed rgba(228, 0, 124, 0.4); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; width: 100%; }
         .upload-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex-grow: 1; }
@@ -117,6 +117,7 @@
         .btn-finalizar-reporte:disabled { background-color: #9aa0a6; cursor: not-allowed; opacity: 0.75; }
         .btn-validar-acciones { background-color: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: 600; color: var(--label-color); background-color: #fff; width: auto; max-width: 100%; }
+        .historial-filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; }
         .negados-table-container { max-height: 580px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; padding: 8px; width: 100%; }
         .negados-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
         .negado-card-item { background: white; border-radius: 12px; padding: 12px; border: 1px solid #e5e5e5; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); width: 100%; }
@@ -179,11 +180,12 @@
         .autocomplete-item { padding: 10px; font-size: 12px; border-bottom: 1px solid #eee; cursor: pointer; color: var(--text-color); }
         .autocomplete-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-weight: bold; }
         .action-select-opcion { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: bold; color: var(--text-color); background-color: #f8f9fa; margin-top: 6px; }
-        .metrics-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 15px; margin-bottom: 18px; }
-        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 14px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .metric-icon { font-size: 20px; margin-bottom: 6px; display: block; }
-        .metric-title { font-size: 11px; font-weight: bold; color: var(--label-color); text-transform: uppercase; }
-        .metric-value { font-size: 22px; font-weight: bold; color: var(--mexican-pink); margin-top: 8px; line-height: 1.2; }
+        .metrics-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 15px; margin-bottom: 18px; width: 100%; }
+        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); min-width: 0; min-height: 112px; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+        .metric-icon { font-size: 18px; margin-bottom: 4px; display: block; line-height: 1; }
+        .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .metric-value { font-size: 20px; font-weight: bold; color: var(--mexican-pink); margin-top: 6px; line-height: 1.15; max-width: 100%; }
+        .metric-sub { font-size: 10px; color: var(--label-color); margin-top: 4px; line-height: 1.2; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .historial-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
         .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
@@ -193,9 +195,13 @@
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
         .locked-banner { background: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 14px; line-height: 1.5; }
         @media (max-width: 600px) {
-            .metrics-panel { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .metric-card { padding: 10px 6px; aspect-ratio: 1 / 1; }
-            .metric-value { font-size: 18px; }
+            .content-card { padding: 14px 12px; }
+            .metrics-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+            .metric-card { padding: 8px 4px; min-height: 98px; border-radius: 10px; }
+            .metric-icon { font-size: 15px; margin-bottom: 3px; }
+            .metric-title { font-size: 9px; letter-spacing: 0; }
+            .metric-value { font-size: 16px; margin-top: 4px; }
+            .metric-sub { font-size: 9px; }
             .upload-bar-compact { flex-direction: column; align-items: stretch; text-align: center; gap: 15px; }
             .upload-info { flex-direction: column; align-items: center; text-align: center; }
             .btn-upload-trigger { width: 100%; text-align: center; }
@@ -425,7 +431,7 @@
 
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammdd(n)</code> y control de abasto.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammddn</code> y control de abasto.</p>
 
                         <div class="metrics-panel">
                             <div class="metric-card">
@@ -442,6 +448,7 @@
                                 <span class="metric-icon">📊</span>
                                 <div class="metric-title">Abasto(%)</div>
                                 <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">0%</div>
+                                <div class="metric-sub" id="metricAbastoMesLabel">Mes actual</div>
                             </div>
                         </div>
 
@@ -453,7 +460,7 @@
                             </div>
 
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-                                <h4 id="tituloListaCarpetasActivas" style="font-size: 13px; font-weight: bold; color: var(--text-color);">📁 CARPETAS DE DEPARTAMENTOS</h4>
+                                <h4 id="tituloListaCarpetasActivas" style="font-size: 13px; font-weight: bold; color: var(--text-color);">🗂️ CARPETAS DE DEPARTAMENTOS</h4>
                                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                     <button id="btnVolverADeptos" class="tab-btn" style="display:none; background:#5f6368; color:white; padding:6px 12px; font-size:11px;" onclick="volverACarpetasDepartamentos()">← Todas las carpetas</button>
                                     <div id="containerAdminGlobalDelete"></div>
@@ -476,7 +483,16 @@
 
                     <div id="subpane-historial-reportes" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">📜 Historial de Reportes Validados</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 16px;">Fichas desplegables de verificación por reporte validado.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 12px;">Fichas desplegables de verificación por reporte validado.</p>
+                        <div class="historial-filters-bar">
+                            <select class="filter-select" id="filtroHistorialMesAno" onchange="renderizarHistorialGUI()">
+                                <option value="todos">Mes, año (todos)</option>
+                            </select>
+                            <select class="filter-select" id="filtroHistorialDepto" onchange="renderizarHistorialGUI()">
+                                <option value="todos">Departamento (todos)</option>
+                            </select>
+                            <button class="tab-btn" style="padding:7px 12px; font-size:11px;" onclick="limpiarFiltrosHistorial()">Limpiar filtros</button>
+                        </div>
                         <div id="contenedorHistorialReportes">
                             <div class="empty-negados">Aún no hay reportes validados en el historial.</div>
                         </div>
@@ -518,6 +534,7 @@
             return Object.keys(mapa).map((skuKey) => {
                 const p = mapa[skuKey];
                 return {
+                    ...p,
                     sku: String(p.sku || skuKey).trim(),
                     desc: p.desc || "",
                     depto: p.depto || deptoFallback || "Abarrotes",
@@ -540,6 +557,7 @@
                 const subreportes = Object.keys(subMap).map((subId) => {
                     const s = subMap[subId];
                     return {
+                        ...s,
                         id: s.id || subId,
                         depto: s.depto || deptoNombre,
                         creadoEnMs: Number(s.creadoEnMs || Date.now()),
@@ -563,6 +581,7 @@
 
             window.carpetasDeptoList = carpetas;
             if (typeof evaluarVencimientosAutomaticos === "function") evaluarVencimientosAutomaticos();
+            if (typeof sincronizarAbastoMensual === "function") sincronizarAbastoMensual();
             if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
             if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
             if (window.contextoCarpetaAbierta && typeof renderizarDetalleCarpetaAbierta === "function") {
@@ -575,19 +594,59 @@
             window.historialValidadoList = Object.keys(raw).map((key) => {
                 const item = raw[key];
                 return {
+                    ...item,
                     id: item.id || key,
                     depto: item.depto || "Abarrotes",
                     fechaCreacion: item.fechaCreacion || "",
                     validadoEn: item.validadoEn || "",
                     validadoEnMs: Number(item.validadoEnMs || 0),
                     validadoPor: item.validadoPor || "",
+                    estatusGerencia: item.estatusGerencia || null,
+                    finalizadoPorTiempo: Boolean(item.finalizadoPorTiempo),
+                    finalizadoEnMs: item.finalizadoEnMs || null,
+                    usuarioTrabajo: item.usuarioTrabajo || "",
+                    creadoEnMs: Number(item.creadoEnMs || 0),
+                    duracionMs: Number(item.duracionMs || (36 * 60 * 60 * 1000)),
                     productos: normalizarProductosObj(item.productos, item.depto)
                 };
             }).sort((a, b) => (b.validadoEnMs || 0) - (a.validadoEnMs || 0));
 
+            if (typeof sincronizarAbastoMensual === "function") sincronizarAbastoMensual();
             if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
             if (typeof renderizarHistorialGUI === "function") renderizarHistorialGUI();
+            if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
         });
+
+        onValue(ref(db, "abasto_mensual"), (snapshot) => {
+            const raw = snapshot.val() || {};
+            const fusionado = { ...(window.abastoMensualMap || {}) };
+            Object.keys(raw).forEach((claveMes) => {
+                const entry = raw[claveMes] || {};
+                fusionado[claveMes] = {
+                    claveMes: claveMes,
+                    etiqueta: entry.etiqueta || (typeof formatearMesAnoDesdeClave === "function" ? formatearMesAnoDesdeClave(claveMes) : claveMes),
+                    puntos: Number(entry.puntos || 0),
+                    total: Number(entry.total || 0),
+                    porcentaje: Number(entry.porcentaje || 0),
+                    actualizadoEnMs: Number(entry.actualizadoEnMs || 0)
+                };
+            });
+            window.abastoMensualMap = fusionado;
+            if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
+            if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
+        });
+
+        window.guardarAbastoMensualEnFirebase = async function(claveMes, dataMes) {
+            if (!claveMes || !dataMes) return;
+            await set(ref(db, `abasto_mensual/${encodeURIComponent(claveMes)}`), {
+                claveMes: claveMes,
+                etiqueta: dataMes.etiqueta || claveMes,
+                puntos: Number(dataMes.puntos || 0),
+                total: Number(dataMes.total || 0),
+                porcentaje: Number(dataMes.porcentaje || 0),
+                actualizadoEnMs: Number(dataMes.actualizadoEnMs || Date.now())
+            });
+        };
 
         window.agregarSubreporteEnFirebase = async function(subreporte) {
             const productosMap = {};
@@ -595,6 +654,7 @@
                 const skuKey = String(p.sku || "").trim();
                 if (!skuKey) return;
                 productosMap[skuKey] = {
+                    ...p,
                     sku: skuKey,
                     desc: p.desc || "",
                     depto: p.depto || subreporte.depto,
@@ -612,6 +672,7 @@
             });
 
             await set(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}/subreportes/${encodeURIComponent(subreporte.id)}`), {
+                ...subreporte,
                 id: subreporte.id,
                 depto: subreporte.depto,
                 creadoEnMs: subreporte.creadoEnMs,
@@ -661,6 +722,7 @@
                 const skuKey = String(p.sku || "").trim();
                 if (!skuKey) return;
                 productosMap[skuKey] = {
+                    ...p,
                     sku: skuKey,
                     desc: p.desc || "",
                     depto: p.depto || depto,
@@ -686,30 +748,39 @@
         window.validarYEnviarAHistorialEnFirebase = async function(subreporte, usuarioValidador) {
             const ahora = new Date();
             const productosMap = {};
-            subreporte.productos.forEach((p) => {
+            (subreporte.productos || []).forEach((p) => {
                 const skuKey = String(p.sku || "").trim();
                 if (!skuKey) return;
+                const escaneado = Boolean(p.escaneado) || p.accionAplicada === "Se exhibe en mueble";
                 productosMap[skuKey] = {
+                    ...p,
                     sku: skuKey,
                     desc: p.desc || "",
                     depto: p.depto || subreporte.depto,
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || "No trabajado",
-                    escaneado: Boolean(p.escaneado),
+                    escaneado: escaneado,
                     trabajadoPor: p.trabajadoPor || subreporte.usuarioTrabajo || "",
-                    respuestaGerencia: p.respuestaGerencia || "🚫"
+                    respuestaGerencia: escaneado ? "" : (p.respuestaGerencia || "🚫")
                 };
             });
 
             const historialId = `${subreporte.id.replace(/[^a-zA-Z0-9_-]/g, "_")}-${Date.now()}`;
             await set(ref(db, `historial_validado/${historialId}`), {
+                ...subreporte,
                 id: subreporte.id,
                 depto: subreporte.depto,
                 fechaCreacion: subreporte.fechaCreacion || "",
-                validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
-                validadoEnMs: Date.now(),
-                validadoPor: usuarioValidador || "",
+                creadoEnMs: Number(subreporte.creadoEnMs || 0),
+                duracionMs: Number(subreporte.duracionMs || (36 * 60 * 60 * 1000)),
+                finalizadoPorTiempo: Boolean(subreporte.finalizadoPorTiempo),
+                finalizadoEnMs: subreporte.finalizadoEnMs || null,
+                estatusGerencia: subreporte.estatusGerencia || null,
+                usuarioTrabajo: subreporte.usuarioTrabajo || "",
+                validadoEn: subreporte.validadoEn || `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+                validadoEnMs: Number(subreporte.validadoEnMs || Date.now()),
+                validadoPor: usuarioValidador || subreporte.validadoPor || "",
                 productos: productosMap
             });
 
@@ -746,6 +817,10 @@
             "Panadería y Repostería",
             "Perecederos",
             "Frutas y Verduras"
+        ];
+        const NOMBRES_MESES = [
+            "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+            "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
         ];
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
 
@@ -784,6 +859,7 @@
 
         window.carpetasDeptoList = [];
         window.historialValidadoList = [];
+        window.abastoMensualMap = {};
         window.contextoCarpetaAbierta = null;
         let departamentoSeleccionadoActual = null;
         let subreporteEdicionContador = null;
@@ -798,6 +874,36 @@
             const fechaStr = match[1];
             const numConsecutivo = parseInt(match[2], 10);
             return `${fechaStr}(${numConsecutivo})`;
+        }
+
+        function obtenerClaveMesDesdeFecha(fechaObj) {
+            const f = fechaObj instanceof Date && !isNaN(fechaObj.getTime()) ? fechaObj : new Date();
+            const y = f.getFullYear();
+            const m = String(f.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
+
+        function formatearMesAnoDesdeClave(claveMes) {
+            const match = String(claveMes || "").match(/^(\d{4})-(\d{2})$/);
+            if (!match) return String(claveMes || "");
+            const anio = match[1];
+            const idxMes = parseInt(match[2], 10) - 1;
+            const nombreMes = NOMBRES_MESES[idxMes] || match[2];
+            return `${nombreMes}, ${anio}`;
+        }
+
+        function extraerClaveMesDeItem(item) {
+            if (!item) return obtenerClaveMesDesdeFecha(new Date());
+            const msCandidatos = [Number(item.validadoEnMs || 0), Number(item.creadoEnMs || 0)].filter(n => n > 0);
+            if (msCandidatos.length > 0) {
+                return obtenerClaveMesDesdeFecha(new Date(msCandidatos[0]));
+            }
+            const idStr = String(item.id || "").trim();
+            const matchId = idStr.match(/^(\d{4})(\d{2})\d{2}/);
+            if (matchId) {
+                return `${matchId[1]}-${matchId[2]}`;
+            }
+            return obtenerClaveMesDesdeFecha(new Date());
         }
 
         function esUsuarioAdmin() {
@@ -830,6 +936,61 @@
             if (!prod) return 0;
             if (esProductoEscaneado(prod)) return 1;
             return 0;
+        }
+
+        async function sincronizarAbastoMensual(persistirFirebase = false) {
+            const visionGlobal = tieneVisionGlobal();
+            const deptoUsuario = sesionActualGlobal ? sesionActualGlobal.departamento : "";
+            const acumPorMes = {};
+
+            const acumularSub = (sub, claveMesFallback) => {
+                const claveMes = claveMesFallback || extraerClaveMesDeItem(sub);
+                if (!acumPorMes[claveMes]) {
+                    acumPorMes[claveMes] = { puntos: 0, total: 0 };
+                }
+                (sub.productos || []).forEach(prod => {
+                    acumPorMes[claveMes].total += 1;
+                    acumPorMes[claveMes].puntos += puntosAbastoProducto(prod);
+                });
+            };
+
+            window.carpetasDeptoList.forEach(carpeta => {
+                const incluyeCarpeta = visionGlobal ? true : (carpeta.depto === deptoUsuario);
+                if (!incluyeCarpeta) return;
+                carpeta.subreportes.forEach(sub => {
+                    const incluyeSub = visionGlobal ? (sub.estado === 'gerencia') : (sub.estado === 'activo' || sub.estado === 'gerencia');
+                    if (!incluyeSub) return;
+                    acumularSub(sub, extraerClaveMesDeItem(sub));
+                });
+            });
+
+            (window.historialValidadoList || []).forEach(item => {
+                const incluyeItem = visionGlobal ? true : (item.depto === deptoUsuario);
+                if (!incluyeItem) return;
+                acumularSub(item, extraerClaveMesDeItem(item));
+            });
+
+            const mapaActual = { ...(window.abastoMensualMap || {}) };
+            const ahoraMs = Date.now();
+
+            for (const claveMes of Object.keys(acumPorMes)) {
+                const { puntos, total } = acumPorMes[claveMes];
+                const porcentaje = total > 0 ? Math.round((puntos / total) * 100) : 0;
+                const registro = {
+                    claveMes: claveMes,
+                    etiqueta: formatearMesAnoDesdeClave(claveMes),
+                    puntos: puntos,
+                    total: total,
+                    porcentaje: porcentaje,
+                    actualizadoEnMs: ahoraMs
+                };
+                mapaActual[claveMes] = registro;
+                if (persistirFirebase && typeof window.guardarAbastoMensualEnFirebase === "function") {
+                    try { await window.guardarAbastoMensualEnFirebase(claveMes, registro); } catch (e) {}
+                }
+            }
+
+            window.abastoMensualMap = mapaActual;
         }
 
         function actualizarRestriccionesRol() {
@@ -1027,7 +1188,8 @@
                 pendientes: listaPendientesGlobal,
                 revisados: listaRevisadosGlobal,
                 carpetasDepto: window.carpetasDeptoList,
-                historialValidado: window.historialValidadoList
+                historialValidado: window.historialValidadoList,
+                abastoMensual: window.abastoMensualMap
             }));
         }
         function cargarDatosPersistidos(empId) {
@@ -1045,7 +1207,11 @@
                     if (Array.isArray(parsed.historialValidado) && window.historialValidadoList.length === 0) {
                         window.historialValidadoList = parsed.historialValidado;
                     }
+                    if (parsed.abastoMensual && typeof parsed.abastoMensual === "object") {
+                        window.abastoMensualMap = { ...parsed.abastoMensual, ...(window.abastoMensualMap || {}) };
+                    }
                     evaluarVencimientosAutomaticos();
+                    sincronizarAbastoMensual();
                     renderizarVistaActual();
                     renderizarReportesActivosGUI();
                     renderizarHistorialGUI();
@@ -1471,6 +1637,7 @@
                 listaPendientesGlobal = [];
                 listaRevisadosGlobal = [];
                 modoSeleccionEliminacionActivo = false;
+                await sincronizarAbastoMensual(true);
                 guardarEstadoCompleto();
                 renderizarVistaActual();
                 renderizarReportesActivosGUI();
@@ -1578,6 +1745,7 @@
             });
 
             if (huboCambio) {
+                sincronizarAbastoMensual(true);
                 guardarEstadoCompleto();
                 if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
             }
@@ -1594,6 +1762,10 @@
                 return true;
             }
             return sesionActualGlobal.departamento === deptoCarpeta;
+        }
+
+        function puedeVerReporteFinalizado() {
+            return tieneVisionGlobal();
         }
 
         function obtenerEstatusGerenciaSub(sub) {
@@ -1631,31 +1803,23 @@
                 });
             });
 
-            let puntosAbasto = 0;
-            let totalProductosAbasto = 0;
-            const visionGlobal = tieneVisionGlobal();
-            const deptoUsuario = sesionActualGlobal ? sesionActualGlobal.departamento : "";
-
-            window.carpetasDeptoList.forEach(carpeta => {
-                const incluyeCarpeta = visionGlobal ? true : (carpeta.depto === deptoUsuario);
-                if (!incluyeCarpeta) return;
-                carpeta.subreportes.forEach(sub => {
-                    const incluyeSub = visionGlobal ? (sub.estado === 'gerencia') : (sub.estado === 'activo' || sub.estado === 'gerencia');
-                    if (!incluyeSub) return;
-                    sub.productos.forEach(prod => {
-                        totalProductosAbasto += 1;
-                        puntosAbasto += puntosAbastoProducto(prod);
-                    });
-                });
-            });
-
-            const pctAbasto = totalProductosAbasto > 0
-                ? Math.round((puntosAbasto / totalProductosAbasto) * 100)
+            sincronizarAbastoMensual();
+            const mesActualClave = obtenerClaveMesDesdeFecha(new Date());
+            const clavesMesOrdenadas = Object.keys(window.abastoMensualMap || {}).sort().reverse();
+            const claveAbastoMostrar = clavesMesOrdenadas.includes(mesActualClave)
+                ? mesActualClave
+                : (clavesMesOrdenadas[0] || mesActualClave);
+            const registroMes = (window.abastoMensualMap || {})[claveAbastoMostrar];
+            const pctAbasto = registroMes && registroMes.total > 0
+                ? registroMes.porcentaje
                 : 0;
+            const etiquetaMesAbasto = registroMes ? registroMes.etiqueta : formatearMesAnoDesdeClave(claveAbastoMostrar);
 
             document.getElementById('metricNegados').textContent = `${totalReportesActivos}`;
             document.getElementById('metricTrabajados').textContent = `${totalReportesFinalizados}`;
             document.getElementById('metricAbasto').textContent = `${pctAbasto}%`;
+            const elMesLabel = document.getElementById('metricAbastoMesLabel');
+            if (elMesLabel) elMesLabel.textContent = etiquetaMesAbasto;
 
             const seccionGerencia = document.getElementById('seccionGerenciaReportes');
             const contenedorGerencia = document.getElementById('contenedorCarpetasGerencia');
@@ -1843,6 +2007,7 @@
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "none";
             document.getElementById('vistaListaCarpetasReportes').style.display = "block";
 
+            await sincronizarAbastoMensual(true);
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
@@ -1880,15 +2045,27 @@
 
             mostrarLoader("Validando acciones y enviando a Historial...");
             const ahora = new Date();
-            const productosClonados = sub.productos.map(p => ({
-                ...p,
-                respuestaGerencia: esProductoEscaneado(p) ? "" : (p.respuestaGerencia || "🚫")
-            }));
+            const productosClonados = sub.productos.map(p => {
+                const escaneado = esProductoEscaneado(p);
+                return {
+                    ...p,
+                    escaneado: escaneado,
+                    respuestaGerencia: escaneado ? "" : (p.respuestaGerencia || "🚫")
+                };
+            });
             const itemHist = {
+                ...sub,
                 id: sub.id,
                 depto: sub.depto,
                 fechaCreacion: sub.fechaCreacion,
+                creadoEnMs: Number(sub.creadoEnMs || 0),
+                duracionMs: Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS),
+                finalizadoPorTiempo: Boolean(sub.finalizadoPorTiempo),
+                finalizadoEnMs: sub.finalizadoEnMs || null,
+                estatusGerencia: obtenerEstatusGerenciaSub(sub),
+                usuarioTrabajo: obtenerUsuarioTrabajoSub(sub),
                 validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+                validadoEnMs: ahora.getTime(),
                 validadoPor: sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "",
                 productos: productosClonados
             };
@@ -1902,13 +2079,14 @@
                 cerrarCarpetaReporte();
             }
 
+            await sincronizarAbastoMensual(true);
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             renderizarHistorialGUI();
 
             if (typeof window.validarYEnviarAHistorialEnFirebase === "function") {
                 try {
-                    await window.validarYEnviarAHistorialEnFirebase({ ...sub, productos: productosClonados }, itemHist.validadoPor);
+                    await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor);
                 } catch (e) {}
             }
             ocultarLoader();
@@ -1919,30 +2097,84 @@
             cardEl.classList.toggle('open');
         }
 
+        function actualizarOpcionesFiltrosHistorial(listaBase) {
+            const selectMes = document.getElementById('filtroHistorialMesAno');
+            const selectDepto = document.getElementById('filtroHistorialDepto');
+            if (!selectMes || !selectDepto) return;
+
+            const mesPrevio = selectMes.value || 'todos';
+            const deptoPrevio = selectDepto.value || 'todos';
+
+            const clavesMes = [...new Set((listaBase || []).map(item => extraerClaveMesDeItem(item)))].sort().reverse();
+            selectMes.innerHTML = `<option value="todos">Mes, año (todos)</option>`;
+            clavesMes.forEach(clave => {
+                const opt = document.createElement('option');
+                opt.value = clave;
+                opt.textContent = formatearMesAnoDesdeClave(clave);
+                selectMes.appendChild(opt);
+            });
+            if ([...selectMes.options].some(o => o.value === mesPrevio)) {
+                selectMes.value = mesPrevio;
+            }
+
+            const deptosDisponibles = [...new Set((listaBase || []).map(item => item.depto).filter(Boolean))].sort();
+            selectDepto.innerHTML = `<option value="todos">Departamento (todos)</option>`;
+            deptosDisponibles.forEach(depto => {
+                const opt = document.createElement('option');
+                opt.value = depto;
+                opt.textContent = depto;
+                selectDepto.appendChild(opt);
+            });
+            if ([...selectDepto.options].some(o => o.value === deptoPrevio)) {
+                selectDepto.value = deptoPrevio;
+            }
+        }
+
+        function limpiarFiltrosHistorial() {
+            const selectMes = document.getElementById('filtroHistorialMesAno');
+            const selectDepto = document.getElementById('filtroHistorialDepto');
+            if (selectMes) selectMes.value = 'todos';
+            if (selectDepto) selectDepto.value = 'todos';
+            renderizarHistorialGUI();
+        }
+
         function renderizarHistorialGUI() {
             const cont = document.getElementById('contenedorHistorialReportes');
             if (!cont) return;
-            const lista = (window.historialValidadoList || []).filter(item => puedeVerCarpetaActiva(item.depto));
+            const listaPermitida = (window.historialValidadoList || []).filter(item => puedeVerCarpetaActiva(item.depto));
+            actualizarOpcionesFiltrosHistorial(listaPermitida);
+
+            const filtroMes = document.getElementById('filtroHistorialMesAno') ? document.getElementById('filtroHistorialMesAno').value : 'todos';
+            const filtroDepto = document.getElementById('filtroHistorialDepto') ? document.getElementById('filtroHistorialDepto').value : 'todos';
+
+            const lista = listaPermitida.filter(item => {
+                const pasaMes = filtroMes === 'todos' || extraerClaveMesDeItem(item) === filtroMes;
+                const pasaDepto = filtroDepto === 'todos' || item.depto === filtroDepto;
+                return pasaMes && pasaDepto;
+            });
+
             if (lista.length === 0) {
-                cont.innerHTML = `<div class="empty-negados">Aún no hay reportes validados en el historial para tu departamento.</div>`;
+                cont.innerHTML = `<div class="empty-negados">No hay reportes validados que coincidan con los filtros seleccionados.</div>`;
                 return;
             }
 
             let htmlFichas = "";
             lista.forEach(item => {
                 const folioFormateado = formatearNumeroReporte(item.id);
+                const etiquetaMesAno = formatearMesAnoDesdeClave(extraerClaveMesDeItem(item));
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
                     const escaneado = esProductoEscaneado(p);
                     const scanTag = escaneado ? " · Escaneado" : "";
+                    const cantTag = p.cant ? ` · ${p.cant} pzas` : "";
                     const respGerHtml = escaneado
                         ? ""
                         : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Gerencia: ${p.respuestaGerencia || "🚫"}</span>`;
                     return `
                         <div class="historial-item-row">
                             <div>
-                                <strong>SKU ${p.sku}</strong> — ${p.desc}
+                                <strong>SKU ${p.sku}</strong> — ${p.desc}${cantTag}
                             </div>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                 <span style="color:${colorAcc}; font-weight:bold;">${acc}${scanTag}</span>
@@ -1955,7 +2187,7 @@
                 htmlFichas += `
                     <div class="historial-card">
                         <div class="historial-header" onclick="toggleFichaHistorial(this.parentElement)">
-                            <span class="folder-title">${item.depto} · #${folioFormateado}</span>
+                            <span class="folder-title">${item.depto} · #${folioFormateado} <span class="folder-badge" style="background:#f1f3f4; color:#3c4043;">${etiquetaMesAno}</span></span>
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
                                 <span style="font-size:11px; font-weight:bold; color:var(--label-color);">▾</span>
@@ -1963,8 +2195,12 @@
                         </div>
                         <div class="historial-body">
                             <div class="historial-meta">
+                                <div><strong>Periodo:</strong> ${etiquetaMesAno}</div>
+                                <div><strong>Creación:</strong> ${item.fechaCreacion || "-"}</div>
+                                <div><strong>Estatus:</strong> ${item.estatusGerencia || "Finalizado"}</div>
+                                <div><strong>Trabajado por:</strong> ${item.usuarioTrabajo || "-"}</div>
                                 <div><strong>Validado el:</strong> ${item.validadoEn || "-"}</div>
-                                <div><strong>Responsable:</strong> ${item.validadoPor || "-"}</div>
+                                <div><strong>Validado por:</strong> ${item.validadoPor || "-"}</div>
                                 <div><strong>Artículos registrados:</strong> ${item.productos.length}</div>
                             </div>
                             <div class="historial-items-list">${detalleProds}</div>
@@ -2019,6 +2255,7 @@
             const deptosAEliminar = seleccionados.map(c => c.depto);
             window.carpetasDeptoList = window.carpetasDeptoList.filter(c => !c.seleccionadoParaEliminar);
             modoSeleccionEliminacionActivo = false;
+            await sincronizarAbastoMensual(true);
             guardarEstadoCompleto();
             cerrarModalConfirmacionEliminar();
             renderizarReportesActivosGUI();
@@ -2185,6 +2422,7 @@
                 sub.productos[indexProd].trabajadoPor = usuarioActual;
                 if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
                 const prod = sub.productos[indexProd];
+                await sincronizarAbastoMensual(true);
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
@@ -2203,6 +2441,7 @@
                 sub.productos[indexProd].trabajadoPor = "";
                 sub.productos[indexProd].respuestaGerencia = "🚫";
                 const prod = sub.productos[indexProd];
+                await sincronizarAbastoMensual(true);
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
