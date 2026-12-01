@@ -353,11 +353,11 @@
                     <span>Reportes</span><span class="arrow-indicator">▶</span>
                 </li>
                 <ul class="submenu-list" id="submenuReportes">
-                    <li class="submenu-item active" id="subitemAltaReportes" onclick="seleccionarSubreporte('alta-reportes', 'Alta de reportes', this)">
+                    <li class="submenu-item active" id="subitemAltaReportes" data-subreporte="alta-reportes" onclick="seleccionarSubreporte('alta-reportes', 'Alta de reportes', this)">
                         <span>📝 Alta de reportes</span><span id="lockBadgeAlta"></span>
                     </li>
-                    <li class="submenu-item" onclick="seleccionarSubreporte('reportes-activos', 'Reportes activos', this)">⚡ Reportes activos</li>
-                    <li class="submenu-item" onclick="seleccionarSubreporte('historial-reportes', 'Historial', this)">📜 Historial</li>
+                    <li class="submenu-item" data-subreporte="reportes-activos" onclick="seleccionarSubreporte('reportes-activos', 'Reportes activos', this)">⚡ Reportes activos</li>
+                    <li class="submenu-item" data-subreporte="historial-reportes" onclick="seleccionarSubreporte('historial-reportes', 'Historial', this)">📜 Historial</li>
                 </ul>
                 <li class="menu-item" data-section="nps-casos" onclick="cambiarSeccion('nps-casos', 'NPS y Casos', this)">NPS y Casos</li>
                 <li class="menu-item" data-section="saber-mas" onclick="cambiarSeccion('saber-mas', 'Saber más', this)">Saber más</li>
@@ -826,6 +826,7 @@
             "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
         ]);
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
+        const CLAVE_VISTA_RECARGA = "lcc_ultima_vista_recarga";
 
         function escaparHTML(valor) {
             return String(valor ?? "")
@@ -889,6 +890,27 @@
         let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
 
+        function guardarVistaRecarga(vistaData) {
+            if (!vistaData || typeof vistaData !== "object") return;
+            try {
+                localStorage.setItem(CLAVE_VISTA_RECARGA, JSON.stringify(vistaData));
+            } catch (e) {}
+        }
+
+        function leerVistaRecarga() {
+            try {
+                const raw = localStorage.getItem(CLAVE_VISTA_RECARGA);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function restablecerVistaIngresoInicial() {
+            guardarVistaRecarga({ seccion: "inicio", titulo: "Inicio", subreporte: null });
+        }
+
         function formatearNumeroReporte(idRaw) {
             const limpio = String(idRaw || "").trim();
             const match = limpio.match(/^(\d{8})(\d+)$/);
@@ -942,11 +964,16 @@
 
         function tieneVisionGlobal() {
             if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return false;
-            return esUsuarioAdmin() || DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento);
+            return DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento);
         }
 
         function puedeVerReporteFinalizado() {
             return tieneVisionGlobal();
+        }
+
+        function subreporteTieneCodigosEtiqueta26(sub) {
+            if (!sub || sub.depto === "Alimentación") return false;
+            return (sub.productos || []).some(p => String(p.sku || "").trim().startsWith("26"));
         }
 
         function esProductoEscaneado(prod) {
@@ -1083,6 +1110,44 @@
         let tabId = sessionStorage.getItem('lcc_tab_id');
         if (!tabId) { tabId = 'tab_' + Math.random().toString(36).substring(2); sessionStorage.setItem('lcc_tab_id', tabId); }
 
+        function restaurarVistaGuardadaEnRecarga() {
+            const vistaGuardada = leerVistaRecarga();
+            if (!vistaGuardada || !vistaGuardada.seccion) {
+                cambiarSeccion('inicio', 'Inicio', document.querySelector(`.menu-item[data-section="inicio"]`), false);
+                return;
+            }
+
+            const seccion = vistaGuardada.seccion;
+            if (seccion === 'reportes') {
+                let subId = vistaGuardada.subreporte || 'reportes-activos';
+                if (subId === 'alta-reportes' && !esUsuarioAdmin()) {
+                    subId = 'reportes-activos';
+                }
+                const subMap = {
+                    'alta-reportes': 'Alta de reportes',
+                    'reportes-activos': 'Reportes activos',
+                    'historial-reportes': 'Historial'
+                };
+                const tituloSub = subMap[subId] || 'Reportes activos';
+                const elSub = document.querySelector(`#submenuReportes .submenu-item[data-subreporte="${subId}"]`);
+                document.getElementById('menuReportesToggle')?.classList.add('open');
+                document.getElementById('submenuReportes')?.classList.add('open');
+                seleccionarSubreporte(subId, tituloSub, elSub);
+            } else {
+                const titulosSeccion = {
+                    'inicio': 'Inicio',
+                    'departamento': 'Mi departamento',
+                    'indicadores': 'Indicadores',
+                    'nps-casos': 'NPS y Casos',
+                    'saber-mas': 'Saber más',
+                    'ayuda': 'Ayuda'
+                };
+                const titulo = vistaGuardada.titulo || titulosSeccion[seccion] || 'Inicio';
+                const elMenu = document.querySelector(`.menu-item[data-section="${seccion}"]`);
+                cambiarSeccion(seccion, titulo, elMenu, false);
+            }
+        }
+
         function verificarSesionGuardada() {
             const sesionGuardada = localStorage.getItem('lcc_sesion');
             const activeOwner = localStorage.getItem('lcc_active_tab_owner');
@@ -1112,7 +1177,7 @@
                         profileRango.className = "badge-rango badge-user";
                     }
                     actualizarRestriccionesRol();
-                    cambiarSeccion('inicio', 'Inicio', document.querySelector(`.menu-item[data-section="inicio"]`), true);
+                    restaurarVistaGuardadaEnRecarga();
                     cargarDatosPersistidos(datos.empleado);
                     iniciarControlInactividad();
                     cargarEvaluacionesNPS();
@@ -1182,10 +1247,12 @@
             }
             document.querySelectorAll('#submenuReportes .submenu-item').forEach(item => item.classList.remove('active'));
             if (elementoSub) elementoSub.classList.add('active');
-            cambiarSeccion('reportes', `Reportes — ${tituloSub}`, document.getElementById('menuReportesToggle'), true);
+            const tituloCompleto = `Reportes — ${tituloSub}`;
+            cambiarSeccion('reportes', tituloCompleto, document.getElementById('menuReportesToggle'), false);
             document.querySelectorAll('.report-subpane').forEach(sp => sp.classList.remove('active'));
             const targetPane = document.getElementById(`subpane-${subId}`);
             if (targetPane) targetPane.classList.add('active');
+            guardarVistaRecarga({ seccion: 'reportes', titulo: tituloCompleto, subreporte: subId });
             if (subId === 'alta-reportes') actualizarRestriccionesRol();
             if (subId === 'reportes-activos') renderizarReportesActivosGUI();
             if (subId === 'historial-reportes') renderizarHistorialGUI();
@@ -1199,14 +1266,13 @@
             const paneActivo = document.getElementById(`pane-${nombreSeccion}`);
             if (paneActivo) paneActivo.classList.add('active');
             if (guardar) {
-                localStorage.setItem('lcc_seccion_activa', nombreSeccion);
-                localStorage.setItem('lcc_titulo_activo', tituloFranja);
+                guardarVistaRecarga({ seccion: nombreSeccion, titulo: tituloFranja, subreporte: null });
             }
             cerrarTodo();
         }
         function cerrarSesion() {
             mostrarLoader("Cerrando sesión");
-            setTimeout(() => { localStorage.removeItem('lcc_sesion'); localStorage.removeItem('lcc_active_tab_owner'); location.reload(); }, 500);
+            setTimeout(() => { localStorage.removeItem('lcc_sesion'); localStorage.removeItem('lcc_active_tab_owner'); localStorage.removeItem(CLAVE_VISTA_RECARGA); location.reload(); }, 500);
         }
 
         function guardarEstadoCompleto() {
@@ -1502,7 +1568,7 @@
                 return;
             }
             contextoEscanerActual = 'activo';
-            const cuentaConBuscador = DEPTOS_CON_BUSCADOR.includes(sub.depto);
+            const cuentaConBuscador = sub.depto !== "Alimentación" && (DEPTOS_CON_BUSCADOR.includes(sub.depto) || subreporteTieneCodigosEtiqueta26(sub));
             const manualInput = document.getElementById('manualScanInput');
             const btnReg = document.getElementById('btnRegistrarManual');
             if (cuentaConBuscador) {
@@ -1793,10 +1859,6 @@
             return sesionActualGlobal.departamento === deptoCarpeta;
         }
 
-        function puedeVerReporteFinalizado() {
-            return tieneVisionGlobal();
-        }
-
         function obtenerEstatusGerenciaSub(sub) {
             if (sub.estatusGerencia) return sub.estatusGerencia;
             if (sub.finalizadoPorTiempo) return "Caducado";
@@ -1878,44 +1940,40 @@
             const contenedorGerencia = document.getElementById('contenedorCarpetasGerencia');
             const puedeVerFinalizados = puedeVerReporteFinalizado();
 
-            if (!puedeVerFinalizados) {
-                seccionGerencia.style.display = "none";
-            } else {
-                seccionGerencia.style.display = "block";
-                const subsGerencia = [];
-                window.carpetasDeptoList.forEach(c => {
-                    c.subreportes.forEach(s => {
-                        if (s.estado === 'gerencia') subsGerencia.push(s);
-                    });
+            seccionGerencia.style.display = "block";
+            const subsGerencia = [];
+            window.carpetasDeptoList.forEach(c => {
+                c.subreportes.forEach(s => {
+                    if (s.estado === 'gerencia') subsGerencia.push(s);
                 });
+            });
 
-                if (subsGerencia.length === 0) {
-                    contenedorGerencia.innerHTML = `<div class="empty-negados">No hay reportes finalizados en Gerencia.</div>`;
-                } else {
-                    let htmlGer = "";
-                    const permitirValidar = puedeValidarEnGerencia();
-                    subsGerencia.forEach(sub => {
-                        const escaneadosSub = sub.productos.filter(p => esProductoEscaneado(p)).length;
-                        const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
-                        const estatusTxt = escaparHTML(obtenerEstatusGerenciaSub(sub));
-                        const usuarioTxt = escaparHTML(obtenerUsuarioTrabajoSub(sub));
-                        const folioFormateado = formatearNumeroReporte(sub.id);
-                        const deptoEsc = escaparHTML(sub.depto);
+            if (subsGerencia.length === 0) {
+                contenedorGerencia.innerHTML = `<div class="empty-negados">No hay reportes finalizados en Gerencia.</div>`;
+            } else {
+                let htmlGer = "";
+                const permitirValidar = puedeValidarEnGerencia();
+                subsGerencia.forEach(sub => {
+                    const escaneadosSub = sub.productos.filter(p => esProductoEscaneado(p)).length;
+                    const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
+                    const estatusTxt = escaparHTML(obtenerEstatusGerenciaSub(sub));
+                    const usuarioTxt = escaparHTML(obtenerUsuarioTrabajoSub(sub));
+                    const folioFormateado = formatearNumeroReporte(sub.id);
+                    const deptoEsc = escaparHTML(sub.depto);
 
-                        htmlGer += `
-                            <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${deptoEsc}', '${escaparHTML(sub.id)}', 'gerencia')">
-                                <div class="folder-info">
-                                    <span class="folder-title">${deptoEsc} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
-                                    <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
-                                </div>
-                                <div class="folder-badge-group" onclick="event.stopPropagation();">
-                                    ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${escaparHTML(sub.id)}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>`}
-                                </div>
+                    htmlGer += `
+                        <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${deptoEsc}', '${escaparHTML(sub.id)}', 'gerencia')">
+                            <div class="folder-info">
+                                <span class="folder-title">${deptoEsc} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
+                                <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
                             </div>
-                        `;
-                    });
-                    contenedorGerencia.innerHTML = htmlGer;
-                }
+                            <div class="folder-badge-group" onclick="event.stopPropagation();">
+                                ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${escaparHTML(sub.id)}')">✔️ Validar Acción</button>` : (puedeVerFinalizados ? `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>` : `<span class="folder-badge" style="background:#fce8e6; color:#c5221f;">🔒 Restringido</span>`)}
+                            </div>
+                        </div>
+                    `;
+                });
+                contenedorGerencia.innerHTML = htmlGer;
             }
 
             const containerCarpetas = document.getElementById('contenedorCarpetasReportes');
@@ -2198,7 +2256,7 @@
         function renderizarHistorialGUI() {
             const cont = document.getElementById('contenedorHistorialReportes');
             if (!cont) return;
-            const listaPermitida = (window.historialValidadoList || []).filter(item => puedeVerCarpetaActiva(item.depto));
+            const listaPermitida = (window.historialValidadoList || []);
             actualizarOpcionesFiltrosHistorial(listaPermitida);
 
             const filtroMes = document.getElementById('filtroHistorialMesAno') ? document.getElementById('filtroHistorialMesAno').value : 'todos';
@@ -2325,10 +2383,10 @@
 
         function abrirSubreporte(depto, idSubreporte, modoVista) {
             if (modoVista === 'gerencia' && !puedeVerReporteFinalizado()) {
-                alert("Solo Gerencia, La Comer en tu Casa, Recursos Humanos y Mesa de Control pueden visualizar el reporte finalizado.");
+                alert("Solo Gerencia, La Comer en tu Casa, Recursos Humanos y Mesa de Control pueden visualizar el contenido de este reporte.");
                 return;
             }
-            if (!puedeVerCarpetaActiva(depto)) {
+            if (modoVista !== 'gerencia' && !puedeVerCarpetaActiva(depto)) {
                 alert("No tienes permisos para visualizar reportes de este departamento.");
                 return;
             }
@@ -2545,8 +2603,7 @@
                         }
                         localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
-                        localStorage.setItem('lcc_seccion_activa', 'inicio');
-                        localStorage.setItem('lcc_titulo_activo', 'Inicio');
+                        restablecerVistaIngresoInicial();
                         verificarSesionGuardada(); ocultarLoader();
                     } else { ocultarLoader(); mensajeAlerta.textContent = json.message || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
                 } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
