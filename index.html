@@ -184,8 +184,10 @@
         .metric-icon { font-size: 20px; margin-bottom: 6px; display: block; }
         .metric-title { font-size: 11px; font-weight: bold; color: var(--label-color); text-transform: uppercase; }
         .metric-value { font-size: 22px; font-weight: bold; color: var(--mexican-pink); margin-top: 8px; line-height: 1.2; }
-        .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-        .historial-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #eef0f2; margin-bottom: 10px; }
+        .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .historial-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
+        .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
+        .historial-card.open .historial-body { display: block; }
         .historial-meta { font-size: 12px; color: var(--label-color); line-height: 1.5; margin-bottom: 12px; }
         .historial-items-list { display: flex; flex-direction: column; gap: 8px; background: #f8f9fa; padding: 12px; border-radius: 10px; border: 1px solid #eceff1; }
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
@@ -474,7 +476,7 @@
 
                     <div id="subpane-historial-reportes" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">📜 Historial de Reportes Validados</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 16px;">Reportes validados por Gerencia y enviados a historial.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 16px;">Carpetas por departamento y fichas desplegables de verificación.</p>
                         <div id="contenedorHistorialReportes">
                             <div class="empty-negados">Aún no hay reportes validados en el historial.</div>
                         </div>
@@ -784,6 +786,7 @@
         window.historialValidadoList = [];
         window.contextoCarpetaAbierta = null;
         let departamentoSeleccionadoActual = null;
+        let departamentoHistorialSeleccionado = null;
         let subreporteEdicionContador = null;
         let indexProductoReporteError = null;
         let contextoEscanerActual = 'alta';
@@ -791,6 +794,14 @@
 
         function esUsuarioAdmin() {
             return Boolean(sesionActualGlobal && sesionActualGlobal.isAdmin);
+        }
+
+        function esUsuarioLaComerEnTuCasa() {
+            return Boolean(sesionActualGlobal && sesionActualGlobal.departamento === "La Comer en tu Casa");
+        }
+
+        function puedeEliminarCarpetas() {
+            return esUsuarioAdmin() || esUsuarioLaComerEnTuCasa();
         }
 
         function tieneVisionGlobal() {
@@ -802,9 +813,14 @@
             return tieneVisionGlobal();
         }
 
+        function esProductoEscaneado(prod) {
+            if (!prod) return false;
+            return Boolean(prod.escaneado) || prod.accionAplicada === "Se exhibe en mueble";
+        }
+
         function puntosAbastoProducto(prod) {
             if (!prod) return 0;
-            if (prod.escaneado || prod.accionAplicada === "Se exhibe en mueble") return 1;
+            if (esProductoEscaneado(prod)) return 1;
             return 0;
         }
 
@@ -1258,6 +1274,7 @@
 
         function puedeEditarSubreporte(sub) {
             if (!sub || !sesionActualGlobal || sub.estado !== 'activo') return false;
+            if (esUsuarioLaComerEnTuCasa()) return false;
             if (DEPTOS_SOLO_LECTURA_ACTIVOS.includes(sesionActualGlobal.departamento)) {
                 return false;
             }
@@ -1450,8 +1467,6 @@
                 renderizarVistaActual();
                 renderizarReportesActivosGUI();
                 ocultarLoader();
-                const subitems = document.querySelectorAll('#submenuReportes .submenu-item');
-                seleccionarSubreporte('reportes-activos', 'Reportes activos', subitems[1] || null);
             }, 400);
         }
 
@@ -1617,7 +1632,7 @@
                 const incluyeCarpeta = visionGlobal ? true : (carpeta.depto === deptoUsuario);
                 if (!incluyeCarpeta) return;
                 carpeta.subreportes.forEach(sub => {
-                    const incluyeSub = visionGlobal ? (sub.estado === 'gerencia') : true;
+                    const incluyeSub = visionGlobal ? (sub.estado === 'gerencia') : (sub.estado === 'activo' || sub.estado === 'gerencia');
                     if (!incluyeSub) return;
                     sub.productos.forEach(prod => {
                         totalProductosAbasto += 1;
@@ -1655,8 +1670,8 @@
                     let htmlGer = "";
                     const permitirValidar = puedeValidarEnGerencia();
                     subsGerencia.forEach(sub => {
-                        const escaneadosSub = sub.productos.filter(p => Boolean(p.escaneado) || p.accionAplicada === "Se exhibe en mueble").length;
-                        const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !p.escaneado && p.accionAplicada !== "Se exhibe en mueble" && p.accionAplicada !== "No trabajado").length;
+                        const escaneadosSub = sub.productos.filter(p => esProductoEscaneado(p)).length;
+                        const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
                         const estatusTxt = obtenerEstatusGerenciaSub(sub);
                         const usuarioTxt = obtenerUsuarioTrabajoSub(sub);
 
@@ -1699,8 +1714,8 @@
                 return;
             }
 
-            const esAdmin = esUsuarioAdmin();
-            if (esAdmin && !departamentoSeleccionadoActual) {
+            const permitirEliminar = puedeEliminarCarpetas();
+            if (permitirEliminar && !departamentoSeleccionadoActual) {
                 if (!modoSeleccionEliminacionActivo) {
                     containerAdminBtn.innerHTML = `<button class="btn-global-delete-admin" onclick="activarModoSeleccionEliminar()">🗑️ Eliminar Carpetas</button>`;
                 } else {
@@ -1757,7 +1772,7 @@
                 const timerInfo = formatearContadorRestante(sub);
                 const creadoBase = Number(sub.creadoEnMs || Date.now());
                 const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
-                const timerClickAttr = esAdmin
+                const timerClickAttr = esUsuarioAdmin()
                     ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${carpetaSel.depto}', '${sub.id}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
                     : "";
 
@@ -1768,7 +1783,7 @@
                                 <strong style="font-size:13px;">#${sub.id}</strong>
                                 <div class="folder-sub">Faltantes: ${faltantesSub}</div>
                             </div>
-                            <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esAdmin ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
+                            <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px;" onclick="event.stopPropagation();">
                             <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">Ver productos</button>
@@ -1810,7 +1825,9 @@
             sub.finalizadoEnMs = Date.now();
             sub.estatusGerencia = estatusFinal;
             if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
-            sub.productos.forEach(p => { if (!p.respuestaGerencia) p.respuestaGerencia = "🚫"; });
+            sub.productos.forEach(p => {
+                if (!esProductoEscaneado(p) && !p.respuestaGerencia) p.respuestaGerencia = "🚫";
+            });
 
             window.contextoCarpetaAbierta = null;
             document.getElementById('vistaDetalleReporteSeleccionado').style.display = "none";
@@ -1828,6 +1845,7 @@
             if (!puedeValidarEnGerencia()) return;
             const sub = obtenerSubreporteActual();
             if (!sub || sub.estado !== 'gerencia' || !sub.productos[indexProd]) return;
+            if (esProductoEscaneado(sub.productos[indexProd])) return;
             const valorValido = ["🚫", "De acuerdo", "No de acuerdo"].includes(nuevaRespuesta) ? nuevaRespuesta : "🚫";
             sub.productos[indexProd].respuestaGerencia = valorValido;
             const prod = sub.productos[indexProd];
@@ -1854,7 +1872,7 @@
             const ahora = new Date();
             const productosClonados = sub.productos.map(p => ({
                 ...p,
-                respuestaGerencia: p.respuestaGerencia || "🚫"
+                respuestaGerencia: esProductoEscaneado(p) ? "" : (p.respuestaGerencia || "🚫")
             }));
             const itemHist = {
                 id: sub.id,
@@ -1884,8 +1902,21 @@
                 } catch (e) {}
             }
             ocultarLoader();
-            const subitems = document.querySelectorAll('#submenuReportes .submenu-item');
-            seleccionarSubreporte('historial-reportes', 'Historial', subitems[2] || null);
+        }
+
+        function seleccionarCarpetaHistorial(depto) {
+            departamentoHistorialSeleccionado = depto;
+            renderizarHistorialGUI();
+        }
+
+        function volverACarpetasHistorial() {
+            departamentoHistorialSeleccionado = null;
+            renderizarHistorialGUI();
+        }
+
+        function toggleFichaHistorial(cardEl) {
+            if (!cardEl) return;
+            cardEl.classList.toggle('open');
         }
 
         function renderizarHistorialGUI() {
@@ -1893,16 +1924,56 @@
             if (!cont) return;
             const lista = (window.historialValidadoList || []).filter(item => puedeVerCarpetaActiva(item.depto));
             if (lista.length === 0) {
+                departamentoHistorialSeleccionado = null;
                 cont.innerHTML = `<div class="empty-negados">Aún no hay reportes validados en el historial para tu departamento.</div>`;
                 return;
             }
-            let html = "";
+
+            const mapaDeptos = new Map();
             lista.forEach(item => {
+                const d = item.depto || "Abarrotes";
+                if (!mapaDeptos.has(d)) mapaDeptos.set(d, []);
+                mapaDeptos.get(d).push(item);
+            });
+
+            if (departamentoHistorialSeleccionado && !mapaDeptos.has(departamentoHistorialSeleccionado)) {
+                departamentoHistorialSeleccionado = null;
+            }
+
+            if (!departamentoHistorialSeleccionado) {
+                let htmlCarpetas = "";
+                mapaDeptos.forEach((itemsDepto, deptoNombre) => {
+                    htmlCarpetas += `
+                        <div class="folder-card-item clickable-folder" onclick="seleccionarCarpetaHistorial('${deptoNombre}')">
+                            <div class="folder-info">
+                                <span class="folder-title">📁 ${deptoNombre}</span>
+                                <span class="folder-sub">Reportes validados: ${itemsDepto.length} · Departamento: ${deptoNombre}</span>
+                            </div>
+                            <span class="folder-badge">Abrir →</span>
+                        </div>
+                    `;
+                });
+                cont.innerHTML = htmlCarpetas;
+                return;
+            }
+
+            const itemsSeleccionados = mapaDeptos.get(departamentoHistorialSeleccionado) || [];
+            let htmlDetalle = `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                    <h4 style="font-size:13px; font-weight:bold; color:var(--text-color);">📂 ${departamentoHistorialSeleccionado}</h4>
+                    <button class="tab-btn" style="background:#5f6368; color:white; padding:6px 12px; font-size:11px;" onclick="volverACarpetasHistorial()">← Todas las carpetas</button>
+                </div>
+            `;
+
+            itemsSeleccionados.forEach(item => {
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
-                    const scanTag = p.escaneado ? " · Escaneado" : "";
-                    const respGer = p.respuestaGerencia || "🚫";
+                    const escaneado = esProductoEscaneado(p);
+                    const scanTag = escaneado ? " · Escaneado" : "";
+                    const respGerHtml = escaneado
+                        ? ""
+                        : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Gerencia: ${p.respuestaGerencia || "🚫"}</span>`;
                     return `
                         <div class="historial-item-row">
                             <div>
@@ -1910,30 +1981,38 @@
                             </div>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                 <span style="color:${colorAcc}; font-weight:bold;">${acc}${scanTag}</span>
-                                <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Gerencia: ${respGer}</span>
+                                ${respGerHtml}
                             </div>
                         </div>
                     `;
                 }).join("");
-                html += `
+
+                htmlDetalle += `
                     <div class="historial-card">
-                        <div class="historial-header">
+                        <div class="historial-header" onclick="toggleFichaHistorial(this.parentElement)">
                             <span class="folder-title">${item.depto} · #${item.id}</span>
-                            <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
+                                <span style="font-size:11px; font-weight:bold; color:var(--label-color);">▾</span>
+                            </div>
                         </div>
-                        <div class="historial-meta">
-                            <div><strong>Validado el:</strong> ${item.validadoEn || "-"}</div>
-                            <div><strong>Responsable:</strong> ${item.validadoPor || "-"}</div>
-                            <div><strong>Artículos registrados:</strong> ${item.productos.length}</div>
+                        <div class="historial-body">
+                            <div class="historial-meta">
+                                <div><strong>Validado el:</strong> ${item.validadoEn || "-"}</div>
+                                <div><strong>Responsable:</strong> ${item.validadoPor || "-"}</div>
+                                <div><strong>Artículos registrados:</strong> ${item.productos.length}</div>
+                            </div>
+                            <div class="historial-items-list">${detalleProds}</div>
                         </div>
-                        <div class="historial-items-list">${detalleProds}</div>
                     </div>
                 `;
             });
-            cont.innerHTML = html;
+
+            cont.innerHTML = htmlDetalle;
         }
 
         function activarModoSeleccionEliminar() {
+            if (!puedeEliminarCarpetas()) return;
             modoSeleccionEliminacionActivo = true;
             window.carpetasDeptoList.forEach(c => c.seleccionadoParaEliminar = false);
             renderizarReportesActivosGUI();
@@ -1955,6 +2034,7 @@
             if (carpeta) carpeta.seleccionadoParaEliminar = seleccionado;
         }
         function confirmarSeleccionEliminar() {
+            if (!puedeEliminarCarpetas()) return;
             const seleccionados = window.carpetasDeptoList.filter(c => c.seleccionadoParaEliminar);
             if (seleccionados.length === 0) { alert("Selecciona al menos una carpeta."); return; }
             const summaryListContainer = document.getElementById('deleteModalSummaryList');
@@ -1969,6 +2049,7 @@
         }
         function cerrarModalConfirmacionEliminar() { cerrarModal('deleteConfirmModal'); }
         async function ejecutarEliminacionSeleccionados() {
+            if (!puedeEliminarCarpetas()) return;
             const seleccionados = window.carpetasDeptoList.filter(c => c.seleccionadoParaEliminar);
             const deptosAEliminar = seleccionados.map(c => c.depto);
             window.carpetasDeptoList = window.carpetasDeptoList.filter(c => !c.seleccionadoParaEliminar);
@@ -2031,13 +2112,12 @@
             const timerInfo = formatearContadorRestante(sub);
             const creadoBase = Number(sub.creadoEnMs || Date.now());
             const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
-            const esAdmin = esUsuarioAdmin();
-            const timerClickAttr = esAdmin && sub.estado === 'activo'
+            const timerClickAttr = esUsuarioAdmin() && sub.estado === 'activo'
                 ? `onclick="abrirModalContadorAdmin('${sub.depto}', '${sub.id}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
                 : "";
 
             let htmlHeaderExtra = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esAdmin ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${obtenerEstatusGerenciaSub(sub)}</span>`}
+                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${obtenerEstatusGerenciaSub(sub)}</span>`}
                 ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${sub.depto}', '${sub.id}')">Finalizar reporte</button>` : ''}
                 ${esReporteGerencia && permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : ''}
             </div>`;
@@ -2058,27 +2138,32 @@
             let htmlRes = htmlHeaderExtra + htmlTabs + `<div style="display:flex; flex-direction:column; gap:10px;">`;
             fuenteActual.forEach((item) => {
                 const indexReal = sub.productos.findIndex(p => p.sku === item.sku);
-                const scanBadge = item.escaneado ? ` · Escaneado` : "";
+                const escaneado = esProductoEscaneado(item);
+                const scanBadge = escaneado ? ` · Escaneado` : "";
                 const statusBadge = item.accionAplicada
                     ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:${item.accionAplicada === 'No trabajado' ? '#c5221f' : '#137333'};"></span> ${item.accionAplicada}${scanBadge}</div>`
                     : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Sin acción registrada</div>`;
 
                 let controlHtml = "";
                 if (esReporteGerencia) {
-                    const respActual = item.respuestaGerencia || "🚫";
-                    if (permitirValidar) {
-                        controlHtml = `
-                            <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px;">
-                                <span style="font-size:11px; font-weight:bold; color:#1a73e8;">Dictamen de Gerencia:</span>
-                                <select class="action-select-opcion" style="margin-top:0;" onchange="cambiarRespuestaGerenciaProducto(${indexReal}, this.value)">
-                                    <option value="🚫" ${respActual === "🚫" ? "selected" : ""}>🚫</option>
-                                    <option value="De acuerdo" ${respActual === "De acuerdo" ? "selected" : ""}>De acuerdo</option>
-                                    <option value="No de acuerdo" ${respActual === "No de acuerdo" ? "selected" : ""}>No de acuerdo</option>
-                                </select>
-                            </div>
-                        `;
+                    if (escaneado) {
+                        controlHtml = `<span style="font-size:11px; color:#137333; font-weight:bold;">Exhibición confirmada por escaneo (sin dictamen de Gerencia)</span>`;
                     } else {
-                        controlHtml = `<span style="font-size:11px; color:var(--label-color);">Dictamen Gerencia: <strong>${respActual}</strong></span>`;
+                        const respActual = item.respuestaGerencia || "🚫";
+                        if (permitirValidar) {
+                            controlHtml = `
+                                <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px;">
+                                    <span style="font-size:11px; font-weight:bold; color:#1a73e8;">Dictamen de Gerencia:</span>
+                                    <select class="action-select-opcion" style="margin-top:0;" onchange="cambiarRespuestaGerenciaProducto(${indexReal}, this.value)">
+                                        <option value="🚫" ${respActual === "🚫" ? "selected" : ""}>🚫</option>
+                                        <option value="De acuerdo" ${respActual === "De acuerdo" ? "selected" : ""}>De acuerdo</option>
+                                        <option value="No de acuerdo" ${respActual === "No de acuerdo" ? "selected" : ""}>No de acuerdo</option>
+                                    </select>
+                                </div>
+                            `;
+                        } else {
+                            controlHtml = `<span style="font-size:11px; color:var(--label-color);">Dictamen Gerencia: <strong>${respActual}</strong></span>`;
+                        }
                     }
                 } else if (soloLectura) {
                     controlHtml = `<span style="font-size:11px; color:var(--label-color);">Solo visualización · Estatus del producto: ${item.accionAplicada || 'Pendiente'}</span>`;
@@ -2128,7 +2213,10 @@
             if (sub.productos[indexProd]) {
                 const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
                 sub.productos[indexProd].accionAplicada = opcion;
-                if (esPorEscaneo) sub.productos[indexProd].escaneado = true;
+                if (esPorEscaneo) {
+                    sub.productos[indexProd].escaneado = true;
+                    sub.productos[indexProd].respuestaGerencia = "";
+                }
                 sub.productos[indexProd].trabajadoPor = usuarioActual;
                 if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
                 const prod = sub.productos[indexProd];
@@ -2148,6 +2236,7 @@
                 sub.productos[indexProd].accionAplicada = null;
                 sub.productos[indexProd].escaneado = false;
                 sub.productos[indexProd].trabajadoPor = "";
+                sub.productos[indexProd].respuestaGerencia = "🚫";
                 const prod = sub.productos[indexProd];
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
