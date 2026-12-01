@@ -1112,9 +1112,7 @@
                         profileRango.className = "badge-rango badge-user";
                     }
                     actualizarRestriccionesRol();
-                    const secGuardada = localStorage.getItem('lcc_seccion_activa') || 'inicio';
-                    const titGuardado = localStorage.getItem('lcc_titulo_activo') || 'Inicio';
-                    cambiarSeccion(secGuardada, titGuardado, document.querySelector(`.menu-item[data-section="${secGuardada}"]`), false);
+                    cambiarSeccion('inicio', 'Inicio', document.querySelector(`.menu-item[data-section="inicio"]`), true);
                     cargarDatosPersistidos(datos.empleado);
                     iniciarControlInactividad();
                     cargarEvaluacionesNPS();
@@ -2547,6 +2545,8 @@
                         }
                         localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
+                        localStorage.setItem('lcc_seccion_activa', 'inicio');
+                        localStorage.setItem('lcc_titulo_activo', 'Inicio');
                         verificarSesionGuardada(); ocultarLoader();
                     } else { ocultarLoader(); mensajeAlerta.textContent = json.message || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
                 } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
