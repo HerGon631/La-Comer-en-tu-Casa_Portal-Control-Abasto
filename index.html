@@ -117,6 +117,7 @@
         .btn-finalizar-reporte:disabled { background-color: #9aa0a6; cursor: not-allowed; opacity: 0.75; }
         .btn-validar-acciones { background-color: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: 600; color: var(--label-color); background-color: #fff; width: auto; max-width: 100%; }
+        .metric-month-select { padding: 3px 6px; border-radius: 6px; border: 1px solid #dadce0; font-size: 10px; font-weight: 600; color: var(--text-color); background-color: #f8f9fa; width: 100%; max-width: 120px; margin-top: 5px; cursor: pointer; }
         .historial-filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; }
         .negados-table-container { max-height: 580px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; padding: 8px; width: 100%; }
         .negados-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -181,11 +182,10 @@
         .autocomplete-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-weight: bold; }
         .action-select-opcion { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: bold; color: var(--text-color); background-color: #f8f9fa; margin-top: 6px; }
         .metrics-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 15px; margin-bottom: 18px; width: 100%; }
-        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); min-width: 0; min-height: 112px; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+        .metric-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); min-width: 0; min-height: 118px; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
         .metric-icon { font-size: 18px; margin-bottom: 4px; display: block; line-height: 1; }
         .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         .metric-value { font-size: 20px; font-weight: bold; color: var(--mexican-pink); margin-top: 6px; line-height: 1.15; max-width: 100%; }
-        .metric-sub { font-size: 10px; color: var(--label-color); margin-top: 4px; line-height: 1.2; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .historial-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
         .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
@@ -197,11 +197,11 @@
         @media (max-width: 600px) {
             .content-card { padding: 14px 12px; }
             .metrics-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-            .metric-card { padding: 8px 4px; min-height: 98px; border-radius: 10px; }
+            .metric-card { padding: 8px 4px; min-height: 106px; border-radius: 10px; }
             .metric-icon { font-size: 15px; margin-bottom: 3px; }
             .metric-title { font-size: 9px; letter-spacing: 0; }
             .metric-value { font-size: 16px; margin-top: 4px; }
-            .metric-sub { font-size: 9px; }
+            .metric-month-select { font-size: 9px; padding: 2px 4px; max-width: 100%; }
             .upload-bar-compact { flex-direction: column; align-items: stretch; text-align: center; gap: 15px; }
             .upload-info { flex-direction: column; align-items: center; text-align: center; }
             .btn-upload-trigger { width: 100%; text-align: center; }
@@ -431,7 +431,7 @@
 
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammddn</code> y control de abasto.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammdd(n)</code> y control de abasto.</p>
 
                         <div class="metrics-panel">
                             <div class="metric-card">
@@ -448,7 +448,9 @@
                                 <span class="metric-icon">📊</span>
                                 <div class="metric-title">Abasto(%)</div>
                                 <div class="metric-value" id="metricAbasto" style="color: #1a73e8;">0%</div>
-                                <div class="metric-sub" id="metricAbastoMesLabel">Mes actual</div>
+                                <select class="metric-month-select" id="selectAbastoMes" onchange="cambiarMesAbastoSeleccionado(this.value)" title="Seleccionar mes de abasto">
+                                    <option value="actual">Mes actual</option>
+                                </select>
                             </div>
                         </div>
 
@@ -460,7 +462,7 @@
                             </div>
 
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-                                <h4 id="tituloListaCarpetasActivas" style="font-size: 13px; font-weight: bold; color: var(--text-color);">🗂️ CARPETAS DE DEPARTAMENTOS</h4>
+                                <h4 id="tituloListaCarpetasActivas" style="font-size: 13px; font-weight: bold; color: var(--text-color);">📁 CARPETAS DE DEPARTAMENTOS</h4>
                                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                     <button id="btnVolverADeptos" class="tab-btn" style="display:none; background:#5f6368; color:white; padding:6px 12px; font-size:11px;" onclick="volverACarpetasDepartamentos()">← Todas las carpetas</button>
                                     <div id="containerAdminGlobalDelete"></div>
@@ -621,6 +623,7 @@
             const raw = snapshot.val() || {};
             const fusionado = { ...(window.abastoMensualMap || {}) };
             Object.keys(raw).forEach((claveMes) => {
+                if (!/^\d{4}-\d{2}$/.test(claveMes)) return;
                 const entry = raw[claveMes] || {};
                 fusionado[claveMes] = {
                     claveMes: claveMes,
@@ -637,10 +640,10 @@
         });
 
         window.guardarAbastoMensualEnFirebase = async function(claveMes, dataMes) {
-            if (!claveMes || !dataMes) return;
+            if (!/^\d{4}-\d{2}$/.test(String(claveMes || "")) || !dataMes) return;
             await set(ref(db, `abasto_mensual/${encodeURIComponent(claveMes)}`), {
                 claveMes: claveMes,
-                etiqueta: dataMes.etiqueta || claveMes,
+                etiqueta: String(dataMes.etiqueta || claveMes),
                 puntos: Number(dataMes.puntos || 0),
                 total: Number(dataMes.total || 0),
                 porcentaje: Number(dataMes.porcentaje || 0),
@@ -798,15 +801,15 @@
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyc7tXRLUR4aiguUk2mq-liDOyG8irBb8tRVG8bmoayNspMvSjkhh_eIghTNx-S9D0HwQ/exec";
-        const DEPARTAMENTOS_PREDETERMINADOS = [
+        const DEPARTAMENTOS_PREDETERMINADOS = Object.freeze([
             "Alimentación", "Panadería", "Perecederos", "Abarrotes", "Hogar",
             "Carnes", "Salchichonería", "Tortillería", "Repostería",
             "Alimentos Preparados", "Pescados y Mariscos", "Gerencia", "La Comer en tu Casa",
             "Mesa de Control", "Recursos Humanos"
-        ];
-        const DEPTOS_VISION_TODOS = ["Gerencia", "La Comer en tu Casa", "Recursos Humanos", "Mesa de Control"];
-        const DEPTOS_SOLO_LECTURA_ACTIVOS = ["Gerencia", "Recursos Humanos", "Mesa de Control"];
-        const DEPTOS_CON_BUSCADOR = [
+        ]);
+        const DEPTOS_VISION_TODOS = Object.freeze(["Gerencia", "La Comer en tu Casa", "Recursos Humanos", "Mesa de Control"]);
+        const DEPTOS_SOLO_LECTURA_ACTIVOS = Object.freeze(["Gerencia", "Recursos Humanos", "Mesa de Control"]);
+        const DEPTOS_CON_BUSCADOR = Object.freeze([
             "Alimentos Preparados",
             "Carnes",
             "Carnicería",
@@ -817,12 +820,30 @@
             "Panadería y Repostería",
             "Perecederos",
             "Frutas y Verduras"
-        ];
-        const NOMBRES_MESES = [
+        ]);
+        const NOMBRES_MESES = Object.freeze([
             "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
             "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
-        ];
+        ]);
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
+
+        function escaparHTML(valor) {
+            return String(valor ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function validarEstructuraSesion(datos) {
+            if (!datos || typeof datos !== "object") return false;
+            const empValido = /^\d{9}$/.test(String(datos.empleado || "").trim());
+            const nomValido = String(datos.nombre || "").trim().length >= 2;
+            const deptoValido = DEPARTAMENTOS_PREDETERMINADOS.includes(String(datos.departamento || "").trim());
+            const tokenValido = typeof datos.sessionToken === "string" && datos.sessionToken.startsWith("token_") && datos.sessionToken.length >= 10;
+            return empValido && nomValido && deptoValido && tokenValido;
+        }
 
         const form = document.getElementById('accessForm');
         const mensajeAlerta = document.getElementById('mensajeAlerta');
@@ -861,6 +882,7 @@
         window.historialValidadoList = [];
         window.abastoMensualMap = {};
         window.contextoCarpetaAbierta = null;
+        let mesAbastoSeleccionado = 'actual';
         let departamentoSeleccionadoActual = null;
         let subreporteEdicionContador = null;
         let indexProductoReporteError = null;
@@ -870,7 +892,7 @@
         function formatearNumeroReporte(idRaw) {
             const limpio = String(idRaw || "").trim();
             const match = limpio.match(/^(\d{8})(\d+)$/);
-            if (!match) return limpio;
+            if (!match) return escaparHTML(limpio);
             const fechaStr = match[1];
             const numConsecutivo = parseInt(match[2], 10);
             return `${fechaStr}(${numConsecutivo})`;
@@ -885,7 +907,7 @@
 
         function formatearMesAnoDesdeClave(claveMes) {
             const match = String(claveMes || "").match(/^(\d{4})-(\d{2})$/);
-            if (!match) return String(claveMes || "");
+            if (!match) return escaparHTML(String(claveMes || ""));
             const anio = match[1];
             const idxMes = parseInt(match[2], 10) - 1;
             const nombreMes = NOMBRES_MESES[idxMes] || match[2];
@@ -907,11 +929,11 @@
         }
 
         function esUsuarioAdmin() {
-            return Boolean(sesionActualGlobal && sesionActualGlobal.isAdmin);
+            return Boolean(sesionActualGlobal && validarEstructuraSesion(sesionActualGlobal) && sesionActualGlobal.isAdmin);
         }
 
         function esUsuarioLaComerEnTuCasa() {
-            return Boolean(sesionActualGlobal && sesionActualGlobal.departamento === "La Comer en tu Casa");
+            return Boolean(sesionActualGlobal && validarEstructuraSesion(sesionActualGlobal) && sesionActualGlobal.departamento === "La Comer en tu Casa");
         }
 
         function puedeEliminarCarpetas() {
@@ -919,7 +941,7 @@
         }
 
         function tieneVisionGlobal() {
-            if (!sesionActualGlobal) return false;
+            if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return false;
             return esUsuarioAdmin() || DEPTOS_VISION_TODOS.includes(sesionActualGlobal.departamento);
         }
 
@@ -993,6 +1015,11 @@
             window.abastoMensualMap = mapaActual;
         }
 
+        function cambiarMesAbastoSeleccionado(valor) {
+            mesAbastoSeleccionado = valor || 'actual';
+            renderizarReportesActivosGUI();
+        }
+
         function actualizarRestriccionesRol() {
             const esAdmin = esUsuarioAdmin();
             const subAlta = document.getElementById('subitemAltaReportes');
@@ -1010,7 +1037,7 @@
         }
 
         function mostrarLoader(mensaje = "Verificando acceso") {
-            if (loaderText) loaderText.innerHTML = `${mensaje}<span class="loading-dots"></span>`;
+            if (loaderText) loaderText.innerHTML = `${escaparHTML(mensaje)}<span class="loading-dots"></span>`;
             if (globalLoader) globalLoader.classList.add('active');
             document.body.classList.add('modal-open');
         }
@@ -1046,7 +1073,7 @@
                 if (lista.length === 0) return;
                 let itemsHtml = "";
                 [...lista, ...lista].forEach(item => {
-                    itemsHtml += `<span class="ticker-item"><span class="ticker-stars">${generarEstrellas(item.puntuacion)}</span><span class="ticker-comment">"${item.comentario}"</span><span class="ticker-client">— ${item.cliente}</span></span>`;
+                    itemsHtml += `<span class="ticker-item"><span class="ticker-stars">${generarEstrellas(item.puntuacion)}</span><span class="ticker-comment">"${escaparHTML(item.comentario)}"</span><span class="ticker-client">— ${escaparHTML(item.cliente)}</span></span>`;
                 });
                 tickerTrack.innerHTML = itemsHtml;
                 tickerTrack.style.animation = `tickerScroll ${Math.max(lista.length * 14, 40)}s linear infinite`;
@@ -1062,6 +1089,10 @@
             if (sesionGuardada && activeOwner === tabId) {
                 try {
                     const datos = JSON.parse(sesionGuardada);
+                    if (!validarEstructuraSesion(datos)) {
+                        localStorage.removeItem('lcc_sesion');
+                        return;
+                    }
                     sesionActualGlobal = datos;
                     loginSection.style.display = "none";
                     dashboard.style.display = "flex";
@@ -1119,7 +1150,7 @@
                 clearTimeout(timeoutId);
                 const result = await response.json();
                 if (result && result.departments && result.departments.length > 0) {
-                    const mezclados = [...new Set([...result.departments, ...DEPARTAMENTOS_PREDETERMINADOS])];
+                    const mezclados = [...new Set([...result.departments.filter(d => DEPARTAMENTOS_PREDETERMINADOS.includes(d)), ...DEPARTAMENTOS_PREDETERMINADOS])];
                     poblarSelectDepartamentos(mezclados);
                 }
             } catch (error) {}
@@ -1181,7 +1212,7 @@
         }
 
         function guardarEstadoCompleto() {
-            if (!sesionActualGlobal) return;
+            if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return;
             localStorage.setItem(`lcc_estado_completo_${sesionActualGlobal.empleado}`, JSON.stringify({
                 tituloArchivo: document.getElementById('uploadTitle').textContent,
                 subArchivo: document.getElementById('uploadSub').textContent,
@@ -1219,7 +1250,7 @@
             }
         }
 
-        function obtenerUrlImagenProducto(sku) { return `productos-img/${String(sku).trim()}.jpg`; }
+        function obtenerUrlImagenProducto(sku) { return `productos-img/${encodeURIComponent(String(sku).trim())}.jpg`; }
         function abrirZoomImagen(urlImg) {
             const img = document.getElementById('zoomModalImg');
             img.src = urlImg; img.style.transform = "scale(1)";
@@ -1347,21 +1378,21 @@
             listaFiltrada.forEach((item, indexReal) => {
                 const card = document.createElement('div');
                 card.className = 'negado-card-item';
-                let htmlBottom = `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> <span class="cant-val">${item.cant !== "" ? item.cant + ' pzas' : '— pzas'}</span></div><div style="font-size: 11px; color: var(--label-color);">Pendiente de verificación</div>`;
+                let htmlBottom = `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> <span class="cant-val">${item.cant !== "" ? escaparHTML(item.cant) + ' pzas' : '— pzas'}</span></div><div style="font-size: 11px; color: var(--label-color);">Pendiente de verificación</div>`;
                 if (pestanaActualPreview === 'revisados') {
                     htmlBottom = `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:#ea4335;"></span> Revisado</div><button class="btn-regresar-pendiente" title="Regresar a pendientes" onclick="abrirModalRazon(${indexReal})">↩️</button>`;
                 }
                 card.innerHTML = `
                     <div class="negado-card-top">
-                        <div class="negado-img-wrapper" onclick="abrirZoomImagen('${item.img}')" title="Toca para ampliar imagen">
-                            <img src="${item.img}" alt="" class="negado-img-thumb" onerror="this.onerror=null; this.src='pelicano.jpg';">
+                        <div class="negado-img-wrapper" onclick="abrirZoomImagen('${escaparHTML(item.img)}')" title="Toca para ampliar imagen">
+                            <img src="${escaparHTML(item.img)}" alt="" class="negado-img-thumb" onerror="this.onerror=null; this.src='pelicano.jpg';">
                         </div>
                         <div class="negado-details">
                             <div class="negado-top-row">
-                                <span class="negado-sku">SKU: <span class="sku-val">${item.sku}</span></span>
-                                <div class="negado-depto-badge" id="depto-badge-${indexReal}"><span class="depto-val">${item.depto}</span></div>
+                                <span class="negado-sku">SKU: <span class="sku-val">${escaparHTML(item.sku)}</span></span>
+                                <div class="negado-depto-badge" id="depto-badge-${indexReal}"><span class="depto-val">${escaparHTML(item.depto)}</span></div>
                             </div>
-                            <span class="negado-desc"><span class="desc-val">${item.desc}</span></span>
+                            <span class="negado-desc"><span class="desc-val">${escaparHTML(item.desc)}</span></span>
                         </div>
                     </div>
                     <div class="negado-card-bottom">${htmlBottom}</div>
@@ -1418,15 +1449,15 @@
             document.querySelectorAll('.negado-card-item').forEach((card, idx) => {
                 const skuSpan = card.querySelector('.sku-val'), descSpan = card.querySelector('.desc-val'), cantSpan = card.querySelector('.cant-val'), deptoContainer = card.querySelector('.negado-depto-badge');
                 if (activar && !skuSpan.querySelector('input')) {
-                    skuSpan.innerHTML = `<input type="text" class="input-edit-sku" value="${skuSpan.textContent.trim()}">`;
-                    descSpan.innerHTML = `<input type="text" class="input-edit-desc" value="${descSpan.textContent.trim()}">`;
-                    cantSpan.innerHTML = `<input type="number" class="input-edit-cant" placeholder="0" value="${listaPendientesGlobal[idx] ? listaPendientesGlobal[idx].cant : ''}">`;
+                    skuSpan.innerHTML = `<input type="text" class="input-edit-sku" value="${escaparHTML(skuSpan.textContent.trim())}">`;
+                    descSpan.innerHTML = `<input type="text" class="input-edit-desc" value="${escaparHTML(descSpan.textContent.trim())}">`;
+                    cantSpan.innerHTML = `<input type="number" class="input-edit-cant" placeholder="0" value="${escaparHTML(listaPendientesGlobal[idx] ? listaPendientesGlobal[idx].cant : '')}">`;
                     let deptoActual = deptoContainer.querySelector('.depto-val') ? deptoContainer.querySelector('.depto-val').textContent.trim() : deptoContainer.textContent.trim();
                     if (deptoActual && !departamentosDisponibles.includes(deptoActual)) departamentosDisponibles.push(deptoActual);
                     let optionsHtml = "";
                     departamentosDisponibles.forEach(d => {
                         let isSelected = d.trim().toLowerCase() === deptoActual.trim().toLowerCase() ? 'selected' : '';
-                        optionsHtml += `<option value="${d}" ${isSelected}>${d}</option>`;
+                        optionsHtml += `<option value="${escaparHTML(d)}" ${isSelected}>${escaparHTML(d)}</option>`;
                     });
                     deptoContainer.innerHTML = `<select class="input-edit-depto">${optionsHtml}</select>`;
                 }
@@ -1447,7 +1478,7 @@
         }
 
         function puedeEditarSubreporte(sub) {
-            if (!sub || !sesionActualGlobal || sub.estado !== 'activo') return false;
+            if (!sub || !sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal) || sub.estado !== 'activo') return false;
             if (esUsuarioLaComerEnTuCasa()) return false;
             if (DEPTOS_SOLO_LECTURA_ACTIVOS.includes(sesionActualGlobal.departamento)) {
                 return false;
@@ -1522,7 +1553,7 @@
             if (matches.length === 0) { list.innerHTML = `<div class="autocomplete-item" style="color:red;">No encontrado.</div>`; list.style.display = "block"; return; }
             matches.forEach(m => {
                 let div = document.createElement('div'); div.className = 'autocomplete-item';
-                div.innerHTML = `<strong>SKU: ${m.sku}</strong> — ${m.desc}`;
+                div.innerHTML = `<strong>SKU: ${escaparHTML(m.sku)}</strong> — ${escaparHTML(m.desc)}`;
                 div.onclick = () => { document.getElementById('manualScanInput').value = m.sku; list.style.display = "none"; procesarSkuEscaneadoManualInput(); };
                 list.appendChild(div);
             });
@@ -1752,12 +1783,12 @@
         }
 
         function puedeValidarEnGerencia() {
-            if (!sesionActualGlobal) return false;
+            if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return false;
             return sesionActualGlobal.departamento === "Gerencia";
         }
 
         function puedeVerCarpetaActiva(deptoCarpeta) {
-            if (!sesionActualGlobal) return false;
+            if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return false;
             if (tieneVisionGlobal()) {
                 return true;
             }
@@ -1791,6 +1822,27 @@
             renderizarReportesActivosGUI();
         }
 
+        function actualizarSelectorMesAbasto(clavesOrdenadas, claveActual) {
+            const selMes = document.getElementById('selectAbastoMes');
+            if (!selMes) return;
+            const prev = mesAbastoSeleccionado;
+            selMes.innerHTML = `<option value="actual">Mes actual (${escaparHTML(formatearMesAnoDesdeClave(claveActual))})</option>`;
+            clavesOrdenadas.forEach(clave => {
+                const entry = (window.abastoMensualMap || {})[clave];
+                const label = entry ? entry.etiqueta : formatearMesAnoDesdeClave(clave);
+                const opt = document.createElement('option');
+                opt.value = clave;
+                opt.textContent = label;
+                selMes.appendChild(opt);
+            });
+            if (prev === 'actual' || clavesOrdenadas.includes(prev)) {
+                selMes.value = prev;
+            } else {
+                selMes.value = 'actual';
+                mesAbastoSeleccionado = 'actual';
+            }
+        }
+
         function renderizarReportesActivosGUI() {
             let totalReportesActivos = 0;
             let totalReportesFinalizados = 0;
@@ -1805,21 +1857,24 @@
 
             sincronizarAbastoMensual();
             const mesActualClave = obtenerClaveMesDesdeFecha(new Date());
-            const clavesMesOrdenadas = Object.keys(window.abastoMensualMap || {}).sort().reverse();
-            const claveAbastoMostrar = clavesMesOrdenadas.includes(mesActualClave)
+            const clavesMesOrdenadas = Object.keys(window.abastoMensualMap || {}).filter(k => /^\d{4}-\d{2}$/.test(k)).sort().reverse();
+            const claveDefecto = clavesMesOrdenadas.includes(mesActualClave)
                 ? mesActualClave
                 : (clavesMesOrdenadas[0] || mesActualClave);
-            const registroMes = (window.abastoMensualMap || {})[claveAbastoMostrar];
+
+            actualizarSelectorMesAbasto(clavesMesOrdenadas, claveDefecto);
+
+            const claveAUsar = (mesAbastoSeleccionado && mesAbastoSeleccionado !== 'actual' && (window.abastoMensualMap || {})[mesAbastoSeleccionado])
+                ? mesAbastoSeleccionado
+                : claveDefecto;
+            const registroMes = (window.abastoMensualMap || {})[claveAUsar];
             const pctAbasto = registroMes && registroMes.total > 0
                 ? registroMes.porcentaje
                 : 0;
-            const etiquetaMesAbasto = registroMes ? registroMes.etiqueta : formatearMesAnoDesdeClave(claveAbastoMostrar);
 
             document.getElementById('metricNegados').textContent = `${totalReportesActivos}`;
             document.getElementById('metricTrabajados').textContent = `${totalReportesFinalizados}`;
             document.getElementById('metricAbasto').textContent = `${pctAbasto}%`;
-            const elMesLabel = document.getElementById('metricAbastoMesLabel');
-            if (elMesLabel) elMesLabel.textContent = etiquetaMesAbasto;
 
             const seccionGerencia = document.getElementById('seccionGerenciaReportes');
             const contenedorGerencia = document.getElementById('contenedorCarpetasGerencia');
@@ -1844,18 +1899,19 @@
                     subsGerencia.forEach(sub => {
                         const escaneadosSub = sub.productos.filter(p => esProductoEscaneado(p)).length;
                         const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
-                        const estatusTxt = obtenerEstatusGerenciaSub(sub);
-                        const usuarioTxt = obtenerUsuarioTrabajoSub(sub);
+                        const estatusTxt = escaparHTML(obtenerEstatusGerenciaSub(sub));
+                        const usuarioTxt = escaparHTML(obtenerUsuarioTrabajoSub(sub));
                         const folioFormateado = formatearNumeroReporte(sub.id);
+                        const deptoEsc = escaparHTML(sub.depto);
 
                         htmlGer += `
-                            <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${sub.depto}', '${sub.id}', 'gerencia')">
+                            <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${deptoEsc}', '${escaparHTML(sub.id)}', 'gerencia')">
                                 <div class="folder-info">
-                                    <span class="folder-title">${sub.depto} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
+                                    <span class="folder-title">${deptoEsc} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
                                     <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
                                 </div>
                                 <div class="folder-badge-group" onclick="event.stopPropagation();">
-                                    ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>`}
+                                    ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${escaparHTML(sub.id)}')">✔️ Validar Acción</button>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>`}
                                 </div>
                             </div>
                         `;
@@ -1912,15 +1968,16 @@
                     const subsActivos = carpeta.subreportes.filter(s => s.estado === 'activo');
                     const reportesPendientes = subsActivos.filter(s => !todosProductosTrabajados(s)).length;
                     const totalFaltantes = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
-                    const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleSeleccionCarpeta('${carpeta.depto}', this.checked)">`;
+                    const deptoEsc = escaparHTML(carpeta.depto);
+                    const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleSeleccionCarpeta('${deptoEsc}', this.checked)">`;
 
                     htmlCarpetas += `
-                        <div class="folder-card-item clickable-folder" onclick="seleccionarCarpetaDepartamento('${carpeta.depto}')">
+                        <div class="folder-card-item clickable-folder" onclick="seleccionarCarpetaDepartamento('${deptoEsc}')">
                             <div style="display:flex; align-items:center; gap:10px; flex-grow:1;">
                                 ${checkboxHtml}
                                 <div class="folder-info">
-                                    <span class="folder-title">📁 ${carpeta.depto}</span>
-                                    <span class="folder-sub">Reportes pendientes: ${reportesPendientes} · Faltantes: ${totalFaltantes} · Departamento: ${carpeta.depto}</span>
+                                    <span class="folder-title">📁 ${deptoEsc}</span>
+                                    <span class="folder-sub">Reportes pendientes: ${reportesPendientes} · Faltantes: ${totalFaltantes} · Departamento: ${deptoEsc}</span>
                                 </div>
                             </div>
                             <span class="folder-badge">Abrir →</span>
@@ -1933,10 +1990,11 @@
 
             const carpetaSel = carpetasVisiblesActivas.find(c => c.depto === departamentoSeleccionadoActual);
             btnVolverDeptos.style.display = "inline-flex";
-            tituloLista.textContent = `📂 ${departamentoSeleccionadoActual}`;
+            tituloLista.textContent = `📂 ${escaparHTML(departamentoSeleccionadoActual)}`;
 
             const subsActivos = carpetaSel.subreportes.filter(s => s.estado === 'activo');
             const editableCarpeta = puedeEditarSubreporte(subsActivos[0]);
+            const deptoSelEsc = escaparHTML(carpetaSel.depto);
 
             let subHtml = "";
             subsActivos.forEach(sub => {
@@ -1946,12 +2004,13 @@
                 const creadoBase = Number(sub.creadoEnMs || Date.now());
                 const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
                 const folioFormateado = formatearNumeroReporte(sub.id);
+                const subIdEsc = escaparHTML(sub.id);
                 const timerClickAttr = esUsuarioAdmin()
-                    ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${carpetaSel.depto}', '${sub.id}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
+                    ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${deptoSelEsc}', '${subIdEsc}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
                     : "";
 
                 subHtml += `
-                    <div class="subreport-box" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
+                    <div class="subreport-box" onclick="abrirSubreporte('${deptoSelEsc}', '${subIdEsc}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
                         <div class="subreport-header">
                             <div>
                                 <strong style="font-size:13px;">#${folioFormateado}</strong>
@@ -1960,8 +2019,8 @@
                             <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px;" onclick="event.stopPropagation();">
-                            <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${carpetaSel.depto}', '${sub.id}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">Ver productos</button>
-                            ${editableCarpeta ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${carpetaSel.depto}', '${sub.id}')">${completo ? 'Finalizar reporte' : 'Finalizar'}</button>` : ''}
+                            <button class="tab-btn" style="background:${editableCarpeta ? 'var(--mexican-pink)' : '#5f6368'}; color:white; padding:6px 12px; font-size:11px;" onclick="abrirSubreporte('${deptoSelEsc}', '${subIdEsc}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">Ver productos</button>
+                            ${editableCarpeta ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${deptoSelEsc}', '${subIdEsc}')">${completo ? 'Finalizar reporte' : 'Finalizar'}</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -2161,23 +2220,23 @@
             let htmlFichas = "";
             lista.forEach(item => {
                 const folioFormateado = formatearNumeroReporte(item.id);
-                const etiquetaMesAno = formatearMesAnoDesdeClave(extraerClaveMesDeItem(item));
+                const etiquetaMesAno = escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)));
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
                     const escaneado = esProductoEscaneado(p);
                     const scanTag = escaneado ? " · Escaneado" : "";
-                    const cantTag = p.cant ? ` · ${p.cant} pzas` : "";
+                    const cantTag = p.cant ? ` · ${escaparHTML(p.cant)} pzas` : "";
                     const respGerHtml = escaneado
                         ? ""
-                        : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Gerencia: ${p.respuestaGerencia || "🚫"}</span>`;
+                        : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Gerencia: ${escaparHTML(p.respuestaGerencia || "🚫")}</span>`;
                     return `
                         <div class="historial-item-row">
                             <div>
-                                <strong>SKU ${p.sku}</strong> — ${p.desc}${cantTag}
+                                <strong>SKU ${escaparHTML(p.sku)}</strong> — ${escaparHTML(p.desc)}${cantTag}
                             </div>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                                <span style="color:${colorAcc}; font-weight:bold;">${acc}${scanTag}</span>
+                                <span style="color:${colorAcc}; font-weight:bold;">${escaparHTML(acc)}${scanTag}</span>
                                 ${respGerHtml}
                             </div>
                         </div>
@@ -2187,7 +2246,7 @@
                 htmlFichas += `
                     <div class="historial-card">
                         <div class="historial-header" onclick="toggleFichaHistorial(this.parentElement)">
-                            <span class="folder-title">${item.depto} · #${folioFormateado} <span class="folder-badge" style="background:#f1f3f4; color:#3c4043;">${etiquetaMesAno}</span></span>
+                            <span class="folder-title">${escaparHTML(item.depto)} · #${folioFormateado} <span class="folder-badge" style="background:#f1f3f4; color:#3c4043;">${etiquetaMesAno}</span></span>
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
                                 <span style="font-size:11px; font-weight:bold; color:var(--label-color);">▾</span>
@@ -2196,11 +2255,11 @@
                         <div class="historial-body">
                             <div class="historial-meta">
                                 <div><strong>Periodo:</strong> ${etiquetaMesAno}</div>
-                                <div><strong>Creación:</strong> ${item.fechaCreacion || "-"}</div>
-                                <div><strong>Estatus:</strong> ${item.estatusGerencia || "Finalizado"}</div>
-                                <div><strong>Trabajado por:</strong> ${item.usuarioTrabajo || "-"}</div>
-                                <div><strong>Validado el:</strong> ${item.validadoEn || "-"}</div>
-                                <div><strong>Validado por:</strong> ${item.validadoPor || "-"}</div>
+                                <div><strong>Creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
+                                <div><strong>Estatus:</strong> ${escaparHTML(item.estatusGerencia || "Finalizado")}</div>
+                                <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")}</div>
+                                <div><strong>Validado el:</strong> ${escaparHTML(item.validadoEn || "-")}</div>
+                                <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")}</div>
                                 <div><strong>Artículos registrados:</strong> ${item.productos.length}</div>
                             </div>
                             <div class="historial-items-list">${detalleProds}</div>
@@ -2243,7 +2302,7 @@
             seleccionados.forEach(c => {
                 const div = document.createElement('div');
                 div.style.padding = "4px 0"; div.style.borderBottom = "1px solid #eee";
-                div.innerHTML = `• <strong>${c.depto}</strong> (${c.subreportes.length} subreporte(s))`;
+                div.innerHTML = `• <strong>${escaparHTML(c.depto)}</strong> (${c.subreportes.length} subreporte(s))`;
                 summaryListContainer.appendChild(div);
             });
             abrirModal('deleteConfirmModal');
@@ -2314,14 +2373,16 @@
             const timerInfo = formatearContadorRestante(sub);
             const creadoBase = Number(sub.creadoEnMs || Date.now());
             const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
+            const deptoEsc = escaparHTML(sub.depto);
+            const subIdEsc = escaparHTML(sub.id);
             const timerClickAttr = esUsuarioAdmin() && sub.estado === 'activo'
-                ? `onclick="abrirModalContadorAdmin('${sub.depto}', '${sub.id}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
+                ? `onclick="abrirModalContadorAdmin('${deptoEsc}', '${subIdEsc}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
                 : "";
 
             let htmlHeaderExtra = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${obtenerEstatusGerenciaSub(sub)}</span>`}
-                ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${sub.depto}', '${sub.id}')">Finalizar reporte</button>` : ''}
-                ${esReporteGerencia && permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${sub.depto}', '${sub.id}')">✔️ Validar Acción</button>` : ''}
+                ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${escaparHTML(obtenerEstatusGerenciaSub(sub))}</span>`}
+                ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${deptoEsc}', '${subIdEsc}')">Finalizar reporte</button>` : ''}
+                ${esReporteGerencia && permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${subIdEsc}')">✔️ Validar Acción</button>` : ''}
             </div>`;
 
             let htmlTabs = editable ? `
@@ -2343,7 +2404,7 @@
                 const escaneado = esProductoEscaneado(item);
                 const scanBadge = escaneado ? ` · Escaneado` : "";
                 const statusBadge = item.accionAplicada
-                    ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:${item.accionAplicada === 'No trabajado' ? '#c5221f' : '#137333'};"></span> ${item.accionAplicada}${scanBadge}</div>`
+                    ? `<div class="negado-inv-badge"><span class="negado-inv-dot" style="background:${item.accionAplicada === 'No trabajado' ? '#c5221f' : '#137333'};"></span> ${escaparHTML(item.accionAplicada)}${scanBadge}</div>`
                     : `<div class="negado-inv-badge"><span class="negado-inv-dot"></span> Sin acción registrada</div>`;
 
                 let controlHtml = "";
@@ -2364,11 +2425,11 @@
                                 </div>
                             `;
                         } else {
-                            controlHtml = `<span style="font-size:11px; color:var(--label-color);">Dictamen Gerencia: <strong>${respActual}</strong></span>`;
+                            controlHtml = `<span style="font-size:11px; color:var(--label-color);">Dictamen Gerencia: <strong>${escaparHTML(respActual)}</strong></span>`;
                         }
                     }
                 } else if (soloLectura) {
-                    controlHtml = `<span style="font-size:11px; color:var(--label-color);">Solo visualización · Estatus del producto: ${item.accionAplicada || 'Pendiente'}</span>`;
+                    controlHtml = `<span style="font-size:11px; color:var(--label-color);">Solo visualización · Estatus del producto: ${escaparHTML(item.accionAplicada || 'Pendiente')}</span>`;
                 } else if (!item.accionAplicada) {
                     controlHtml = `
                         <select class="action-select-opcion" onchange="ejecutarAccionOperativaCarpeta(${indexReal}, this.value)">
@@ -2387,15 +2448,15 @@
                 htmlRes += `
                     <div class="negado-card-item">
                         <div class="negado-card-top">
-                            <div class="negado-img-wrapper" onclick="abrirZoomImagen('${item.img}')">
-                                <img src="${item.img}" class="negado-img-thumb" onerror="this.onerror=null; this.src='pelicano.jpg';">
+                            <div class="negado-img-wrapper" onclick="abrirZoomImagen('${escaparHTML(item.img)}')">
+                                <img src="${escaparHTML(item.img)}" class="negado-img-thumb" onerror="this.onerror=null; this.src='pelicano.jpg';">
                             </div>
                             <div class="negado-details">
                                 <div class="negado-top-row">
-                                    <span class="negado-sku">SKU: ${item.sku}</span>
-                                    <div class="negado-depto-badge">${item.depto}</div>
+                                    <span class="negado-sku">SKU: ${escaparHTML(item.sku)}</span>
+                                    <div class="negado-depto-badge">${escaparHTML(item.depto)}</div>
                                 </div>
-                                <span class="negado-desc">${item.desc}</span>
+                                <span class="negado-desc">${escaparHTML(item.desc)}</span>
                             </div>
                         </div>
                         <div class="negado-card-bottom" style="flex-direction: column; align-items: stretch; gap: 6px;">
@@ -2466,13 +2527,25 @@
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const emp = document.getElementById('empleado').value.trim(), nom = document.getElementById('nombre').value.trim(), depto = selectDepartamento.value;
+                if (!/^\d{9}$/.test(emp)) {
+                    mensajeAlerta.textContent = "El número de empleado debe tener exactamente 9 dígitos.";
+                    mensajeAlerta.className = "mensaje error";
+                    return;
+                }
                 mostrarLoader("Verificando acceso");
-                let token = 'token_' + Math.random().toString(36).substring(2);
+                let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
                 try {
                     let res = await fetch(`${WEB_APP_URL}?nombre=${encodeURIComponent(nom)}&departamento=${encodeURIComponent(depto)}&sessionToken=${encodeURIComponent(token)}`);
                     let json = await res.json();
                     if (json && json.access) {
-                        localStorage.setItem('lcc_sesion', JSON.stringify({ empleado: emp, nombre: nom, departamento: depto, isAdmin: json.isAdmin || false, sessionToken: token }));
+                        const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
+                        if (!validarEstructuraSesion(sesionObj)) {
+                            ocultarLoader();
+                            mensajeAlerta.textContent = "Datos de sesión inválidos.";
+                            mensajeAlerta.className = "mensaje error";
+                            return;
+                        }
+                        localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
                         verificarSesionGuardada(); ocultarLoader();
                     } else { ocultarLoader(); mensajeAlerta.textContent = json.message || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
