@@ -160,9 +160,11 @@
         .gerencia-divider { border: 0; height: 2px; background: linear-gradient(90deg, transparent, #1a73e8, var(--mexican-pink), transparent); margin: 22px 0 18px 0; }
         .subreport-box { background: #fafafa; border: 1px solid #e5e5e5; border-left: 3px solid var(--mexican-pink); border-radius: 10px; padding: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease; }
         .subreport-box:hover { background: #fff8fb; border-color: var(--mexican-pink); }
+        .subreport-box.urgente-box { border-left: 4px solid #c5221f; background: #fffafa; }
         .subreport-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
         .folder-badge-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
         .folder-badge { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 10px; }
+        .badge-urgente { background-color: #fce8e6; color: #c5221f; border: 1px solid #f28b82; font-weight: 800; letter-spacing: 0.4px; }
         .folder-checkbox { width: 18px; height: 18px; accent-color: var(--mexican-pink); cursor: pointer; flex-shrink: 0; display: none; }
         .folder-checkbox.active { display: inline-block; }
         .btn-global-delete-admin { background-color: #c5221f; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(197,34,31,0.25); }
@@ -171,6 +173,15 @@
         .reason-modal-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 380px; text-align: center; }
         .reason-btn { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: 1px solid #dadce0; font-weight: bold; cursor: pointer; font-size: 11px; background: #f8f9fa; color: var(--text-color); transition: 0.2s; text-align: left; display: flex; align-items: center; gap: 8px; }
         .reason-btn:hover { background: var(--pink-transparent-30); border-color: var(--mexican-pink); color: var(--mexican-pink); }
+        .crono-display-box { background: #111827; color: #f9fafb; border-radius: 12px; padding: 14px 10px; margin-bottom: 14px; border: 2px solid #1a73e8; box-shadow: inset 0 2px 8px rgba(0,0,0,0.45); }
+        .crono-display-labels { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #93c5fd; margin-bottom: 6px; font-weight: bold; }
+        .crono-display-digits { font-family: 'Courier New', monospace; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; color: #ffffff; }
+        .crono-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+        .crono-unit-card { background: #f8f9fa; border: 1px solid #dadce0; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; }
+        .crono-unit-title { font-size: 10px; font-weight: bold; color: var(--label-color); margin-bottom: 4px; }
+        .crono-step-btn { width: 100%; padding: 4px; border: none; border-radius: 6px; background: #e8f0fe; color: #1a73e8; font-weight: bold; cursor: pointer; font-size: 12px; }
+        .crono-step-btn:hover { background: #d2e3fc; }
+        .crono-unit-input { padding: 6px 2px; margin: 4px 0; text-align: center; font-weight: bold; font-size: 14px; border-radius: 6px; }
         .scanner-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .scanner-modal.active { opacity: 1; visibility: visible; }
         .scanner-box { background: white; padding: 20px; border-radius: 16px; width: 92%; max-width: 420px; text-align: center; }
@@ -227,13 +238,64 @@
         <div class="zoom-hint">💡 Toca la imagen para acercar/alejar o toca fuera para cerrar</div>
     </div>
     <div id="timerEditModal" class="reason-modal">
-        <div class="reason-modal-box">
-            <h3 style="margin-bottom: 8px; color: #1a73e8;">⏳ Ajustar Cuenta Regresiva</h3>
-            <p id="timerModalSubinfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 14px;">Ingresa la nueva duración en horas:</p>
-            <input type="number" id="inputNuevaCuentaHoras" step="0.5" min="0" placeholder="Ej. 36" style="margin-bottom: 14px; text-align: center; font-weight: bold;">
+        <div class="reason-modal-box" style="max-width: 410px;">
+            <h3 style="margin-bottom: 6px; color: #1a73e8;">⏱️ Cronómetro de Cuenta Regresiva</h3>
+            <p id="timerModalSubinfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 12px;">Ajusta el tiempo restante del reporte:</p>
+            <div class="crono-display-box">
+                <div class="crono-display-labels">Días : Horas : Minutos : Segundos</div>
+                <div id="cronometroLecturaDigital" class="crono-display-digits">01:12:00:00</div>
+            </div>
+            <div class="crono-grid">
+                <div class="crono-unit-card">
+                    <span class="crono-unit-title">DÍAS</span>
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('dias', 1)">▲</button>
+                    <input type="number" id="cronoDias" class="crono-unit-input" min="0" max="365" value="1" oninput="refrescarVistaCronometro()">
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('dias', -1)">▼</button>
+                </div>
+                <div class="crono-unit-card">
+                    <span class="crono-unit-title">HORAS</span>
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('horas', 1)">▲</button>
+                    <input type="number" id="cronoHoras" class="crono-unit-input" min="0" max="23" value="12" oninput="refrescarVistaCronometro()">
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('horas', -1)">▼</button>
+                </div>
+                <div class="crono-unit-card">
+                    <span class="crono-unit-title">MIN</span>
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('minutos', 5)">▲</button>
+                    <input type="number" id="cronoMinutos" class="crono-unit-input" min="0" max="59" value="0" oninput="refrescarVistaCronometro()">
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('minutos', -5)">▼</button>
+                </div>
+                <div class="crono-unit-card">
+                    <span class="crono-unit-title">SEG</span>
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('segundos', 10)">▲</button>
+                    <input type="number" id="cronoSegundos" class="crono-unit-input" min="0" max="59" value="0" oninput="refrescarVistaCronometro()">
+                    <button type="button" class="crono-step-btn" onclick="ajustarUnidadCronometro('segundos', -10)">▼</button>
+                </div>
+            </div>
             <div style="display: flex; gap: 10px;">
                 <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="cerrarModalContadorAdmin()">Cancelar</button>
-                <button class="btn-primary" style="background: #1a73e8; color: white; margin-top: 0;" onclick="guardarNuevaCuentaRegresivaAdmin()">Guardar</button>
+                <button class="btn-primary" style="background: #1a73e8; color: white; margin-top: 0;" onclick="guardarNuevaCuentaRegresivaAdmin()">Aplicar Tiempo</button>
+            </div>
+        </div>
+    </div>
+    <div id="seguimientoDiasModal" class="reason-modal">
+        <div class="reason-modal-box" style="max-width: 390px;">
+            <h3 style="margin-bottom: 6px; color: #c5221f;">🚨 Nuevo Reporte Urgente</h3>
+            <p id="seguimientoModalInfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 14px; line-height: 1.4;">
+                Se detectaron artículos sin escanear. Define días y horas para el nuevo reporte:
+            </p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; text-align: left;">
+                <div>
+                    <label for="inputSeguimientoDias">DÍAS</label>
+                    <input type="number" id="inputSeguimientoDias" min="0" max="365" step="1" value="1" style="text-align: center; font-weight: bold;">
+                </div>
+                <div>
+                    <label for="inputSeguimientoHoras">HORAS</label>
+                    <input type="number" id="inputSeguimientoHoras" min="0" max="23" step="1" value="0" style="text-align: center; font-weight: bold;">
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="cerrarModalSeguimientoDias()">Cancelar</button>
+                <button class="btn-primary" style="background: #137333; color: white; margin-top: 0;" onclick="confirmarValidacionConSeguimiento()">Validar y Crear</button>
             </div>
         </div>
     </div>
@@ -420,7 +482,7 @@
 
                     <div id="subpane-reportes-activos" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">⚡ Reportes Activos y Revisión Gerencial</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammdd(n)</code> y control de abasto.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px;">Carpetas con folios <code>aaaammddn</code> y control de abasto.</p>
 
                         <div class="metrics-panel">
                             <div class="metric-card">
@@ -559,6 +621,8 @@
                         finalizadoEnMs: s.finalizadoEnMs || null,
                         estatusGerencia: s.estatusGerencia || null,
                         usuarioTrabajo: s.usuarioTrabajo || "",
+                        origenSeguimientoId: s.origenSeguimientoId || null,
+                        esUrgente: Boolean(s.esUrgente || s.origenSeguimientoId),
                         productos: normalizarProductosObj(s.productos, deptoNombre)
                     };
                 }).sort((a, b) => b.creadoEnMs - a.creadoEnMs);
@@ -596,6 +660,8 @@
                     finalizadoPorTiempo: Boolean(item.finalizadoPorTiempo),
                     finalizadoEnMs: item.finalizadoEnMs || null,
                     usuarioTrabajo: item.usuarioTrabajo || "",
+                    origenSeguimientoId: item.origenSeguimientoId || null,
+                    esUrgente: Boolean(item.esUrgente || item.origenSeguimientoId),
                     creadoEnMs: Number(item.creadoEnMs || 0),
                     duracionMs: Number(item.duracionMs || (36 * 60 * 60 * 1000)),
                     productos: normalizarProductosObj(item.productos, item.depto)
@@ -674,6 +740,8 @@
                 finalizadoPorTiempo: false,
                 estatusGerencia: null,
                 usuarioTrabajo: "",
+                origenSeguimientoId: subreporte.origenSeguimientoId || null,
+                esUrgente: Boolean(subreporte.esUrgente || subreporte.origenSeguimientoId),
                 productos: productosMap
             });
         };
@@ -770,6 +838,8 @@
                 finalizadoEnMs: subreporte.finalizadoEnMs || null,
                 estatusGerencia: subreporte.estatusGerencia || null,
                 usuarioTrabajo: subreporte.usuarioTrabajo || "",
+                origenSeguimientoId: subreporte.origenSeguimientoId || null,
+                esUrgente: Boolean(subreporte.esUrgente || subreporte.origenSeguimientoId),
                 validadoEn: subreporte.validadoEn || `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
                 validadoEnMs: Number(subreporte.validadoEnMs || Date.now()),
                 validadoPor: usuarioValidador || subreporte.validadoPor || "",
@@ -887,6 +957,7 @@
         let mesAbastoSeleccionado = 'actual';
         let departamentoSeleccionadoActual = null;
         let subreporteEdicionContador = null;
+        let validacionPendienteContexto = null;
         let indexProductoReporteError = null;
         let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
@@ -918,7 +989,7 @@
             if (!match) return escaparHTML(limpio);
             const fechaStr = match[1];
             const numConsecutivo = parseInt(match[2], 10);
-            return `${fechaStr}(${numConsecutivo})`;
+            return `${fechaStr}${numConsecutivo}`;
         }
 
         function obtenerClaveMesDesdeFecha(fechaObj) {
@@ -1834,6 +1905,8 @@
                             finalizadoPorTiempo: false,
                             estatusGerencia: null,
                             usuarioTrabajo: "",
+                            origenSeguimientoId: null,
+                            esUrgente: false,
                             productos: productosDepto
                         };
 
@@ -1862,23 +1935,70 @@
             const duracionMs = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
             const restante = (creadoEnMs + duracionMs) - Date.now();
             if (restante <= 0) {
-                return { texto: "00:00:00", vencido: true, horasRestantes: 0 };
+                return { texto: "00:00:00", vencido: true, restanteMs: 0 };
             }
             const totalSeg = Math.floor(restante / 1000);
             const horas = String(Math.floor(totalSeg / 3600)).padStart(2, '0');
             const mins = String(Math.floor((totalSeg % 3600) / 60)).padStart(2, '0');
             const segs = String(totalSeg % 60).padStart(2, '0');
-            const horasDecimal = Number((restante / (1000 * 60 * 60)).toFixed(1));
-            return { texto: `${horas}:${mins}:${segs}`, vencido: false, horasRestantes: horasDecimal };
+            return { texto: `${horas}:${mins}:${segs}`, vencido: false, restanteMs: restante };
         }
 
-        function abrirModalContadorAdmin(depto, idSubreporte, horasActuales) {
+        function leerValoresCronometroModal() {
+            const dias = Math.max(0, parseInt(document.getElementById('cronoDias')?.value || '0', 10) || 0);
+            const horas = Math.max(0, Math.min(23, parseInt(document.getElementById('cronoHoras')?.value || '0', 10) || 0));
+            const minutos = Math.max(0, Math.min(59, parseInt(document.getElementById('cronoMinutos')?.value || '0', 10) || 0));
+            const segundos = Math.max(0, Math.min(59, parseInt(document.getElementById('cronoSegundos')?.value || '0', 10) || 0));
+            return { dias, horas, minutos, segundos };
+        }
+
+        function refrescarVistaCronometro() {
+            const { dias, horas, minutos, segundos } = leerValoresCronometroModal();
+            const dEl = document.getElementById('cronoDias');
+            const hEl = document.getElementById('cronoHoras');
+            const mEl = document.getElementById('cronoMinutos');
+            const sEl = document.getElementById('cronoSegundos');
+            const visor = document.getElementById('cronometroLecturaDigital');
+            if (dEl) dEl.value = dias;
+            if (hEl) hEl.value = horas;
+            if (mEl) mEl.value = minutos;
+            if (sEl) sEl.value = segundos;
+            if (visor) {
+                visor.textContent = `${String(dias).padStart(2, '0')}:${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+            }
+        }
+
+        function ajustarUnidadCronometro(unidad, delta) {
+            const { dias, horas, minutos, segundos } = leerValoresCronometroModal();
+            const factor = unidad === 'dias' ? 86400 : (unidad === 'horas' ? 3600 : (unidad === 'minutos' ? 60 : 1));
+            let totalSeg = ((dias * 86400) + (horas * 3600) + (minutos * 60) + segundos) + (delta * factor);
+            if (totalSeg < 0) totalSeg = 0;
+
+            document.getElementById('cronoDias').value = Math.floor(totalSeg / 86400);
+            document.getElementById('cronoHoras').value = Math.floor((totalSeg % 86400) / 3600);
+            document.getElementById('cronoMinutos').value = Math.floor((totalSeg % 3600) / 60);
+            document.getElementById('cronoSegundos').value = totalSeg % 60;
+            refrescarVistaCronometro();
+        }
+
+        function abrirModalContadorAdmin(depto, idSubreporte) {
             if (!esUsuarioAdmin()) return;
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
             subreporteEdicionContador = { depto, idSubreporte };
-            document.getElementById('timerModalSubinfo').textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) — Nueva cuenta regresiva en horas:`;
-            document.getElementById('inputNuevaCuentaHoras').value = horasActuales;
+            document.getElementById('timerModalSubinfo').textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto})`;
+
+            const infoRestante = sub ? formatearContadorRestante(sub) : { restanteMs: DURACION_CONTADOR_DEFECTO_MS };
+            const totalSeg = infoRestante.restanteMs > 0
+                ? Math.floor(infoRestante.restanteMs / 1000)
+                : Math.floor(DURACION_CONTADOR_DEFECTO_MS / 1000);
+
+            document.getElementById('cronoDias').value = Math.floor(totalSeg / 86400);
+            document.getElementById('cronoHoras').value = Math.floor((totalSeg % 86400) / 3600);
+            document.getElementById('cronoMinutos').value = Math.floor((totalSeg % 3600) / 60);
+            document.getElementById('cronoSegundos').value = totalSeg % 60;
+            refrescarVistaCronometro();
             abrirModal('timerEditModal');
-            setTimeout(() => document.getElementById('inputNuevaCuentaHoras').focus(), 100);
         }
 
         function cerrarModalContadorAdmin() {
@@ -1888,9 +2008,10 @@
 
         async function guardarNuevaCuentaRegresivaAdmin() {
             if (!subreporteEdicionContador || !esUsuarioAdmin()) return;
-            const valHoras = parseFloat(document.getElementById('inputNuevaCuentaHoras').value);
-            if (isNaN(valHoras) || valHoras <= 0) {
-                alert("Ingresa un número de horas mayor a 0.");
+            const { dias, horas, minutos, segundos } = leerValoresCronometroModal();
+            const duracionMs = ((dias * 86400) + (horas * 3600) + (minutos * 60) + segundos) * 1000;
+            if (duracionMs <= 0) {
+                alert("Configura un tiempo mayor a 0 segundos en el cronómetro.");
                 return;
             }
             const { depto, idSubreporte } = subreporteEdicionContador;
@@ -1902,7 +2023,7 @@
             }
 
             sub.creadoEnMs = Date.now();
-            sub.duracionMs = Math.round(valHoras * 60 * 60 * 1000);
+            sub.duracionMs = duracionMs;
             sub.estado = "activo";
             sub.finalizadoPorTiempo = false;
             sub.estatusGerencia = null;
@@ -2075,11 +2196,13 @@
                     const usuarioTxt = escaparHTML(obtenerUsuarioTrabajoSub(sub));
                     const folioFormateado = formatearNumeroReporte(sub.id);
                     const deptoEsc = escaparHTML(sub.depto);
+                    const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+                    const badgeUrgenteHtml = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
 
                     htmlGer += `
                         <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${deptoEsc}', '${escaparHTML(sub.id)}', 'gerencia')">
                             <div class="folder-info">
-                                <span class="folder-title">${deptoEsc} · #${folioFormateado} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
+                                <span class="folder-title">${deptoEsc} · #${folioFormateado} ${badgeUrgenteHtml} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
                                 <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
                             </div>
                             <div class="folder-badge-group" onclick="event.stopPropagation();">
@@ -2138,16 +2261,18 @@
                 carpetasVisiblesActivas.forEach(carpeta => {
                     const subsActivos = carpeta.subreportes.filter(s => s.estado === 'activo');
                     const reportesPendientes = subsActivos.filter(s => !todosProductosTrabajados(s)).length;
+                    const tieneUrgentes = subsActivos.some(s => Boolean(s.origenSeguimientoId || s.esUrgente));
                     const totalFaltantes = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
                     const deptoEsc = escaparHTML(carpeta.depto);
                     const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleSeleccionCarpeta('${deptoEsc}', this.checked)">`;
+                    const badgeCarpetaUrgente = tieneUrgentes ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
 
                     htmlCarpetas += `
                         <div class="folder-card-item clickable-folder" onclick="seleccionarCarpetaDepartamento('${deptoEsc}')">
                             <div style="display:flex; align-items:center; gap:10px; flex-grow:1;">
                                 ${checkboxHtml}
                                 <div class="folder-info">
-                                    <span class="folder-title">📁 ${deptoEsc}</span>
+                                    <span class="folder-title">📁 ${deptoEsc} ${badgeCarpetaUrgente}</span>
                                     <span class="folder-sub">Reportes pendientes: ${reportesPendientes} · Faltantes: ${totalFaltantes} · Departamento: ${deptoEsc}</span>
                                 </div>
                             </div>
@@ -2176,16 +2301,26 @@
                 const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
                 const folioFormateado = formatearNumeroReporte(sub.id);
                 const subIdEsc = escaparHTML(sub.id);
+                const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+                const badgeUrgenteHtml = esUrgente
+                    ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>`
+                    : "";
+                const origenTextoHtml = sub.origenSeguimientoId
+                    ? ` · Origen: #${formatearNumeroReporte(sub.origenSeguimientoId)}`
+                    : "";
                 const timerClickAttr = esUsuarioAdmin()
-                    ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${deptoSelEsc}', '${subIdEsc}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
+                    ? `onclick="event.stopPropagation(); abrirModalContadorAdmin('${deptoSelEsc}', '${subIdEsc}')" title="Clic para ajustar cronómetro"`
                     : "";
 
                 subHtml += `
-                    <div class="subreport-box" onclick="abrirSubreporte('${deptoSelEsc}', '${subIdEsc}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
+                    <div class="subreport-box ${esUrgente ? 'urgente-box' : ''}" onclick="abrirSubreporte('${deptoSelEsc}', '${subIdEsc}', '${editableCarpeta ? 'activo' : 'solo_lectura'}')">
                         <div class="subreport-header">
                             <div>
-                                <strong style="font-size:13px;">#${folioFormateado}</strong>
-                                <div class="folder-sub">Faltantes: ${faltantesSub}</div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <strong style="font-size:13px;">#${folioFormateado}</strong>
+                                    ${badgeUrgenteHtml}
+                                </div>
+                                <div class="folder-sub">Faltantes: ${faltantesSub}${origenTextoHtml}</div>
                             </div>
                             <span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>
                         </div>
@@ -2260,21 +2395,56 @@
             }
         }
 
-        async function validarAccionesReporte(depto, idSubreporte) {
-            if (!puedeValidarEnGerencia()) {
-                alert("Solo Gerencia puede validar los reportes finalizados.");
-                return;
-            }
+        function construirSubreporteSeguimiento(subOriginal, productosNoEscaneados, duracionSeguimientoMs) {
+            const ahoraMs = Date.now();
+            const ahora = new Date(ahoraMs);
+            const fechaHoraStr = `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            const folioNuevo = generarFolioPersonalizado(ahora);
+
+            const productosLimpios = productosNoEscaneados.map(p => ({
+                ...p,
+                accionAplicada: null,
+                escaneado: false,
+                trabajadoPor: "",
+                respuestaGerencia: "🚫"
+            }));
+
+            return {
+                id: folioNuevo,
+                depto: subOriginal.depto,
+                creadoEnMs: ahoraMs,
+                duracionMs: duracionSeguimientoMs,
+                fechaCreacion: fechaHoraStr,
+                estado: "activo",
+                finalizadoPorTiempo: false,
+                estatusGerencia: null,
+                usuarioTrabajo: "",
+                origenSeguimientoId: subOriginal.id,
+                esUrgente: true,
+                productos: productosLimpios
+            };
+        }
+
+        function cerrarModalSeguimientoDias() {
+            validacionPendienteContexto = null;
+            cerrarModal('seguimientoDiasModal');
+        }
+
+        async function ejecutarValidacionYArchivado(depto, idSubreporte, duracionSeguimientoMs = 0) {
             const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
             const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
-            if (!sub || sub.estado !== 'gerencia') {
-                alert("Solo se pueden validar reportes finalizados.");
-                return;
-            }
-            if (!confirm(`¿Validar las acciones del reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) y enviarlo a Historial?`)) return;
+            if (!sub || sub.estado !== 'gerencia') return;
 
-            mostrarLoader("Validando acciones y enviando a Historial...");
+            mostrarLoader("Validando acciones y actualizando reportes...");
             const ahora = new Date();
+            const noEscaneados = (sub.productos || []).filter(p => !esProductoEscaneado(p));
+
+            let nuevoSubSeguimiento = null;
+            if (noEscaneados.length > 0 && duracionSeguimientoMs > 0) {
+                nuevoSubSeguimiento = construirSubreporteSeguimiento(sub, noEscaneados, duracionSeguimientoMs);
+                insertarSubreporteLocal(nuevoSubSeguimiento);
+            }
+
             const productosClonados = sub.productos.map(p => {
                 const escaneado = esProductoEscaneado(p);
                 return {
@@ -2283,6 +2453,7 @@
                     respuestaGerencia: escaneado ? "" : (p.respuestaGerencia || "🚫")
                 };
             });
+
             const itemHist = {
                 ...sub,
                 id: sub.id,
@@ -2294,6 +2465,8 @@
                 finalizadoEnMs: sub.finalizadoEnMs || null,
                 estatusGerencia: obtenerEstatusGerenciaSub(sub),
                 usuarioTrabajo: obtenerUsuarioTrabajoSub(sub),
+                origenSeguimientoId: sub.origenSeguimientoId || null,
+                esUrgente: Boolean(sub.esUrgente || sub.origenSeguimientoId),
                 validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
                 validadoEnMs: ahora.getTime(),
                 validadoPor: sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "",
@@ -2314,12 +2487,54 @@
             renderizarReportesActivosGUI();
             renderizarHistorialGUI();
 
+            if (nuevoSubSeguimiento && typeof window.agregarSubreporteEnFirebase === "function") {
+                try { await window.agregarSubreporteEnFirebase(nuevoSubSeguimiento); } catch (e) {}
+            }
             if (typeof window.validarYEnviarAHistorialEnFirebase === "function") {
-                try {
-                    await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor);
-                } catch (e) {}
+                try { await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor); } catch (e) {}
             }
             ocultarLoader();
+        }
+
+        async function confirmarValidacionConSeguimiento() {
+            if (!validacionPendienteContexto) return;
+            const dias = Math.max(0, parseInt(document.getElementById('inputSeguimientoDias')?.value || '0', 10) || 0);
+            const horas = Math.max(0, Math.min(23, parseInt(document.getElementById('inputSeguimientoHoras')?.value || '0', 10) || 0));
+            const duracionMs = ((dias * 24) + horas) * 3600 * 1000;
+            if (duracionMs <= 0) {
+                alert("Ingresa al menos 1 día o 1 hora para el nuevo reporte.");
+                return;
+            }
+            const { depto, idSubreporte } = validacionPendienteContexto;
+            cerrarModalSeguimientoDias();
+            await ejecutarValidacionYArchivado(depto, idSubreporte, duracionMs);
+        }
+
+        async function validarAccionesReporte(depto, idSubreporte) {
+            if (!puedeValidarEnGerencia()) {
+                alert("Solo Gerencia puede validar los reportes finalizados.");
+                return;
+            }
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
+            if (!sub || sub.estado !== 'gerencia') {
+                alert("Solo se pueden validar reportes finalizados.");
+                return;
+            }
+
+            const noEscaneados = (sub.productos || []).filter(p => !esProductoEscaneado(p));
+            if (noEscaneados.length > 0) {
+                validacionPendienteContexto = { depto, idSubreporte };
+                document.getElementById('seguimientoModalInfo').textContent =
+                    `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}): hay ${noEscaneados.length} artículo(s) sin escanear. Define días y horas para el nuevo reporte urgente:`;
+                document.getElementById('inputSeguimientoDias').value = "1";
+                document.getElementById('inputSeguimientoHoras').value = "0";
+                abrirModal('seguimientoDiasModal');
+                return;
+            }
+
+            if (!confirm(`¿Validar las acciones del reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) y enviarlo a Historial?`)) return;
+            await ejecutarValidacionYArchivado(depto, idSubreporte, 0);
         }
 
         function toggleFichaHistorial(cardEl) {
@@ -2546,11 +2761,14 @@
             const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
             const deptoEsc = escaparHTML(sub.depto);
             const subIdEsc = escaparHTML(sub.id);
+            const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+            const badgeUrgenteHeader = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
             const timerClickAttr = esUsuarioAdmin() && sub.estado === 'activo'
-                ? `onclick="abrirModalContadorAdmin('${deptoEsc}', '${subIdEsc}', ${timerInfo.horasRestantes || 36})" title="Clic para ajustar cuenta regresiva"`
+                ? `onclick="abrirModalContadorAdmin('${deptoEsc}', '${subIdEsc}')" title="Clic para ajustar cronómetro"`
                 : "";
 
             let htmlHeaderExtra = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                ${badgeUrgenteHeader}
                 ${sub.estado === 'activo' ? `<span class="timer-pill ${timerInfo.vencido ? 'expired' : ''} ${esUsuarioAdmin() ? 'editable-admin' : ''}" data-creado="${creadoBase}" data-duracion="${durBase}" ${timerClickAttr}>${timerInfo.texto}</span>` : `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${escaparHTML(obtenerEstatusGerenciaSub(sub))}</span>`}
                 ${editable ? `<button class="btn-finalizar-reporte" ${completo ? '' : 'disabled'} onclick="finalizarReporteSub('${deptoEsc}', '${subIdEsc}')">Finalizar reporte</button>` : ''}
                 ${esReporteGerencia && permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${subIdEsc}')">✔️ Validar Acción</button>` : ''}
