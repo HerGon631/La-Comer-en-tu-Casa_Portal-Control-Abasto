@@ -173,6 +173,14 @@
         .folder-badge-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
         .folder-badge { background-color: var(--pink-transparent-30); color: var(--mexican-pink); font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 10px; }
         .badge-urgente { background-color: #fce8e6; color: #c5221f; border: 1px solid #f28b82; font-weight: 800; letter-spacing: 0.4px; }
+        .badge-nuevo { background-color: #e6f4ea; color: #137333; border: 1px solid #ceead6; font-weight: 800; }
+        .badge-finalizado { background-color: #e8f0fe; color: #1a73e8; border: 1px solid #d2e3fc; font-weight: 800; }
+        .alert-report-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; text-align: left; }
+        .alert-report-row { background: #f8f9fa; border: 1px solid #e0e0e0; border-left: 4px solid var(--mexican-pink); border-radius: 10px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+        .alert-report-row.urgente { border-left-color: #c5221f; background: #fffafa; }
+        .alert-report-row.finalizado { border-left-color: #1a73e8; background: #f8fbff; }
+        .alert-report-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: bold; color: var(--text-color); }
+        .alert-report-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--label-color); }
         .folder-checkbox { width: 18px; height: 18px; accent-color: var(--mexican-pink); cursor: pointer; flex-shrink: 0; display: none; }
         .folder-checkbox.active { display: inline-block; }
         .btn-global-delete-admin { background-color: #c5221f; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(197,34,31,0.25); }
@@ -207,6 +215,8 @@
         .metric-icon { font-size: 18px; margin-bottom: 4px; display: block; line-height: 1; }
         .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         .metric-value { font-size: 20px; font-weight: bold; color: var(--mexican-pink); margin-top: 6px; line-height: 1.15; max-width: 100%; }
+        .metric-month-select { padding: 3px 6px; border-radius: 6px; border: 1px solid #dadce0; font-size: 10px; font-weight: 600; color: var(--text-color); background-color: #f8f9fa; width: 100%; max-width: 120px; margin-top: 5px; cursor: pointer; }
+        .historial-filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; }
         .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .historial-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
         .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
@@ -289,12 +299,13 @@
         </div>
     </div>
     <div id="nuevoReporteAlertaModal" class="reason-modal">
-        <div class="reason-modal-box" style="max-width: 400px;">
-            <div style="font-size: 34px; margin-bottom: 6px;">🔔</div>
-            <h3 style="margin-bottom: 6px; color: var(--mexican-pink);">Nuevo Reporte Asignado</h3>
-            <p id="nuevoReporteAlertaTexto" style="font-size: 13px; color: var(--text-color); margin-bottom: 16px; line-height: 1.45;">
-                Tienes reportes activos pendientes de atención en tu departamento.
+        <div class="reason-modal-box" style="max-width: 430px;">
+            <div style="font-size: 32px; margin-bottom: 4px;">🔔</div>
+            <h3 style="margin-bottom: 6px; color: var(--mexican-pink);">Alertas de Reportes</h3>
+            <p id="nuevoReporteAlertaTexto" style="font-size: 12px; color: var(--text-color); margin-bottom: 12px; line-height: 1.4;">
+                Reportes pendientes de atención para tu departamento.
             </p>
+            <div id="nuevoReporteAlertaLista" class="alert-report-list"></div>
             <div style="display: flex; gap: 10px;">
                 <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="aceptarAlertaNuevoReporte()">Aceptar</button>
                 <button class="btn-primary" style="background: var(--mexican-pink); color: white; margin-top: 0;" onclick="irAReportesDesdeAlerta()">⚡ Ir a reportes</button>
@@ -619,6 +630,7 @@
                     accionAplicada: p.accionAplicada || null,
                     escaneado: Boolean(p.escaneado),
                     trabajadoPor: p.trabajadoPor || "",
+                    empleadoTrabajo: p.empleadoTrabajo || "",
                     respuestaGerencia: p.respuestaGerencia || "🚫"
                 };
             });
@@ -644,6 +656,7 @@
                         finalizadoEnMs: s.finalizadoEnMs || null,
                         estatusGerencia: s.estatusGerencia || null,
                         usuarioTrabajo: s.usuarioTrabajo || "",
+                        empleadoTrabajo: s.empleadoTrabajo || "",
                         origenSeguimientoId: s.origenSeguimientoId || null,
                         esUrgente: Boolean(s.esUrgente || s.origenSeguimientoId),
                         productos: normalizarProductosObj(s.productos, deptoNombre)
@@ -680,10 +693,12 @@
                     validadoEn: item.validadoEn || "",
                     validadoEnMs: Number(item.validadoEnMs || 0),
                     validadoPor: item.validadoPor || "",
+                    empleadoValidacion: item.empleadoValidacion || "",
                     estatusGerencia: item.estatusGerencia || null,
                     finalizadoPorTiempo: Boolean(item.finalizadoPorTiempo),
                     finalizadoEnMs: item.finalizadoEnMs || null,
                     usuarioTrabajo: item.usuarioTrabajo || "",
+                    empleadoTrabajo: item.empleadoTrabajo || "",
                     origenSeguimientoId: item.origenSeguimientoId || null,
                     esUrgente: Boolean(item.esUrgente || item.origenSeguimientoId),
                     creadoEnMs: Number(item.creadoEnMs || 0),
@@ -745,6 +760,7 @@
                     accionAplicada: p.accionAplicada || null,
                     escaneado: Boolean(p.escaneado),
                     trabajadoPor: p.trabajadoPor || "",
+                    empleadoTrabajo: p.empleadoTrabajo || "",
                     respuestaGerencia: p.respuestaGerencia || "🚫"
                 };
             });
@@ -764,6 +780,7 @@
                 finalizadoPorTiempo: false,
                 estatusGerencia: null,
                 usuarioTrabajo: "",
+                empleadoTrabajo: "",
                 origenSeguimientoId: subreporte.origenSeguimientoId || null,
                 esUrgente: Boolean(subreporte.esUrgente || subreporte.origenSeguimientoId),
                 productos: productosMap
@@ -777,18 +794,20 @@
             });
         };
 
-        window.actualizarAccionSubreporteEnFirebase = async function(depto, idSubreporte, sku, accionAplicada, escaneado = false, trabajadoPor = "") {
+        window.actualizarAccionSubreporteEnFirebase = async function(depto, idSubreporte, sku, accionAplicada, escaneado = false, trabajadoPor = "", empleadoTrabajo = "") {
             const skuKey = String(sku || "").trim();
             if (!depto || !idSubreporte || !skuKey) return;
             await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}/productos/${skuKey}`), {
                 accionAplicada: accionAplicada || null,
                 escaneado: Boolean(escaneado),
-                trabajadoPor: trabajadoPor || ""
+                trabajadoPor: trabajadoPor || "",
+                empleadoTrabajo: empleadoTrabajo || ""
             });
-            if (trabajadoPor) {
-                await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), {
-                    usuarioTrabajo: trabajadoPor
-                });
+            if (trabajadoPor || empleadoTrabajo) {
+                const payloadSub = {};
+                if (trabajadoPor) payloadSub.usuarioTrabajo = trabajadoPor;
+                if (empleadoTrabajo) payloadSub.empleadoTrabajo = empleadoTrabajo;
+                await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), payloadSub);
             }
         };
 
@@ -800,7 +819,7 @@
             });
         };
 
-        window.moverSubreporteAGerenciaEnFirebase = async function(depto, idSubreporte, productosArr, porTiempo = false, estatusGerencia = "", usuarioTrabajo = "") {
+        window.moverSubreporteAGerenciaEnFirebase = async function(depto, idSubreporte, productosArr, porTiempo = false, estatusGerencia = "", usuarioTrabajo = "", empleadoTrabajo = "") {
             const productosMap = {};
             (productosArr || []).forEach((p) => {
                 const skuKey = String(p.sku || "").trim();
@@ -815,6 +834,7 @@
                     accionAplicada: p.accionAplicada || (porTiempo ? "No trabajado" : null),
                     escaneado: Boolean(p.escaneado),
                     trabajadoPor: p.trabajadoPor || usuarioTrabajo || "",
+                    empleadoTrabajo: p.empleadoTrabajo || empleadoTrabajo || "",
                     respuestaGerencia: p.respuestaGerencia || "🚫"
                 };
             });
@@ -825,11 +845,12 @@
                 finalizadoEnMs: Date.now(),
                 estatusGerencia: estatusGerencia || (porTiempo ? "Caducado" : "Finalizado"),
                 usuarioTrabajo: usuarioTrabajo || "",
+                empleadoTrabajo: empleadoTrabajo || "",
                 productos: productosMap
             });
         };
 
-        window.validarYEnviarAHistorialEnFirebase = async function(subreporte, usuarioValidador) {
+        window.validarYEnviarAHistorialEnFirebase = async function(subreporte, usuarioValidador, empleadoValidacion = "") {
             const ahora = new Date();
             const productosMap = {};
             (subreporte.productos || []).forEach((p) => {
@@ -846,6 +867,7 @@
                     accionAplicada: p.accionAplicada || "No trabajado",
                     escaneado: escaneado,
                     trabajadoPor: p.trabajadoPor || subreporte.usuarioTrabajo || "",
+                    empleadoTrabajo: p.empleadoTrabajo || subreporte.empleadoTrabajo || "",
                     respuestaGerencia: escaneado ? "" : (p.respuestaGerencia || "🚫")
                 };
             });
@@ -862,11 +884,13 @@
                 finalizadoEnMs: subreporte.finalizadoEnMs || null,
                 estatusGerencia: subreporte.estatusGerencia || null,
                 usuarioTrabajo: subreporte.usuarioTrabajo || "",
+                empleadoTrabajo: subreporte.empleadoTrabajo || "",
                 origenSeguimientoId: subreporte.origenSeguimientoId || null,
                 esUrgente: Boolean(subreporte.esUrgente || subreporte.origenSeguimientoId),
                 validadoEn: subreporte.validadoEn || `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
                 validadoEnMs: Number(subreporte.validadoEnMs || Date.now()),
                 validadoPor: usuarioValidador || subreporte.validadoPor || "",
+                empleadoValidacion: empleadoValidacion || subreporte.empleadoValidacion || "",
                 productos: productosMap
             });
 
@@ -891,6 +915,8 @@
 
         const DEPTOS_VISION_TODOS = Object.freeze(["Gerencia", "La Comer en tu Casa", "Recursos Humanos", "Mesa de Control"]);
         const DEPTOS_SOLO_LECTURA_ACTIVOS = Object.freeze(["Gerencia", "Recursos Humanos", "Mesa de Control"]);
+        const DEPTOS_SOLO_ALERTAS_URGENTES = Object.freeze(["La Comer en tu Casa", "Recursos Humanos"]);
+        const DEPTOS_ALERTA_FINALIZADOS = Object.freeze(["Gerencia", "Recursos Humanos"]);
         const DEPTOS_CON_BUSCADOR = Object.freeze([
             "Alimentos Preparados",
             "Carnes",
@@ -1034,74 +1060,99 @@
             actualizarIndicadoresAlertaDOM();
         }
 
-        function obtenerClaveReportesVistosUsuario() {
-            if (!sesionActualGlobal || !sesionActualGlobal.empleado) return null;
-            return `lcc_reportes_vistos_${sesionActualGlobal.empleado}`;
+        function esReporteUrgente(sub) {
+            return Boolean(sub && (sub.origenSeguimientoId || sub.esUrgente));
         }
 
-        function leerIdsReportesVistosUsuario() {
-            const clave = obtenerClaveReportesVistosUsuario();
-            if (!clave) return [];
-            try {
-                const raw = localStorage.getItem(clave);
-                const arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) ? arr : [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function guardarIdsReportesVistosUsuario(idsArr) {
-            const clave = obtenerClaveReportesVistosUsuario();
-            if (!clave) return;
-            try {
-                localStorage.setItem(clave, JSON.stringify([...new Set(idsArr)]));
-            } catch (e) {}
-        }
-
-        function obtenerReportesNuevosSinVerUsuario() {
+        function obtenerAlertasPendientesParaUsuario() {
             if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return [];
-            const vistos = leerIdsReportesVistosUsuario();
-            const nuevos = [];
+            const deptoUsuario = sesionActualGlobal.departamento;
+            const soloUrgentesActivos = DEPTOS_SOLO_ALERTAS_URGENTES.includes(deptoUsuario);
+            const verFinalizados = DEPTOS_ALERTA_FINALIZADOS.includes(deptoUsuario);
+            const alertas = [];
+
             window.carpetasDeptoList.forEach(carpeta => {
-                if (!puedeVerCarpetaActiva(carpeta.depto)) return;
                 (carpeta.subreportes || []).forEach(sub => {
-                    if (sub.estado === 'activo' && !vistos.includes(sub.id)) {
-                        nuevos.push(sub);
+                    if (sub.estado === 'activo') {
+                        const esUrgente = esReporteUrgente(sub);
+                        const dirigidoADepto = (carpeta.depto === deptoUsuario) || (sub.depto === deptoUsuario);
+                        if (!dirigidoADepto) return;
+                        if (soloUrgentesActivos && !esUrgente) return;
+
+                        const timerInfo = formatearContadorRestante(sub);
+                        alertas.push({
+                            tipo: 'activo',
+                            depto: sub.depto || carpeta.depto,
+                            id: sub.id,
+                            negados: Array.isArray(sub.productos) ? sub.productos.length : 0,
+                            tiempo: timerInfo.vencido ? "Vencido (00:00:00)" : `Restan ${timerInfo.texto}`,
+                            estatus: esUrgente ? "Urgente" : "Nuevo",
+                            esUrgente: esUrgente,
+                            creadoEnMs: Number(sub.creadoEnMs || 0)
+                        });
+                    } else if (sub.estado === 'gerencia' && verFinalizados) {
+                        const esUrgente = esReporteUrgente(sub);
+                        const tiempoFinal = sub.finalizadoEnMs
+                            ? `Finalizado ${new Date(Number(sub.finalizadoEnMs)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                            : "Finalizado";
+                        alertas.push({
+                            tipo: 'gerencia',
+                            depto: sub.depto || carpeta.depto,
+                            id: sub.id,
+                            negados: Array.isArray(sub.productos) ? sub.productos.length : 0,
+                            tiempo: tiempoFinal,
+                            estatus: esUrgente ? "Finalizado · Urgente" : "Finalizado",
+                            esUrgente: esUrgente,
+                            creadoEnMs: Number(sub.creadoEnMs || 0)
+                        });
                     }
                 });
             });
-            return nuevos;
+
+            return alertas.sort((a, b) => b.creadoEnMs - a.creadoEnMs);
         }
 
-        function marcarReportesActivosComoVistosUsuario() {
-            const vistos = leerIdsReportesVistosUsuario();
-            window.carpetasDeptoList.forEach(carpeta => {
-                if (!puedeVerCarpetaActiva(carpeta.depto)) return;
-                (carpeta.subreportes || []).forEach(sub => {
-                    if (sub.estado === 'activo' && !vistos.includes(sub.id)) {
-                        vistos.push(sub.id);
-                    }
-                });
-            });
-            guardarIdsReportesVistosUsuario(vistos);
-            configurarAlertaSubreporte('reportes-activos', false);
+        function renderizarListaAlertasModal(alertas) {
+            const listaEl = document.getElementById('nuevoReporteAlertaLista');
+            if (!listaEl) return;
+
+            listaEl.innerHTML = alertas.map(al => {
+                const claseRow = al.tipo === 'gerencia' ? 'finalizado' : (al.esUrgente ? 'urgente' : '');
+                const badgeClass = al.tipo === 'gerencia' ? 'badge-finalizado' : (al.esUrgente ? 'badge-urgente' : 'badge-nuevo');
+                return `
+                    <div class="alert-report-row ${claseRow}">
+                        <div class="alert-report-top">
+                            <span>#${formatearNumeroReporte(al.id)} · ${escaparHTML(al.depto)}</span>
+                            <span class="folder-badge ${badgeClass}">${escaparHTML(al.estatus)}</span>
+                        </div>
+                        <div class="alert-report-meta">
+                            <span>📦 Negados: <strong>${al.negados}</strong></span>
+                            <span>⏱️ ${escaparHTML(al.tiempo)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function evaluarAlertasReportesNuevos(forzarModalInicio = false) {
-            const nuevos = obtenerReportesNuevosSinVerUsuario();
-            const hayNuevos = nuevos.length > 0;
-            configurarAlertaSubreporte('reportes-activos', hayNuevos);
+            const alertas = obtenerAlertasPendientesParaUsuario();
+            const hayAlertas = alertas.length > 0;
+            configurarAlertaSubreporte('reportes-activos', hayAlertas);
 
-            if (hayNuevos && (forzarModalInicio || !modalAlertaLoginMostradoEnEstaCarga)) {
+            if (!hayAlertas) {
+                cerrarModal('nuevoReporteAlertaModal');
+                return;
+            }
+
+            const deptoTxt = escaparHTML(sesionActualGlobal ? sesionActualGlobal.departamento : "");
+            const textoEl = document.getElementById('nuevoReporteAlertaTexto');
+            if (textoEl) {
+                textoEl.innerHTML = `Tienes <strong>${alertas.length}</strong> reporte(s) pendiente(s) de finalizar o validar en <strong>${deptoTxt}</strong>:`;
+            }
+            renderizarListaAlertasModal(alertas);
+
+            if (forzarModalInicio || !modalAlertaLoginMostradoEnEstaCarga) {
                 modalAlertaLoginMostradoEnEstaCarga = true;
-                const urgentesCount = nuevos.filter(s => Boolean(s.origenSeguimientoId || s.esUrgente)).length;
-                const deptoTxt = escaparHTML(sesionActualGlobal ? sesionActualGlobal.departamento : "");
-                const detalleUrg = urgentesCount > 0 ? ` (${urgentesCount} marcado(s) como 🚨 URGENTE)` : "";
-                const textoEl = document.getElementById('nuevoReporteAlertaTexto');
-                if (textoEl) {
-                    textoEl.innerHTML = `Se detectaron <strong>${nuevos.length}</strong> reporte(s) activo(s) nuevo(s)${detalleUrg} para <strong>${deptoTxt}</strong>.`;
-                }
                 abrirModal('nuevoReporteAlertaModal');
             }
         }
@@ -1111,11 +1162,22 @@
         }
 
         function irAReportesDesdeAlerta() {
+            const alertas = obtenerAlertasPendientesParaUsuario();
             cerrarModal('nuevoReporteAlertaModal');
             const elSub = document.getElementById('subitemReportesActivos');
             document.getElementById('menuReportesToggle')?.classList.add('open');
             document.getElementById('submenuReportes')?.classList.add('open');
             seleccionarSubreporte('reportes-activos', 'Reportes activos', elSub);
+
+            if (alertas.length > 0) {
+                const primera = alertas[0];
+                if (primera.tipo === 'activo') {
+                    departamentoSeleccionadoActual = primera.depto;
+                    renderizarReportesActivosGUI();
+                } else {
+                    volverACarpetasDepartamentos();
+                }
+            }
         }
 
         function guardarVistaRecarga(vistaData) {
@@ -1598,7 +1660,7 @@
             guardarVistaRecarga({ seccion: 'reportes', titulo: tituloCompleto, subreporte: subId });
             if (subId === 'alta-reportes') actualizarRestriccionesRol();
             if (subId === 'reportes-activos') {
-                marcarReportesActivosComoVistosUsuario();
+                evaluarAlertasReportesNuevos(false);
                 renderizarReportesActivosGUI();
             }
             if (subId === 'historial-reportes') renderizarHistorialGUI();
@@ -1751,7 +1813,7 @@
                         let descVal = descTokens.join(" ").replace(/PÁGINA.*$/i, "").trim();
                         if (descVal.length > 3 && !nuevosProductos.some(p => p.sku === skuVal)) {
                             let imgUrl = obtenerUrlImagenProducto(skuVal);
-                            nuevosProductos.push({ sku: skuVal, desc: descVal.toUpperCase(), cant: "", depto: deptoActual, img: imgUrl, accionAplicada: null, escaneado: false, trabajadoPor: "", respuestaGerencia: "🚫" });
+                            nuevosProductos.push({ sku: skuVal, desc: descVal.toUpperCase(), cant: "", depto: deptoActual, img: imgUrl, accionAplicada: null, escaneado: false, trabajadoPor: "", empleadoTrabajo: "", respuestaGerencia: "🚫" });
                         }
                         i = j - 1;
                     }
@@ -2054,7 +2116,7 @@
                 for (const depto of departamentosPresentes) {
                     const productosDepto = listaPendientesGlobal
                         .filter(item => (item.depto || "Abarrotes") === depto)
-                        .map(item => ({ ...item, accionAplicada: null, escaneado: false, trabajadoPor: "", respuestaGerencia: "🚫" }));
+                        .map(item => ({ ...item, accionAplicada: null, escaneado: false, trabajadoPor: "", empleadoTrabajo: "", respuestaGerencia: "🚫" }));
 
                     if (productosDepto.length > 0) {
                         const folioPersonalizado = generarFolioPersonalizado(ahora);
@@ -2068,6 +2130,7 @@
                             finalizadoPorTiempo: false,
                             estatusGerencia: null,
                             usuarioTrabajo: "",
+                            empleadoTrabajo: "",
                             origenSeguimientoId: null,
                             esUrgente: false,
                             productos: productosDepto
@@ -2227,6 +2290,7 @@
             sub.finalizadoPorTiempo = false;
             sub.estatusGerencia = null;
 
+            evaluarAlertasReportesNuevos(false);
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             if (window.contextoCarpetaAbierta && window.contextoCarpetaAbierta.idSubreporte === idSubreporte) {
@@ -2266,7 +2330,7 @@
                             }
 
                             if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
-                                window.moverSubreporteAGerenciaEnFirebase(carpeta.depto, sub.id, sub.productos, true, "Caducado", sub.usuarioTrabajo || "").catch(() => {});
+                                window.moverSubreporteAGerenciaEnFirebase(carpeta.depto, sub.id, sub.productos, true, "Caducado", sub.usuarioTrabajo || "", sub.empleadoTrabajo || "").catch(() => {});
                             }
                         }
                     }
@@ -2275,6 +2339,7 @@
 
             if (huboCambio) {
                 sincronizarAbastoMensual(true);
+                evaluarAlertasReportesNuevos(false);
                 guardarEstadoCompleto();
                 if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
             }
@@ -2303,6 +2368,12 @@
             if (sub.usuarioTrabajo) return sub.usuarioTrabajo;
             const prodConUsuario = (sub.productos || []).find(p => p.trabajadoPor);
             return prodConUsuario ? prodConUsuario.trabajadoPor : "Sin registro";
+        }
+
+        function obtenerEmpleadoTrabajoSub(sub) {
+            if (sub.empleadoTrabajo) return sub.empleadoTrabajo;
+            const prodConEmp = (sub.productos || []).find(p => p.empleadoTrabajo);
+            return prodConEmp ? prodConEmp.empleadoTrabajo : "Sin registro";
         }
 
         function seleccionarCarpetaDepartamento(depto) {
@@ -2392,16 +2463,17 @@
                     const opcionesSub = sub.productos.filter(p => Boolean(p.accionAplicada) && !esProductoEscaneado(p) && p.accionAplicada !== "No trabajado").length;
                     const estatusTxt = escaparHTML(obtenerEstatusGerenciaSub(sub));
                     const usuarioTxt = escaparHTML(obtenerUsuarioTrabajoSub(sub));
+                    const empTxt = escaparHTML(obtenerEmpleadoTrabajoSub(sub));
                     const folioFormateado = formatearNumeroReporte(sub.id);
                     const deptoEsc = escaparHTML(sub.depto);
-                    const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+                    const esUrgente = esReporteUrgente(sub);
                     const badgeUrgenteHtml = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
 
                     htmlGer += `
                         <div class="folder-card-item gerencia-folder" onclick="abrirSubreporte('${deptoEsc}', '${escaparHTML(sub.id)}', 'gerencia')">
                             <div class="folder-info">
                                 <span class="folder-title">${deptoEsc} · #${folioFormateado} ${badgeUrgenteHtml} <span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">${estatusTxt}</span></span>
-                                <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt}</span>
+                                <span class="folder-sub">Faltantes Opciones: ${opcionesSub} · Trabajados Escaneados: ${escaneadosSub} · Usuario: ${usuarioTxt} (N° Emp: ${empTxt})</span>
                             </div>
                             <div class="folder-badge-group" onclick="event.stopPropagation();">
                                 ${permitirValidar ? `<button class="btn-validar-acciones" onclick="validarAccionesReporte('${deptoEsc}', '${escaparHTML(sub.id)}')">✔️ Validar Acción</button>` : (puedeVerFinalizados ? `<span class="folder-badge" style="background:#e8f0fe; color:#1a73e8;">Ver reporte →</span>` : `<span class="folder-badge" style="background:#fce8e6; color:#c5221f;">🔒 Restringido</span>`)}
@@ -2459,7 +2531,7 @@
                 carpetasVisiblesActivas.forEach(carpeta => {
                     const subsActivos = carpeta.subreportes.filter(s => s.estado === 'activo');
                     const reportesPendientes = subsActivos.filter(s => !todosProductosTrabajados(s)).length;
-                    const tieneUrgentes = subsActivos.some(s => Boolean(s.origenSeguimientoId || s.esUrgente));
+                    const tieneUrgentes = subsActivos.some(s => esReporteUrgente(s));
                     const totalFaltantes = subsActivos.reduce((acc, s) => acc + s.productos.filter(p => !p.accionAplicada).length, 0);
                     const deptoEsc = escaparHTML(carpeta.depto);
                     const checkboxHtml = `<input type="checkbox" class="folder-checkbox ${modoSeleccionEliminacionActivo ? 'active' : ''}" ${carpeta.seleccionadoParaEliminar ? 'checked' : ''} onclick="event.stopPropagation();" onchange="toggleSeleccionCarpeta('${deptoEsc}', this.checked)">`;
@@ -2499,7 +2571,7 @@
                 const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
                 const folioFormateado = formatearNumeroReporte(sub.id);
                 const subIdEsc = escaparHTML(sub.id);
-                const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+                const esUrgente = esReporteUrgente(sub);
                 const badgeUrgenteHtml = esUrgente
                     ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>`
                     : "";
@@ -2555,6 +2627,7 @@
             if (!confirm(`¿Finalizar el reporte #${formatearNumeroReporte(idSubreporte)} de ${depto}?`)) return;
 
             mostrarLoader("Finalizando reporte...");
+            const empActual = sesionActualGlobal ? String(sesionActualGlobal.empleado || "") : "";
             const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
             const estatusFinal = (sub.estatusGerencia === "Prioridad") ? "Prioridad" : "Finalizado";
             sub.estado = "gerencia";
@@ -2562,7 +2635,10 @@
             sub.finalizadoEnMs = Date.now();
             sub.estatusGerencia = estatusFinal;
             if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
+            if (empActual) sub.empleadoTrabajo = empActual;
             sub.productos.forEach(p => {
+                if (!p.empleadoTrabajo && empActual) p.empleadoTrabajo = empActual;
+                if (!p.trabajadoPor && usuarioActual) p.trabajadoPor = usuarioActual;
                 if (!esProductoEscaneado(p) && !p.respuestaGerencia) p.respuestaGerencia = "🚫";
             });
 
@@ -2571,10 +2647,11 @@
             document.getElementById('vistaListaCarpetasReportes').style.display = "block";
 
             await sincronizarAbastoMensual(true);
+            evaluarAlertasReportesNuevos(false);
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             if (typeof window.moverSubreporteAGerenciaEnFirebase === "function") {
-                try { await window.moverSubreporteAGerenciaEnFirebase(depto, idSubreporte, sub.productos, false, estatusFinal, sub.usuarioTrabajo || ""); } catch (e) {}
+                try { await window.moverSubreporteAGerenciaEnFirebase(depto, idSubreporte, sub.productos, false, estatusFinal, sub.usuarioTrabajo || "", sub.empleadoTrabajo || ""); } catch (e) {}
             }
             ocultarLoader();
         }
@@ -2604,6 +2681,7 @@
                 accionAplicada: null,
                 escaneado: false,
                 trabajadoPor: "",
+                empleadoTrabajo: "",
                 respuestaGerencia: "🚫"
             }));
 
@@ -2617,6 +2695,7 @@
                 finalizadoPorTiempo: false,
                 estatusGerencia: null,
                 usuarioTrabajo: "",
+                empleadoTrabajo: "",
                 origenSeguimientoId: subOriginal.id,
                 esUrgente: true,
                 productos: productosLimpios
@@ -2647,6 +2726,9 @@
                 };
             });
 
+            const empValidador = sesionActualGlobal ? String(sesionActualGlobal.empleado || "") : "";
+            const nombreValidador = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
+
             const itemHist = {
                 ...sub,
                 id: sub.id,
@@ -2658,11 +2740,13 @@
                 finalizadoEnMs: sub.finalizadoEnMs || null,
                 estatusGerencia: obtenerEstatusGerenciaSub(sub),
                 usuarioTrabajo: obtenerUsuarioTrabajoSub(sub),
+                empleadoTrabajo: obtenerEmpleadoTrabajoSub(sub),
                 origenSeguimientoId: sub.origenSeguimientoId || null,
-                esUrgente: Boolean(sub.esUrgente || sub.origenSeguimientoId),
+                esUrgente: esReporteUrgente(sub),
                 validadoEn: `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
                 validadoEnMs: ahora.getTime(),
-                validadoPor: sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "",
+                validadoPor: nombreValidador,
+                empleadoValidacion: empValidador,
                 productos: productosClonados
             };
 
@@ -2685,7 +2769,7 @@
                 try { await window.agregarSubreporteEnFirebase(nuevoSubSeguimiento); } catch (e) {}
             }
             if (typeof window.validarYEnviarAHistorialEnFirebase === "function") {
-                try { await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor); } catch (e) {}
+                try { await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor, itemHist.empleadoValidacion); } catch (e) {}
             }
             ocultarLoader();
         }
@@ -2724,7 +2808,9 @@
             if (!item) return;
 
             const folioFmt = formatearNumeroReporte(item.id);
-            const esUrgente = Boolean(item.origenSeguimientoId || item.esUrgente);
+            const esUrgente = esReporteUrgente(item);
+            const empTrab = item.empleadoTrabajo || obtenerEmpleadoTrabajoSub(item);
+            const empVal = item.empleadoValidacion || "Sin registro";
             const filasHtml = (item.productos || []).map((p, i) => {
                 const escaneado = esProductoEscaneado(p);
                 const accion = p.accionAplicada || "No trabajado";
@@ -2791,9 +2877,9 @@
                         <div><strong>Periodo:</strong> ${escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)))}</div>
                         <div><strong>Estatus:</strong> ${escaparHTML(item.estatusGerencia || "Finalizado")}</div>
                         <div><strong>Fecha de creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
-                        <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")}</div>
+                        <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")} · <strong>N° Empleado:</strong> ${escaparHTML(empTrab)}</div>
                         <div><strong>Validado el:</strong> ${escaparHTML(item.validadoEn || "-")}</div>
-                        <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")}</div>
+                        <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")} · <strong>N° Empleado:</strong> ${escaparHTML(empVal)}</div>
                     </div>
                     <table>
                         <thead>
@@ -2825,6 +2911,8 @@
             if (!item) return;
 
             const folioFmt = formatearNumeroReporte(item.id);
+            const empTrab = item.empleadoTrabajo || obtenerEmpleadoTrabajoSub(item);
+            const empVal = item.empleadoValidacion || "Sin registro";
             const filasXml = (item.productos || []).map((p, idx) => {
                 const escaneado = esProductoEscaneado(p);
                 const accion = p.accionAplicada || "No trabajado";
@@ -2849,8 +2937,9 @@
                 <body>
                     <table border="1">
                         <tr><th colspan="8" style="background:#E4007C; color:#FFFFFF; font-size:14px;">LA COMER EN TU CASA — REPORTE DE CONTROL & ABASTO</th></tr>
-                        <tr><td><strong>Folio</strong></td><td style="mso-number-format:'\\@';">#${folioFmt}</td><td><strong>Departamento</strong></td><td>${escaparHTML(item.depto)}</td><td><strong>Estatus</strong></td><td>${escaparHTML(item.estatusGerencia || "Finalizado")}</td><td><strong>Urgente</strong></td><td>${Boolean(item.origenSeguimientoId || item.esUrgente) ? "Sí" : "No"}</td></tr>
-                        <tr><td><strong>Creación</strong></td><td>${escaparHTML(item.fechaCreacion || "-")}</td><td><strong>Trabajado por</strong></td><td>${escaparHTML(item.usuarioTrabajo || "-")}</td><td><strong>Validado el</strong></td><td>${escaparHTML(item.validadoEn || "-")}</td><td><strong>Validado por</strong></td><td>${escaparHTML(item.validadoPor || "-")}</td></tr>
+                        <tr><td><strong>Folio</strong></td><td style="mso-number-format:'\\@';">#${folioFmt}</td><td><strong>Departamento</strong></td><td>${escaparHTML(item.depto)}</td><td><strong>Estatus</strong></td><td>${escaparHTML(item.estatusGerencia || "Finalizado")}</td><td><strong>Urgente</strong></td><td>${esReporteUrgente(item) ? "Sí" : "No"}</td></tr>
+                        <tr><td><strong>Creación</strong></td><td>${escaparHTML(item.fechaCreacion || "-")}</td><td><strong>Trabajado por</strong></td><td>${escaparHTML(item.usuarioTrabajo || "-")}</td><td><strong>N° Emp. Trabajó</strong></td><td style="mso-number-format:'\\@';">${escaparHTML(empTrab)}</td><td><strong>Validado el</strong></td><td>${escaparHTML(item.validadoEn || "-")}</td></tr>
+                        <tr><td><strong>Validado por</strong></td><td>${escaparHTML(item.validadoPor || "-")}</td><td><strong>N° Emp. Validó</strong></td><td style="mso-number-format:'\\@';">${escaparHTML(empVal)}</td><td colspan="4"></td></tr>
                         <tr><td colspan="8"></td></tr>
                         <tr style="background:#f1f3f4; font-weight:bold;">
                             <th>#</th>
@@ -2952,8 +3041,10 @@
             listaFiltrada.forEach(({ item, idxOriginal }) => {
                 const folioFormateado = formatearNumeroReporte(item.id);
                 const etiquetaMesAno = escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)));
-                const esUrgente = Boolean(item.origenSeguimientoId || item.esUrgente);
+                const esUrgente = esReporteUrgente(item);
                 const badgeUrgente = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
+                const empTrab = escaparHTML(item.empleadoTrabajo || obtenerEmpleadoTrabajoSub(item));
+                const empVal = escaparHTML(item.empleadoValidacion || "Sin registro");
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
@@ -2994,9 +3085,9 @@
                                 <div><strong>Periodo:</strong> ${etiquetaMesAno}</div>
                                 <div><strong>Creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
                                 <div><strong>Estatus:</strong> ${escaparHTML(item.estatusGerencia || "Finalizado")}</div>
-                                <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")}</div>
+                                <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")} · <strong>N° Empleado:</strong> ${empTrab}</div>
                                 <div><strong>Validado el:</strong> ${escaparHTML(item.validadoEn || "-")}</div>
-                                <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")}</div>
+                                <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")} · <strong>N° Empleado:</strong> ${empVal}</div>
                                 <div><strong>Artículos registrados:</strong> ${item.productos.length}</div>
                             </div>
                             <div class="historial-items-list">${detalleProds}</div>
@@ -3052,6 +3143,7 @@
             window.carpetasDeptoList = window.carpetasDeptoList.filter(c => !c.seleccionadoParaEliminar);
             modoSeleccionEliminacionActivo = false;
             await sincronizarAbastoMensual(true);
+            evaluarAlertasReportesNuevos(false);
             guardarEstadoCompleto();
             cerrarModalConfirmacionEliminar();
             renderizarReportesActivosGUI();
@@ -3112,7 +3204,7 @@
             const durBase = Number(sub.duracionMs || DURACION_CONTADOR_DEFECTO_MS);
             const deptoEsc = escaparHTML(sub.depto);
             const subIdEsc = escaparHTML(sub.id);
-            const esUrgente = Boolean(sub.origenSeguimientoId || sub.esUrgente);
+            const esUrgente = esReporteUrgente(sub);
             const badgeUrgenteHeader = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
             const timerClickAttr = esUsuarioAdmin() && sub.estado === 'activo'
                 ? `onclick="abrirModalContadorAdmin('${deptoEsc}', '${subIdEsc}')" title="Clic para ajustar cronómetro"`
@@ -3215,6 +3307,7 @@
             const sub = obtenerSubreporteActual();
             if (!sub || !puedeEditarSubreporte(sub)) return;
             if (sub.productos[indexProd]) {
+                const empActual = sesionActualGlobal ? String(sesionActualGlobal.empleado || "") : "";
                 const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
                 sub.productos[indexProd].accionAplicada = opcion;
                 if (esPorEscaneo) {
@@ -3222,14 +3315,16 @@
                     sub.productos[indexProd].respuestaGerencia = "";
                 }
                 sub.productos[indexProd].trabajadoPor = usuarioActual;
+                sub.productos[indexProd].empleadoTrabajo = empActual;
                 if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
+                if (empActual) sub.empleadoTrabajo = empActual;
                 const prod = sub.productos[indexProd];
                 await sincronizarAbastoMensual(true);
                 guardarEstadoCompleto();
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
                 if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion, prod.escaneado, usuarioActual); } catch (e) {}
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion, prod.escaneado, usuarioActual, empActual); } catch (e) {}
                 }
             }
         }
@@ -3241,6 +3336,7 @@
                 sub.productos[indexProd].accionAplicada = null;
                 sub.productos[indexProd].escaneado = false;
                 sub.productos[indexProd].trabajadoPor = "";
+                sub.productos[indexProd].empleadoTrabajo = "";
                 sub.productos[indexProd].respuestaGerencia = "🚫";
                 const prod = sub.productos[indexProd];
                 await sincronizarAbastoMensual(true);
@@ -3248,7 +3344,7 @@
                 renderizarDetalleCarpetaAbierta();
                 renderizarReportesActivosGUI();
                 if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false, ""); } catch (e) {}
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false, "", ""); } catch (e) {}
                 }
             }
         }
