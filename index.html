@@ -33,6 +33,7 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes logoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
         @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+        @keyframes alertPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.65); } 50% { transform: scale(1.15); box-shadow: 0 0 0 5px rgba(217, 48, 37, 0); } }
         .login-wrapper { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; background-color: var(--pink-transparent-50); }
         .login-card { background: var(--card-bg); padding: 30px 25px 20px 25px; border-radius: 20px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; }
         .logo-container { display: inline-block; background-color: var(--mexican-pink); color: white; font-weight: bold; font-size: 26px; padding: 10px 18px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.3); letter-spacing: 1px; align-self: center; }
@@ -52,7 +53,11 @@
         #dashboard { display: none; width: 100%; min-height: 100vh; flex-direction: column; flex-grow: 1; }
         .header-bar { background-color: var(--mexican-pink); height: 65px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); position: sticky; top: 0; z-index: 100; }
         .header-left { display: flex; align-items: center; gap: 15px; z-index: 105; }
-        .menu-btn { background: none; border: none; color: white; font-size: 26px; cursor: pointer; padding: 5px; }
+        .menu-btn { position: relative; background: none; border: none; color: white; font-size: 26px; cursor: pointer; padding: 5px; display: inline-flex; align-items: center; justify-content: center; }
+        .nav-alert-dot { display: none; width: 10px; height: 10px; border-radius: 50%; background-color: #ff1744; border: 2px solid #ffffff; flex-shrink: 0; animation: alertPulse 1.8s infinite; }
+        .nav-alert-dot.active { display: inline-block; }
+        .menu-btn .nav-alert-dot { position: absolute; top: 3px; right: 2px; width: 11px; height: 11px; border-color: var(--mexican-pink); background-color: #ffeb3b; box-shadow: 0 0 0 2px #d93025; }
+        .menu-item.selected .nav-alert-dot { background-color: #ffffff; border-color: #d93025; }
         .header-title { color: white; font-size: 18px; font-weight: bold; }
         .profile-container { position: relative; z-index: 1100; }
         .profile-btn { width: 44px; height: 44px; border-radius: 50%; background-color: white; border: 2px solid rgba(255, 255, 255, 0.9); cursor: pointer; overflow: hidden; padding: 0; }
@@ -71,9 +76,10 @@
         .sidebar-header .logo-container { margin-bottom: 0; font-size: 18px; padding: 8px 12px; background-color: white; color: var(--mexican-pink); box-shadow: none; }
         .sidebar-header-text { font-size: 13px; font-weight: bold; line-height: 1.3; }
         .menu-list { list-style: none; padding: 10px 0; overflow-y: auto; flex-grow: 1; }
-        .menu-item { padding: 14px 20px 14px 24px; font-size: 14px; font-weight: 600; color: var(--text-color); cursor: pointer; margin: 2px 10px; border-radius: 10px; transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between; }
+        .menu-item { padding: 14px 20px 14px 24px; font-size: 14px; font-weight: 600; color: var(--text-color); cursor: pointer; margin: 2px 10px; border-radius: 10px; transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .menu-item:hover { background-color: var(--pink-transparent-30); color: var(--mexican-pink); }
         .menu-item.selected { background-color: var(--mexican-pink); color: #ffffff; font-weight: bold; }
+        .menu-label-group { display: inline-flex; align-items: center; gap: 8px; }
         .arrow-indicator { font-size: 11px; transition: transform 0.3s ease; }
         .menu-item.open .arrow-indicator { transform: rotate(90deg); }
         .submenu-list { list-style: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background-color: #f9f9f9; margin: 0 10px; border-radius: 8px; }
@@ -116,6 +122,8 @@
         .btn-finalizar-reporte { background-color: #137333; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-finalizar-reporte:disabled { background-color: #9aa0a6; cursor: not-allowed; opacity: 0.75; }
         .btn-validar-acciones { background-color: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-export-pdf { background-color: #c5221f; color: white; border: none; padding: 7px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-export-excel { background-color: #137333; color: white; border: none; padding: 7px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .filter-select { padding: 7px 10px; border-radius: 8px; border: 1px solid #dadce0; font-size: 12px; font-weight: 600; color: var(--label-color); background-color: #fff; width: auto; max-width: 100%; }
         .metric-month-select { padding: 3px 6px; border-radius: 6px; border: 1px solid #dadce0; font-size: 10px; font-weight: 600; color: var(--text-color); background-color: #f8f9fa; width: 100%; max-width: 120px; margin-top: 5px; cursor: pointer; }
         .historial-filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; }
@@ -170,11 +178,13 @@
         .btn-global-delete-admin { background-color: #c5221f; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(197,34,31,0.25); }
         .reason-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 10500; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
         .reason-modal.active { opacity: 1; visibility: visible; }
-        .reason-modal-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 380px; text-align: center; }
+        .reason-modal-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .reason-btn { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: 1px solid #dadce0; font-weight: bold; cursor: pointer; font-size: 11px; background: #f8f9fa; color: var(--text-color); transition: 0.2s; text-align: left; display: flex; align-items: center; gap: 8px; }
         .reason-btn:hover { background: var(--pink-transparent-30); border-color: var(--mexican-pink); color: var(--mexican-pink); }
         .crono-display-box { background: #111827; color: #f9fafb; border-radius: 12px; padding: 14px 10px; margin-bottom: 14px; border: 2px solid #1a73e8; box-shadow: inset 0 2px 8px rgba(0,0,0,0.45); }
+        .crono-display-box.urgente-theme { border-color: #c5221f; }
         .crono-display-labels { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #93c5fd; margin-bottom: 6px; font-weight: bold; }
+        .crono-display-box.urgente-theme .crono-display-labels { color: #fca5a5; }
         .crono-display-digits { font-family: 'Courier New', monospace; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; color: #ffffff; }
         .crono-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
         .crono-unit-card { background: #f8f9fa; border: 1px solid #dadce0; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; }
@@ -202,6 +212,7 @@
         .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
         .historial-card.open .historial-body { display: block; }
         .historial-meta { font-size: 12px; color: var(--label-color); line-height: 1.5; margin-bottom: 12px; }
+        .historial-export-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
         .historial-items-list { display: flex; flex-direction: column; gap: 8px; background: #f8f9fa; padding: 12px; border-radius: 10px; border: 1px solid #eceff1; }
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
         .locked-banner { background: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 14px; line-height: 1.5; }
@@ -239,9 +250,9 @@
     </div>
     <div id="timerEditModal" class="reason-modal">
         <div class="reason-modal-box" style="max-width: 410px;">
-            <h3 style="margin-bottom: 6px; color: #1a73e8;">⏱️ Cronómetro de Cuenta Regresiva</h3>
-            <p id="timerModalSubinfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 12px;">Ajusta el tiempo restante del reporte:</p>
-            <div class="crono-display-box">
+            <h3 id="timerModalTitle" style="margin-bottom: 6px; color: #1a73e8;">⏱️ Cronómetro de Cuenta Regresiva</h3>
+            <p id="timerModalSubinfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 12px; line-height: 1.4;">Ajusta el tiempo restante del reporte:</p>
+            <div id="cronoDisplayBox" class="crono-display-box">
                 <div class="crono-display-labels">Días : Horas : Minutos : Segundos</div>
                 <div id="cronometroLecturaDigital" class="crono-display-digits">01:12:00:00</div>
             </div>
@@ -273,29 +284,20 @@
             </div>
             <div style="display: flex; gap: 10px;">
                 <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="cerrarModalContadorAdmin()">Cancelar</button>
-                <button class="btn-primary" style="background: #1a73e8; color: white; margin-top: 0;" onclick="guardarNuevaCuentaRegresivaAdmin()">Aplicar Tiempo</button>
+                <button id="btnConfirmarCronometro" class="btn-primary" style="background: #1a73e8; color: white; margin-top: 0;" onclick="confirmarModalCronometro()">Aplicar Tiempo</button>
             </div>
         </div>
     </div>
-    <div id="seguimientoDiasModal" class="reason-modal">
-        <div class="reason-modal-box" style="max-width: 390px;">
-            <h3 style="margin-bottom: 6px; color: #c5221f;">🚨 Nuevo Reporte Urgente</h3>
-            <p id="seguimientoModalInfo" style="font-size: 12px; color: var(--label-color); margin-bottom: 14px; line-height: 1.4;">
-                Se detectaron artículos sin escanear. Define días y horas para el nuevo reporte:
+    <div id="nuevoReporteAlertaModal" class="reason-modal">
+        <div class="reason-modal-box" style="max-width: 400px;">
+            <div style="font-size: 34px; margin-bottom: 6px;">🔔</div>
+            <h3 style="margin-bottom: 6px; color: var(--mexican-pink);">Nuevo Reporte Asignado</h3>
+            <p id="nuevoReporteAlertaTexto" style="font-size: 13px; color: var(--text-color); margin-bottom: 16px; line-height: 1.45;">
+                Tienes reportes activos pendientes de atención en tu departamento.
             </p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; text-align: left;">
-                <div>
-                    <label for="inputSeguimientoDias">DÍAS</label>
-                    <input type="number" id="inputSeguimientoDias" min="0" max="365" step="1" value="1" style="text-align: center; font-weight: bold;">
-                </div>
-                <div>
-                    <label for="inputSeguimientoHoras">HORAS</label>
-                    <input type="number" id="inputSeguimientoHoras" min="0" max="23" step="1" value="0" style="text-align: center; font-weight: bold;">
-                </div>
-            </div>
             <div style="display: flex; gap: 10px;">
-                <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="cerrarModalSeguimientoDias()">Cancelar</button>
-                <button class="btn-primary" style="background: #137333; color: white; margin-top: 0;" onclick="confirmarValidacionConSeguimiento()">Validar y Crear</button>
+                <button class="btn-primary" style="background: #5f6368; color: white; margin-top: 0;" onclick="aceptarAlertaNuevoReporte()">Aceptar</button>
+                <button class="btn-primary" style="background: var(--mexican-pink); color: white; margin-top: 0;" onclick="irAReportesDesdeAlerta()">⚡ Ir a reportes</button>
             </div>
         </div>
     </div>
@@ -382,7 +384,10 @@
     <div id="dashboard">
         <header class="header-bar">
             <div class="header-left">
-                <button class="menu-btn" id="menuToggle" aria-label="Abrir Menú">☰</button>
+                <button class="menu-btn" id="menuToggle" aria-label="Abrir Menú">
+                    ☰
+                    <span class="nav-alert-dot" id="hamburgerAlertDot"></span>
+                </button>
                 <div class="header-title" id="headerTitleDisplay">Inicio</div>
             </div>
             <div class="profile-container">
@@ -408,22 +413,40 @@
                 <div class="sidebar-header-text">La Comer en tu Casa:<br>Control & Abasto</div>
             </div>
             <ul class="menu-list">
-                <li class="menu-item selected" data-section="inicio" onclick="cambiarSeccion('inicio', 'Inicio', this)">Inicio</li>
-                <li class="menu-item" data-section="departamento" onclick="cambiarSeccion('departamento', 'Mi departamento', this)">Mi departamento</li>
-                <li class="menu-item" data-section="indicadores" onclick="cambiarSeccion('indicadores', 'Indicadores', this)">Indicadores</li>
-                <li class="menu-item" id="menuReportesToggle" onclick="toggleSubmenuReportes(event)">
-                    <span>Reportes</span><span class="arrow-indicator">▶</span>
+                <li class="menu-item selected" data-section="inicio" onclick="cambiarSeccion('inicio', 'Inicio', this)">
+                    <span class="menu-label-group"><span>Inicio</span><span class="nav-alert-dot" data-alert-section="inicio"></span></span>
+                </li>
+                <li class="menu-item" data-section="departamento" onclick="cambiarSeccion('departamento', 'Mi departamento', this)">
+                    <span class="menu-label-group"><span>Mi departamento</span><span class="nav-alert-dot" data-alert-section="departamento"></span></span>
+                </li>
+                <li class="menu-item" data-section="indicadores" onclick="cambiarSeccion('indicadores', 'Indicadores', this)">
+                    <span class="menu-label-group"><span>Indicadores</span><span class="nav-alert-dot" data-alert-section="indicadores"></span></span>
+                </li>
+                <li class="menu-item" id="menuReportesToggle" data-section="reportes" onclick="toggleSubmenuReportes(event)">
+                    <span class="menu-label-group"><span>Reportes</span><span class="nav-alert-dot" data-alert-section="reportes"></span></span>
+                    <span class="arrow-indicator">▶</span>
                 </li>
                 <ul class="submenu-list" id="submenuReportes">
                     <li class="submenu-item active" id="subitemAltaReportes" data-subreporte="alta-reportes" onclick="seleccionarSubreporte('alta-reportes', 'Alta de reportes', this)">
-                        <span>📝 Alta de reportes</span><span id="lockBadgeAlta"></span>
+                        <span class="menu-label-group"><span>📝 Alta de reportes</span><span class="nav-alert-dot" data-alert-sub="alta-reportes"></span></span>
+                        <span id="lockBadgeAlta"></span>
                     </li>
-                    <li class="submenu-item" data-subreporte="reportes-activos" onclick="seleccionarSubreporte('reportes-activos', 'Reportes activos', this)">⚡ Reportes activos</li>
-                    <li class="submenu-item" data-subreporte="historial-reportes" onclick="seleccionarSubreporte('historial-reportes', 'Historial', this)">📜 Historial</li>
+                    <li class="submenu-item" id="subitemReportesActivos" data-subreporte="reportes-activos" onclick="seleccionarSubreporte('reportes-activos', 'Reportes activos', this)">
+                        <span class="menu-label-group"><span>⚡ Reportes activos</span><span class="nav-alert-dot" data-alert-sub="reportes-activos"></span></span>
+                    </li>
+                    <li class="submenu-item" id="subitemHistorialReportes" data-subreporte="historial-reportes" onclick="seleccionarSubreporte('historial-reportes', 'Historial', this)">
+                        <span class="menu-label-group"><span>📜 Historial</span><span class="nav-alert-dot" data-alert-sub="historial-reportes"></span></span>
+                    </li>
                 </ul>
-                <li class="menu-item" data-section="nps-casos" onclick="cambiarSeccion('nps-casos', 'NPS y Casos', this)">NPS y Casos</li>
-                <li class="menu-item" data-section="saber-mas" onclick="cambiarSeccion('saber-mas', 'Saber más', this)">Saber más</li>
-                <li class="menu-item" data-section="ayuda" onclick="cambiarSeccion('ayuda', 'Ayuda', this)">Ayuda</li>
+                <li class="menu-item" data-section="nps-casos" onclick="cambiarSeccion('nps-casos', 'NPS y Casos', this)">
+                    <span class="menu-label-group"><span>NPS y Casos</span><span class="nav-alert-dot" data-alert-section="nps-casos"></span></span>
+                </li>
+                <li class="menu-item" data-section="saber-mas" onclick="cambiarSeccion('saber-mas', 'Saber más', this)">
+                    <span class="menu-label-group"><span>Saber más</span><span class="nav-alert-dot" data-alert-section="saber-mas"></span></span>
+                </li>
+                <li class="menu-item" data-section="ayuda" onclick="cambiarSeccion('ayuda', 'Ayuda', this)">
+                    <span class="menu-label-group"><span>Ayuda</span><span class="nav-alert-dot" data-alert-section="ayuda"></span></span>
+                </li>
             </ul>
         </nav>
         <main class="main-content">
@@ -536,7 +559,7 @@
 
                     <div id="subpane-historial-reportes" class="report-subpane">
                         <h3 style="font-size: 16px; font-weight: bold; color: #111;">📜 Historial de Reportes Validados</h3>
-                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 12px;">Fichas desplegables de verificación por reporte validado.</p>
+                        <p style="margin-top: 4px; color: var(--label-color); font-size: 13px; margin-bottom: 12px;">Fichas desplegables de verificación y descarga en PDF o Excel.</p>
                         <div class="historial-filters-bar">
                             <select class="filter-select" id="filtroHistorialMesAno" onchange="renderizarHistorialGUI()">
                                 <option value="todos">Mes, año (todos)</option>
@@ -637,6 +660,7 @@
             window.carpetasDeptoList = carpetas;
             if (typeof evaluarVencimientosAutomaticos === "function") evaluarVencimientosAutomaticos();
             if (typeof sincronizarAbastoMensual === "function") sincronizarAbastoMensual();
+            if (typeof evaluarAlertasReportesNuevos === "function") evaluarAlertasReportesNuevos(false);
             if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
             if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
             if (window.contextoCarpetaAbierta && typeof renderizarDetalleCarpetaAbierta === "function") {
@@ -956,11 +980,143 @@
         window.contextoCarpetaAbierta = null;
         let mesAbastoSeleccionado = 'actual';
         let departamentoSeleccionadoActual = null;
-        let subreporteEdicionContador = null;
-        let validacionPendienteContexto = null;
+        let contextoModalCronometro = null;
         let indexProductoReporteError = null;
         let contextoEscanerActual = 'alta';
         let modoSeleccionEliminacionActivo = false;
+        let modalAlertaLoginMostradoEnEstaCarga = false;
+
+        window.alertasNavegacionState = {
+            secciones: {
+                inicio: false,
+                departamento: false,
+                indicadores: false,
+                reportes: false,
+                'nps-casos': false,
+                'saber-mas': false,
+                ayuda: false
+            },
+            subreportes: {
+                'alta-reportes': false,
+                'reportes-activos': false,
+                'historial-reportes': false
+            }
+        };
+
+        function actualizarIndicadoresAlertaDOM() {
+            const haySubreportesAlertados = Object.values(window.alertasNavegacionState.subreportes).some(Boolean);
+            window.alertasNavegacionState.secciones.reportes = haySubreportesAlertados;
+
+            Object.keys(window.alertasNavegacionState.subreportes).forEach(subId => {
+                const dot = document.querySelector(`[data-alert-sub="${subId}"]`);
+                if (dot) dot.classList.toggle('active', Boolean(window.alertasNavegacionState.subreportes[subId]));
+            });
+
+            Object.keys(window.alertasNavegacionState.secciones).forEach(secId => {
+                const dot = document.querySelector(`[data-alert-section="${secId}"]`);
+                if (dot) dot.classList.toggle('active', Boolean(window.alertasNavegacionState.secciones[secId]));
+            });
+
+            const hayCualquierAlerta = Object.values(window.alertasNavegacionState.secciones).some(Boolean) || haySubreportesAlertados;
+            const burgerDot = document.getElementById('hamburgerAlertDot');
+            if (burgerDot) burgerDot.classList.toggle('active', hayCualquierAlerta);
+        }
+
+        function configurarAlertaSeccion(seccionId, activo) {
+            if (!Object.prototype.hasOwnProperty.call(window.alertasNavegacionState.secciones, seccionId)) return;
+            window.alertasNavegacionState.secciones[seccionId] = Boolean(activo);
+            actualizarIndicadoresAlertaDOM();
+        }
+
+        function configurarAlertaSubreporte(subId, activo) {
+            if (!Object.prototype.hasOwnProperty.call(window.alertasNavegacionState.subreportes, subId)) return;
+            window.alertasNavegacionState.subreportes[subId] = Boolean(activo);
+            actualizarIndicadoresAlertaDOM();
+        }
+
+        function obtenerClaveReportesVistosUsuario() {
+            if (!sesionActualGlobal || !sesionActualGlobal.empleado) return null;
+            return `lcc_reportes_vistos_${sesionActualGlobal.empleado}`;
+        }
+
+        function leerIdsReportesVistosUsuario() {
+            const clave = obtenerClaveReportesVistosUsuario();
+            if (!clave) return [];
+            try {
+                const raw = localStorage.getItem(clave);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarIdsReportesVistosUsuario(idsArr) {
+            const clave = obtenerClaveReportesVistosUsuario();
+            if (!clave) return;
+            try {
+                localStorage.setItem(clave, JSON.stringify([...new Set(idsArr)]));
+            } catch (e) {}
+        }
+
+        function obtenerReportesNuevosSinVerUsuario() {
+            if (!sesionActualGlobal || !validarEstructuraSesion(sesionActualGlobal)) return [];
+            const vistos = leerIdsReportesVistosUsuario();
+            const nuevos = [];
+            window.carpetasDeptoList.forEach(carpeta => {
+                if (!puedeVerCarpetaActiva(carpeta.depto)) return;
+                (carpeta.subreportes || []).forEach(sub => {
+                    if (sub.estado === 'activo' && !vistos.includes(sub.id)) {
+                        nuevos.push(sub);
+                    }
+                });
+            });
+            return nuevos;
+        }
+
+        function marcarReportesActivosComoVistosUsuario() {
+            const vistos = leerIdsReportesVistosUsuario();
+            window.carpetasDeptoList.forEach(carpeta => {
+                if (!puedeVerCarpetaActiva(carpeta.depto)) return;
+                (carpeta.subreportes || []).forEach(sub => {
+                    if (sub.estado === 'activo' && !vistos.includes(sub.id)) {
+                        vistos.push(sub.id);
+                    }
+                });
+            });
+            guardarIdsReportesVistosUsuario(vistos);
+            configurarAlertaSubreporte('reportes-activos', false);
+        }
+
+        function evaluarAlertasReportesNuevos(forzarModalInicio = false) {
+            const nuevos = obtenerReportesNuevosSinVerUsuario();
+            const hayNuevos = nuevos.length > 0;
+            configurarAlertaSubreporte('reportes-activos', hayNuevos);
+
+            if (hayNuevos && (forzarModalInicio || !modalAlertaLoginMostradoEnEstaCarga)) {
+                modalAlertaLoginMostradoEnEstaCarga = true;
+                const urgentesCount = nuevos.filter(s => Boolean(s.origenSeguimientoId || s.esUrgente)).length;
+                const deptoTxt = escaparHTML(sesionActualGlobal ? sesionActualGlobal.departamento : "");
+                const detalleUrg = urgentesCount > 0 ? ` (${urgentesCount} marcado(s) como 🚨 URGENTE)` : "";
+                const textoEl = document.getElementById('nuevoReporteAlertaTexto');
+                if (textoEl) {
+                    textoEl.innerHTML = `Se detectaron <strong>${nuevos.length}</strong> reporte(s) activo(s) nuevo(s)${detalleUrg} para <strong>${deptoTxt}</strong>.`;
+                }
+                abrirModal('nuevoReporteAlertaModal');
+            }
+        }
+
+        function aceptarAlertaNuevoReporte() {
+            cerrarModal('nuevoReporteAlertaModal');
+        }
+
+        function irAReportesDesdeAlerta() {
+            cerrarModal('nuevoReporteAlertaModal');
+            const elSub = document.getElementById('subitemReportesActivos');
+            document.getElementById('menuReportesToggle')?.classList.add('open');
+            document.getElementById('submenuReportes')?.classList.add('open');
+            seleccionarSubreporte('reportes-activos', 'Reportes activos', elSub);
+        }
 
         function guardarVistaRecarga(vistaData) {
             if (!vistaData || typeof vistaData !== "object") return;
@@ -1277,7 +1433,7 @@
             }
         }
 
-        function verificarSesionGuardada() {
+        function verificarSesionGuardada(esInicioSesionManual = false) {
             const sesionGuardada = localStorage.getItem('lcc_sesion');
             const activeOwner = localStorage.getItem('lcc_active_tab_owner');
             if (sesionGuardada && activeOwner === tabId) {
@@ -1308,6 +1464,7 @@
                     actualizarRestriccionesRol();
                     restaurarVistaGuardadaEnRecarga();
                     cargarDatosPersistidos(datos.empleado);
+                    evaluarAlertasReportesNuevos(esInicioSesionManual);
                     iniciarControlInactividad();
                     cargarEvaluacionesNPS();
                 } catch (e) { localStorage.removeItem('lcc_sesion'); }
@@ -1405,7 +1562,7 @@
         }
 
         cargarDepartamentos();
-        verificarSesionGuardada();
+        verificarSesionGuardada(false);
 
         function toggleMenu() { if (profileDropdown) profileDropdown.classList.remove('active'); sidebar.classList.toggle('active'); }
         if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
@@ -1440,7 +1597,10 @@
             if (targetPane) targetPane.classList.add('active');
             guardarVistaRecarga({ seccion: 'reportes', titulo: tituloCompleto, subreporte: subId });
             if (subId === 'alta-reportes') actualizarRestriccionesRol();
-            if (subId === 'reportes-activos') renderizarReportesActivosGUI();
+            if (subId === 'reportes-activos') {
+                marcarReportesActivosComoVistosUsuario();
+                renderizarReportesActivosGUI();
+            }
             if (subId === 'historial-reportes') renderizarHistorialGUI();
             cerrarTodo();
         }
@@ -1451,6 +1611,9 @@
             document.querySelectorAll('.section-pane').forEach(pane => pane.classList.remove('active'));
             const paneActivo = document.getElementById(`pane-${nombreSeccion}`);
             if (paneActivo) paneActivo.classList.add('active');
+            if (nombreSeccion !== 'reportes' && window.alertasNavegacionState.secciones[nombreSeccion]) {
+                configurarAlertaSeccion(nombreSeccion, false);
+            }
             if (guardar) {
                 guardarVistaRecarga({ seccion: nombreSeccion, titulo: tituloFranja, subreporte: null });
             }
@@ -1921,6 +2084,7 @@
                 listaRevisadosGlobal = [];
                 modoSeleccionEliminacionActivo = false;
                 await sincronizarAbastoMensual(true);
+                evaluarAlertasReportesNuevos(false);
                 guardarEstadoCompleto();
                 renderizarVistaActual();
                 renderizarReportesActivosGUI();
@@ -1981,46 +2145,81 @@
             refrescarVistaCronometro();
         }
 
+        function abrirModalCronometroUnificado({ modo, depto, idSubreporte, totalSegInicial, cantidadNoEscaneados = 0 }) {
+            contextoModalCronometro = { modo, depto, idSubreporte };
+            const titleEl = document.getElementById('timerModalTitle');
+            const subinfoEl = document.getElementById('timerModalSubinfo');
+            const displayBox = document.getElementById('cronoDisplayBox');
+            const btnConfirmar = document.getElementById('btnConfirmarCronometro');
+
+            if (modo === 'urgente') {
+                titleEl.textContent = "🚨 Cronómetro de Reporte Urgente";
+                titleEl.style.color = "#c5221f";
+                subinfoEl.textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}): hay ${cantidadNoEscaneados} artículo(s) sin escanear. Configura el tiempo límite:`;
+                displayBox.classList.add('urgente-theme');
+                btnConfirmar.style.background = "#137333";
+                btnConfirmar.textContent = "Validar y Crear";
+            } else {
+                titleEl.textContent = "⏱️ Cronómetro de Cuenta Regresiva";
+                titleEl.style.color = "#1a73e8";
+                subinfoEl.textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) — Ajusta el tiempo restante:`;
+                displayBox.classList.remove('urgente-theme');
+                btnConfirmar.style.background = "#1a73e8";
+                btnConfirmar.textContent = "Aplicar Tiempo";
+            }
+
+            const segs = Math.max(0, Math.floor(Number(totalSegInicial) || 0));
+            document.getElementById('cronoDias').value = Math.floor(segs / 86400);
+            document.getElementById('cronoHoras').value = Math.floor((segs % 86400) / 3600);
+            document.getElementById('cronoMinutos').value = Math.floor((segs % 3600) / 60);
+            document.getElementById('cronoSegundos').value = segs % 60;
+            refrescarVistaCronometro();
+            abrirModal('timerEditModal');
+        }
+
         function abrirModalContadorAdmin(depto, idSubreporte) {
             if (!esUsuarioAdmin()) return;
             const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
             const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
-            subreporteEdicionContador = { depto, idSubreporte };
-            document.getElementById('timerModalSubinfo').textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto})`;
-
             const infoRestante = sub ? formatearContadorRestante(sub) : { restanteMs: DURACION_CONTADOR_DEFECTO_MS };
             const totalSeg = infoRestante.restanteMs > 0
                 ? Math.floor(infoRestante.restanteMs / 1000)
                 : Math.floor(DURACION_CONTADOR_DEFECTO_MS / 1000);
 
-            document.getElementById('cronoDias').value = Math.floor(totalSeg / 86400);
-            document.getElementById('cronoHoras').value = Math.floor((totalSeg % 86400) / 3600);
-            document.getElementById('cronoMinutos').value = Math.floor((totalSeg % 3600) / 60);
-            document.getElementById('cronoSegundos').value = totalSeg % 60;
-            refrescarVistaCronometro();
-            abrirModal('timerEditModal');
+            abrirModalCronometroUnificado({
+                modo: 'editar',
+                depto,
+                idSubreporte,
+                totalSegInicial: totalSeg
+            });
         }
 
         function cerrarModalContadorAdmin() {
-            subreporteEdicionContador = null;
+            contextoModalCronometro = null;
             cerrarModal('timerEditModal');
         }
 
-        async function guardarNuevaCuentaRegresivaAdmin() {
-            if (!subreporteEdicionContador || !esUsuarioAdmin()) return;
+        async function confirmarModalCronometro() {
+            if (!contextoModalCronometro) return;
             const { dias, horas, minutos, segundos } = leerValoresCronometroModal();
             const duracionMs = ((dias * 86400) + (horas * 3600) + (minutos * 60) + segundos) * 1000;
             if (duracionMs <= 0) {
                 alert("Configura un tiempo mayor a 0 segundos en el cronómetro.");
                 return;
             }
-            const { depto, idSubreporte } = subreporteEdicionContador;
-            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
-            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
-            if (!sub) {
-                cerrarModalContadorAdmin();
+
+            const { modo, depto, idSubreporte } = contextoModalCronometro;
+            cerrarModalContadorAdmin();
+
+            if (modo === 'urgente') {
+                await ejecutarValidacionYArchivado(depto, idSubreporte, duracionMs);
                 return;
             }
+
+            if (!esUsuarioAdmin()) return;
+            const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
+            const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
+            if (!sub) return;
 
             sub.creadoEnMs = Date.now();
             sub.duracionMs = duracionMs;
@@ -2028,7 +2227,6 @@
             sub.finalizadoPorTiempo = false;
             sub.estatusGerencia = null;
 
-            cerrarModalContadorAdmin();
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             if (window.contextoCarpetaAbierta && window.contextoCarpetaAbierta.idSubreporte === idSubreporte) {
@@ -2425,11 +2623,6 @@
             };
         }
 
-        function cerrarModalSeguimientoDias() {
-            validacionPendienteContexto = null;
-            cerrarModal('seguimientoDiasModal');
-        }
-
         async function ejecutarValidacionYArchivado(depto, idSubreporte, duracionSeguimientoMs = 0) {
             const carpeta = window.carpetasDeptoList.find(c => c.depto === depto);
             const sub = carpeta ? carpeta.subreportes.find(s => s.id === idSubreporte) : null;
@@ -2483,6 +2676,7 @@
             }
 
             await sincronizarAbastoMensual(true);
+            evaluarAlertasReportesNuevos(false);
             guardarEstadoCompleto();
             renderizarReportesActivosGUI();
             renderizarHistorialGUI();
@@ -2494,20 +2688,6 @@
                 try { await window.validarYEnviarAHistorialEnFirebase(itemHist, itemHist.validadoPor); } catch (e) {}
             }
             ocultarLoader();
-        }
-
-        async function confirmarValidacionConSeguimiento() {
-            if (!validacionPendienteContexto) return;
-            const dias = Math.max(0, parseInt(document.getElementById('inputSeguimientoDias')?.value || '0', 10) || 0);
-            const horas = Math.max(0, Math.min(23, parseInt(document.getElementById('inputSeguimientoHoras')?.value || '0', 10) || 0));
-            const duracionMs = ((dias * 24) + horas) * 3600 * 1000;
-            if (duracionMs <= 0) {
-                alert("Ingresa al menos 1 día o 1 hora para el nuevo reporte.");
-                return;
-            }
-            const { depto, idSubreporte } = validacionPendienteContexto;
-            cerrarModalSeguimientoDias();
-            await ejecutarValidacionYArchivado(depto, idSubreporte, duracionMs);
         }
 
         async function validarAccionesReporte(depto, idSubreporte) {
@@ -2524,17 +2704,180 @@
 
             const noEscaneados = (sub.productos || []).filter(p => !esProductoEscaneado(p));
             if (noEscaneados.length > 0) {
-                validacionPendienteContexto = { depto, idSubreporte };
-                document.getElementById('seguimientoModalInfo').textContent =
-                    `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}): hay ${noEscaneados.length} artículo(s) sin escanear. Define días y horas para el nuevo reporte urgente:`;
-                document.getElementById('inputSeguimientoDias').value = "1";
-                document.getElementById('inputSeguimientoHoras').value = "0";
-                abrirModal('seguimientoDiasModal');
+                abrirModalCronometroUnificado({
+                    modo: 'urgente',
+                    depto,
+                    idSubreporte,
+                    totalSegInicial: 86400,
+                    cantidadNoEscaneados: noEscaneados.length
+                });
                 return;
             }
 
             if (!confirm(`¿Validar las acciones del reporte #${formatearNumeroReporte(idSubreporte)} (${depto}) y enviarlo a Historial?`)) return;
             await ejecutarValidacionYArchivado(depto, idSubreporte, 0);
+        }
+
+        function exportarHistorialReportePDF(indexHistorial) {
+            const lista = window.historialValidadoList || [];
+            const item = lista[indexHistorial];
+            if (!item) return;
+
+            const folioFmt = formatearNumeroReporte(item.id);
+            const esUrgente = Boolean(item.origenSeguimientoId || item.esUrgente);
+            const filasHtml = (item.productos || []).map((p, i) => {
+                const escaneado = esProductoEscaneado(p);
+                const accion = p.accionAplicada || "No trabajado";
+                const dictamen = escaneado ? "Confirmado por escaneo" : (p.respuestaGerencia || "🚫");
+                const colorAccion = accion === "No trabajado" ? "#c5221f" : "#137333";
+                return `
+                    <tr>
+                        <td style="text-align:center;">${i + 1}</td>
+                        <td><strong>${escaparHTML(p.sku)}</strong></td>
+                        <td>${escaparHTML(p.desc)}</td>
+                        <td style="text-align:center;">${escaparHTML(p.cant || "—")}</td>
+                        <td style="color:${colorAccion}; font-weight:bold;">${escaparHTML(accion)}${escaneado ? " (Escaneado)" : ""}</td>
+                        <td>${escaparHTML(dictamen)}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            const ventanaImpresion = window.open("", "_blank", "width=920,height=720");
+            if (!ventanaImpresion) {
+                alert("Permite las ventanas emergentes para generar el PDF del reporte.");
+                return;
+            }
+
+            ventanaImpresion.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Reporte_${folioFmt}_${escaparHTML(item.depto)}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; color: #202124; margin: 24px; }
+                        .doc-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #E4007C; padding-bottom: 12px; margin-bottom: 18px; }
+                        .brand-box { display: flex; align-items: center; gap: 12px; }
+                        .lc-badge { background: #E4007C; color: #fff; font-weight: bold; font-size: 20px; padding: 8px 14px; border-radius: 8px; }
+                        .doc-title { font-size: 18px; font-weight: bold; margin: 0; }
+                        .doc-sub { font-size: 11px; color: #E4007C; font-weight: bold; text-transform: uppercase; letter-spacing: 0.8px; }
+                        .folio-tag { text-align: right; font-size: 13px; }
+                        .urgent-pill { display: inline-block; background: #fce8e6; color: #c5221f; border: 1px solid #f28b82; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; margin-top: 4px; }
+                        .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; background: #f8f9fa; border: 1px solid #dadce0; border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; font-size: 12px; }
+                        table { width: 100%; border-collapse: collapse; font-size: 11px; }
+                        th { background: #E4007C; color: #ffffff; text-align: left; padding: 8px; border: 1px solid #c7006c; }
+                        td { padding: 7px 8px; border: 1px solid #dadce0; vertical-align: top; }
+                        tr:nth-child(even) td { background: #fafafa; }
+                        .doc-footer { margin-top: 20px; font-size: 10px; color: #70757a; text-align: center; border-top: 1px solid #e0e0e0; padding-top: 10px; }
+                        @media print { body { margin: 12mm; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="doc-header">
+                        <div class="brand-box">
+                            <div class="lc-badge">LC</div>
+                            <div>
+                                <div class="doc-title">La Comer en tu Casa</div>
+                                <div class="doc-sub">Control & Abasto · Reporte Validado</div>
+                            </div>
+                        </div>
+                        <div class="folio-tag">
+                            <div><strong>Folio:</strong> #${folioFmt}</div>
+                            <div><strong>Departamento:</strong> ${escaparHTML(item.depto)}</div>
+                            ${esUrgente ? `<div class="urgent-pill">🚨 URGENTE</div>` : ""}
+                        </div>
+                    </div>
+                    <div class="meta-grid">
+                        <div><strong>Periodo:</strong> ${escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)))}</div>
+                        <div><strong>Estatus:</strong> ${escaparHTML(item.estatusGerencia || "Finalizado")}</div>
+                        <div><strong>Fecha de creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
+                        <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")}</div>
+                        <div><strong>Validado el:</strong> ${escaparHTML(item.validadoEn || "-")}</div>
+                        <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")}</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:36px; text-align:center;">#</th>
+                                <th style="width:110px;">SKU</th>
+                                <th>Descripción</th>
+                                <th style="width:65px; text-align:center;">Piezas</th>
+                                <th style="width:170px;">Acción Operativa</th>
+                                <th style="width:150px;">Dictamen Gerencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>${filasHtml}</tbody>
+                    </table>
+                    <div class="doc-footer">
+                        © 2026 La Comer en tu Casa — Sistema de Control & Abasto · Generado el ${new Date().toLocaleString()}
+                    </div>
+                </body>
+                </html>
+            `);
+            ventanaImpresion.document.close();
+            ventanaImpresion.focus();
+            setTimeout(() => { ventanaImpresion.print(); }, 350);
+        }
+
+        function exportarHistorialReporteExcel(indexHistorial) {
+            const lista = window.historialValidadoList || [];
+            const item = lista[indexHistorial];
+            if (!item) return;
+
+            const folioFmt = formatearNumeroReporte(item.id);
+            const filasXml = (item.productos || []).map((p, idx) => {
+                const escaneado = esProductoEscaneado(p);
+                const accion = p.accionAplicada || "No trabajado";
+                const dictamen = escaneado ? "Confirmado por escaneo" : (p.respuestaGerencia || "🚫");
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td style="mso-number-format:'\\@';">${escaparHTML(p.sku)}</td>
+                        <td>${escaparHTML(p.desc)}</td>
+                        <td>${escaparHTML(p.depto || item.depto)}</td>
+                        <td>${escaparHTML(p.cant || "")}</td>
+                        <td>${escaparHTML(accion)}</td>
+                        <td>${escaneado ? "Sí" : "No"}</td>
+                        <td>${escaparHTML(dictamen)}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            const htmlExcel = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head><meta charset="UTF-8"></head>
+                <body>
+                    <table border="1">
+                        <tr><th colspan="8" style="background:#E4007C; color:#FFFFFF; font-size:14px;">LA COMER EN TU CASA — REPORTE DE CONTROL & ABASTO</th></tr>
+                        <tr><td><strong>Folio</strong></td><td style="mso-number-format:'\\@';">#${folioFmt}</td><td><strong>Departamento</strong></td><td>${escaparHTML(item.depto)}</td><td><strong>Estatus</strong></td><td>${escaparHTML(item.estatusGerencia || "Finalizado")}</td><td><strong>Urgente</strong></td><td>${Boolean(item.origenSeguimientoId || item.esUrgente) ? "Sí" : "No"}</td></tr>
+                        <tr><td><strong>Creación</strong></td><td>${escaparHTML(item.fechaCreacion || "-")}</td><td><strong>Trabajado por</strong></td><td>${escaparHTML(item.usuarioTrabajo || "-")}</td><td><strong>Validado el</strong></td><td>${escaparHTML(item.validadoEn || "-")}</td><td><strong>Validado por</strong></td><td>${escaparHTML(item.validadoPor || "-")}</td></tr>
+                        <tr><td colspan="8"></td></tr>
+                        <tr style="background:#f1f3f4; font-weight:bold;">
+                            <th>#</th>
+                            <th>SKU</th>
+                            <th>Descripción</th>
+                            <th>Departamento</th>
+                            <th>Piezas</th>
+                            <th>Acción Operativa</th>
+                            <th>Escaneado</th>
+                            <th>Dictamen Gerencia</th>
+                        </tr>
+                        ${filasXml}
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(["\uFEFF" + htmlExcel], { type: "application/vnd.ms-excel;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            const deptoLimpio = String(item.depto || "Depto").replace(/[^a-zA-Z0-9_-]/g, "_");
+            link.href = url;
+            link.download = `Reporte_${folioFmt}_${deptoLimpio}.xls`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
         }
 
         function toggleFichaHistorial(cardEl) {
@@ -2592,21 +2935,25 @@
             const filtroMes = document.getElementById('filtroHistorialMesAno') ? document.getElementById('filtroHistorialMesAno').value : 'todos';
             const filtroDepto = document.getElementById('filtroHistorialDepto') ? document.getElementById('filtroHistorialDepto').value : 'todos';
 
-            const lista = listaPermitida.filter(item => {
-                const pasaMes = filtroMes === 'todos' || extraerClaveMesDeItem(item) === filtroMes;
-                const pasaDepto = filtroDepto === 'todos' || item.depto === filtroDepto;
-                return pasaMes && pasaDepto;
-            });
+            const listaFiltrada = listaPermitida
+                .map((item, idxOriginal) => ({ item, idxOriginal }))
+                .filter(({ item }) => {
+                    const pasaMes = filtroMes === 'todos' || extraerClaveMesDeItem(item) === filtroMes;
+                    const pasaDepto = filtroDepto === 'todos' || item.depto === filtroDepto;
+                    return pasaMes && pasaDepto;
+                });
 
-            if (lista.length === 0) {
+            if (listaFiltrada.length === 0) {
                 cont.innerHTML = `<div class="empty-negados">No hay reportes validados que coincidan con los filtros seleccionados.</div>`;
                 return;
             }
 
             let htmlFichas = "";
-            lista.forEach(item => {
+            listaFiltrada.forEach(({ item, idxOriginal }) => {
                 const folioFormateado = formatearNumeroReporte(item.id);
                 const etiquetaMesAno = escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)));
+                const esUrgente = Boolean(item.origenSeguimientoId || item.esUrgente);
+                const badgeUrgente = esUrgente ? `<span class="folder-badge badge-urgente">🚨 URGENTE</span>` : "";
                 const detalleProds = item.productos.map(p => {
                     const acc = p.accionAplicada || "No trabajado";
                     const colorAcc = acc === "No trabajado" ? "#c5221f" : "#137333";
@@ -2632,13 +2979,17 @@
                 htmlFichas += `
                     <div class="historial-card">
                         <div class="historial-header" onclick="toggleFichaHistorial(this.parentElement)">
-                            <span class="folder-title">${escaparHTML(item.depto)} · #${folioFormateado} <span class="folder-badge" style="background:#f1f3f4; color:#3c4043;">${etiquetaMesAno}</span></span>
+                            <span class="folder-title">${escaparHTML(item.depto)} · #${folioFormateado} ${badgeUrgente} <span class="folder-badge" style="background:#f1f3f4; color:#3c4043;">${etiquetaMesAno}</span></span>
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span class="folder-badge" style="background:#e6f4ea; color:#137333;">Validado</span>
                                 <span style="font-size:11px; font-weight:bold; color:var(--label-color);">▾</span>
                             </div>
                         </div>
                         <div class="historial-body">
+                            <div class="historial-export-bar" onclick="event.stopPropagation();">
+                                <button type="button" class="btn-export-pdf" onclick="exportarHistorialReportePDF(${idxOriginal})">📄 Descargar PDF</button>
+                                <button type="button" class="btn-export-excel" onclick="exportarHistorialReporteExcel(${idxOriginal})">📊 Descargar Excel</button>
+                            </div>
                             <div class="historial-meta">
                                 <div><strong>Periodo:</strong> ${etiquetaMesAno}</div>
                                 <div><strong>Creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
@@ -2947,10 +3298,11 @@
                             mensajeAlerta.className = "mensaje error";
                             return;
                         }
+                        modalAlertaLoginMostradoEnEstaCarga = false;
                         localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
                         restablecerVistaIngresoInicial();
-                        verificarSesionGuardada(); ocultarLoader();
+                        verificarSesionGuardada(true); ocultarLoader();
                     } else { ocultarLoader(); mensajeAlerta.textContent = (json && json.message) || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
                 } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
             });
