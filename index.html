@@ -44,7 +44,10 @@
         label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: bold; color: var(--label-color); letter-spacing: 0.5px; }
         input, select { width: 100%; padding: 12px 14px; border: 1px solid #dadce0; border-radius: 10px; font-size: 14px; outline: none; background-color: #fff; color: var(--text-color); }
         input:focus, select:focus { border-color: var(--mexican-pink); box-shadow: 0 0 0 2px rgba(228, 0, 124, 0.2); }
-        button.btn-primary { width: 100%; padding: 14px; background-color: var(--mexican-pink); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
+        .btn-create-user { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; background-color: #ffffff; color: var(--mexican-pink); border: 2px solid var(--mexican-pink); border-radius: 12px; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; margin-top: 4px; }
+        .btn-create-user:hover { background-color: var(--mexican-pink); color: #ffffff; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
+        .login-divider { border: 0; height: 2px; background-color: var(--mexican-pink); margin: 16px 0; border-radius: 2px; opacity: 0.85; }
+        button.btn-primary { width: 100%; padding: 14px; background-color: var(--mexican-pink); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 0; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
         .mensaje { margin-top: 15px; text-align: center; font-size: 13px; font-weight: bold; }
         .error { color: var(--error-color); }
         .success { color: var(--success-color); }
@@ -383,6 +386,10 @@
                         <option value="" disabled selected>Cargando departamentos...</option>
                     </select>
                 </div>
+                <a href="https://forms.gle/N5D1JDQLB3814dpLA" target="_blank" rel="noopener noreferrer" class="btn-create-user">
+                    ➕ Crear usuario
+                </a>
+                <hr class="login-divider">
                 <button type="submit" id="btnIngresar" class="btn-primary">Ingresar al Portal &rarr;</button>
             </form>
             <div id="mensajeAlerta" class="mensaje"></div>
@@ -1269,6 +1276,19 @@
         function esProductoEscaneado(prod) {
             if (!prod) return false;
             return Boolean(prod.escaneado) || prod.accionAplicada === "Se exhibe en mueble";
+        }
+
+        // Criterio estricto para reportes urgentes:
+        // 1) Dictamen "🚫" o "No de acuerdo" (cuando no está escaneado)
+        // 2) Producto no trabajado
+        function productoRequiereReporteUrgente(prod) {
+            if (!prod) return false;
+            const noTrabajado = !prod.accionAplicada || prod.accionAplicada === "No trabajado";
+            if (noTrabajado) return true;
+
+            if (esProductoEscaneado(prod)) return false;
+            const dictamen = prod.respuestaGerencia || "🚫";
+            return dictamen === "🚫" || dictamen === "No de acuerdo";
         }
 
         function puntosAbastoProducto(prod) {
@@ -2208,7 +2228,7 @@
             refrescarVistaCronometro();
         }
 
-        function abrirModalCronometroUnificado({ modo, depto, idSubreporte, totalSegInicial, cantidadNoEscaneados = 0 }) {
+        function abrirModalCronometroUnificado({ modo, depto, idSubreporte, totalSegInicial, cantidadUrgentes = 0 }) {
             contextoModalCronometro = { modo, depto, idSubreporte };
             const titleEl = document.getElementById('timerModalTitle');
             const subinfoEl = document.getElementById('timerModalSubinfo');
@@ -2218,7 +2238,7 @@
             if (modo === 'urgente') {
                 titleEl.textContent = "🚨 Cronómetro de Reporte Urgente";
                 titleEl.style.color = "#c5221f";
-                subinfoEl.textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}): hay ${cantidadNoEscaneados} artículo(s) sin escanear. Configura el tiempo límite:`;
+                subinfoEl.textContent = `Reporte #${formatearNumeroReporte(idSubreporte)} (${depto}): hay ${cantidadUrgentes} artículo(s) no trabajado(s) o con dictamen "🚫" / "No de acuerdo". Configura el tiempo límite:`;
                 displayBox.classList.add('urgente-theme');
                 btnConfirmar.style.background = "#137333";
                 btnConfirmar.textContent = "Validar y Crear";
@@ -2670,13 +2690,13 @@
             }
         }
 
-        function construirSubreporteSeguimiento(subOriginal, productosNoEscaneados, duracionSeguimientoMs) {
+        function construirSubreporteSeguimiento(subOriginal, productosUrgentes, duracionSeguimientoMs) {
             const ahoraMs = Date.now();
             const ahora = new Date(ahoraMs);
             const fechaHoraStr = `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
             const folioNuevo = generarFolioPersonalizado(ahora);
 
-            const productosLimpios = productosNoEscaneados.map(p => ({
+            const productosLimpios = productosUrgentes.map(p => ({
                 ...p,
                 accionAplicada: null,
                 escaneado: false,
@@ -2709,11 +2729,11 @@
 
             mostrarLoader("Validando acciones y actualizando reportes...");
             const ahora = new Date();
-            const noEscaneados = (sub.productos || []).filter(p => !esProductoEscaneado(p));
+            const productosUrgentes = (sub.productos || []).filter(p => productoRequiereReporteUrgente(p));
 
             let nuevoSubSeguimiento = null;
-            if (noEscaneados.length > 0 && duracionSeguimientoMs > 0) {
-                nuevoSubSeguimiento = construirSubreporteSeguimiento(sub, noEscaneados, duracionSeguimientoMs);
+            if (productosUrgentes.length > 0 && duracionSeguimientoMs > 0) {
+                nuevoSubSeguimiento = construirSubreporteSeguimiento(sub, productosUrgentes, duracionSeguimientoMs);
                 insertarSubreporteLocal(nuevoSubSeguimiento);
             }
 
@@ -2786,14 +2806,14 @@
                 return;
             }
 
-            const noEscaneados = (sub.productos || []).filter(p => !esProductoEscaneado(p));
-            if (noEscaneados.length > 0) {
+            const productosUrgentes = (sub.productos || []).filter(p => productoRequiereReporteUrgente(p));
+            if (productosUrgentes.length > 0) {
                 abrirModalCronometroUnificado({
                     modo: 'urgente',
                     depto,
                     idSubreporte,
                     totalSegInicial: 86400,
-                    cantidadNoEscaneados: noEscaneados.length
+                    cantidadUrgentes: productosUrgentes.length
                 });
                 return;
             }
