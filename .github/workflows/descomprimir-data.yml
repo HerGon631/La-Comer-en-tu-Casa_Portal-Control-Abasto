@@ -1,0 +1,76 @@
+name: Descomprimir ZIP y actualizar manifest
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "data.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  procesar-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Descomprimir data.zip y generar manifest.json
+        run: |
+          python - << 'EOF'
+          import zipfile, json, shutil
+          from pathlib import Path
+
+          zip_path = Path("data.zip")
+          data_dir = Path("data")
+
+          # Limpia datos anteriores conservando manifest.json si existe
+          if data_dir.exists():
+              for item in data_dir.iterdir():
+                  if item.name != "manifest.json":
+                      if item.is_dir():
+                          shutil.rmtree(item)
+                      else:
+                          item.unlink()
+          data_dir.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              zf.extractall(".")
+
+          # Asegura que el script se llame generar_manifest.py (sin espacio)
+          script_con_espacio = data_dir / "generar_manifest. py"
+          if script_con_espacio.exists():
+              script_con_espacio.rename(data_dir / "generar_manifest.py")
+
+          csv_files = sorted(
+              f"data/{p.relative_to(data_dir).as_posix()}"
+              for p in data_dir.rglob("*.csv")
+          )
+
+          manifest = {
+              "total_archivos": len(csv_files),
+              "archivos": csv_files
+          }
+
+          (data_dir / "manifest.json").write_text(
+              json.dumps(manifest, indent=2, ensure_ascii=False),
+              encoding="utf-8"
+          )
+          print(f"Descomprimido y actualizado manifest.json con {len(csv_files)} CSV.")
+          EOF
+
+      - name: Guardar archivos descomprimidos y manifest.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: descomprimir data.zip y actualizar manifest.json"
+            git push
+          fi
