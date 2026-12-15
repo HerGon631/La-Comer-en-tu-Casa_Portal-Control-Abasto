@@ -242,7 +242,7 @@
         .gh-kpi-box { background: #fafafa; border: 1px solid #e6e8eb; border-radius: 12px; padding: 12px; text-align: center; }
         .gh-kpi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--label-color); letter-spacing: 0.4px; }
         .gh-kpi-num { font-size: 19px; font-weight: 700; color: var(--mexican-pink); margin-top: 4px; }
-        .gh-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .gh-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
         .gh-chart-card { background: #ffffff; border: 1px solid #e6e8eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); min-width: 0; }
         .gh-chart-card-title { font-size: 12px; font-weight: 700; color: var(--text-color); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .gh-chart-card-sub { font-size: 10px; font-weight: 600; color: var(--label-color); }
@@ -255,6 +255,10 @@
         .gh-legend-list { display: flex; flex-direction: column; gap: 6px; font-size: 11px; flex: 1; min-width: 140px; }
         .gh-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-color); }
         .gh-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block; margin-right: 6px; }
+        .gh-apartados-list { display: flex; flex-direction: column; gap: 8px; }
+        .gh-apartado-card { background: #fafafa; border: 1px solid #e6e8eb; border-left: 3px solid var(--mexican-pink); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+        .gh-apartado-ruta { font-weight: 700; color: var(--text-color); word-break: break-all; }
+        .gh-apartado-badge { background: rgba(228, 0, 124, 0.1); color: var(--mexican-pink); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; }
         .gh-status-note { background: #f8f9fa; border: 1px dashed #d0d7de; border-radius: 12px; padding: 14px; font-size: 12px; color: var(--label-color); line-height: 1.5; text-align: center; }
 
         @media (max-width: 600px) {
@@ -555,7 +559,7 @@
                                         <div class="upload-text-sub" id="uploadSub">Sube el documento PDF o Excel del reporte de negados</div>
                                     </div>
                                 </div>
-                                <input type="file" id="fileInput" accept=".pdf,.xlsx,.csv,.txt" style="display:none;" onchange="procesarArchivoAdjunto(this.files[0])">
+                                <input type="file" id="fileInput" accept=".pdf,.xlsx,.csv,.cvs,.txt" style="display:none;" onchange="procesarArchivoAdjunto(this.files[0])">
                                 <button class="btn-upload-trigger" onclick="document.getElementById('fileInput').click()">📁 Subir archivo</button>
                             </div>
                             <div class="preview-tabs">
@@ -1004,10 +1008,10 @@
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
         const CLAVE_VISTA_RECARGA = "lcc_ultima_vista_recarga";
 
-        /* Configuración para extraer la carpeta "data" del repositorio de GitHub */
+        /* Configuración para extraer la carpeta "data" y sus subcarpetas del repositorio de GitHub */
         const GITHUB_DATA_CONFIG = {
             owner: "hergon631",
-            repo: "",
+            repo: "La-Comer-en-tu-Casa_Portal-Control-Abasto",
             branch: "",
             folderPath: "data"
         };
@@ -1031,6 +1035,14 @@
             };
         }
 
+        function limpiarNumero(val) {
+            if (typeof val === "number") return Number.isFinite(val) ? val : NaN;
+            const limpio = String(val ?? "").replace(/[^0-9.-]/g, "").trim();
+            if (!limpio || limpio === "-" || limpio === ".") return NaN;
+            const num = Number(limpio);
+            return Number.isFinite(num) ? num : NaN;
+        }
+
         function parsearCsvSimple(textoCsv) {
             const lineas = String(textoCsv || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             if (lineas.length < 2) return [];
@@ -1044,7 +1056,7 @@
             });
         }
 
-        function extraerSeriesDesdePayload(payload, nombreArchivo) {
+        function extraerSeriesDesdePayload(payload, rutaArchivo) {
             let registros = [];
             if (Array.isArray(payload)) {
                 registros = payload;
@@ -1054,33 +1066,62 @@
                     registros = arrProp;
                 } else {
                     registros = Object.entries(payload)
-                        .filter(([, val]) => typeof val === "number" || (!isNaN(Number(val)) && String(val).trim() !== ""))
-                        .map(([k, v]) => ({ etiqueta: k, valor: Number(v) }));
+                        .filter(([, val]) => !Number.isNaN(limpiarNumero(val)))
+                        .map(([k, v]) => ({ etiqueta: k, valor: limpiarNumero(v) }));
                 }
             }
 
             const mapaEtiquetas = new Map();
             let totalNumerico = 0;
+            const prefijoApartado = String(rutaArchivo || "")
+                .replace(/^data\//i, "")
+                .replace(/\.(json|csv|cvs)$/i, "");
 
             registros.forEach((item, idx) => {
                 if (!item || typeof item !== "object") return;
                 const keys = Object.keys(item);
-                const labelKey = keys.find(k => /label|etiqueta|nombre|depto|departamento|categoria|categoría|mes|estado|estatus|titulo|título|sku/i.test(k)) || keys[0];
-                const numKey = keys.find(k => typeof item[k] === "number" || (/valor|total|cantidad|cant|monto|conteo|porcentaje|abasto|negados/i.test(k) && !isNaN(Number(item[k])) && String(item[k]).trim() !== ""));
-                const etiqueta = String(item[labelKey] || `${nombreArchivo} #${idx + 1}`).trim();
-                const valor = numKey ? Math.max(0, Number(item[numKey]) || 0) : 1;
+                const labelKey = keys.find(k => /label|etiqueta|nombre|depto|departamento|categoria|categoría|mes|estado|estatus|titulo|título|sku|folio|apartado|seccion|sección/i.test(k)) || keys[0];
+                const numKey = keys.find(k => !Number.isNaN(limpiarNumero(item[k])) && String(item[k]).trim() !== "");
+                const baseLabel = String(item[labelKey] || `Fila #${idx + 1}`).trim();
+                const etiqueta = prefijoApartado ? `${prefijoApartado} · ${baseLabel}` : baseLabel;
+                const valor = numKey ? Math.max(0, limpiarNumero(item[numKey])) : 0;
                 totalNumerico += valor;
                 mapaEtiquetas.set(etiqueta, (mapaEtiquetas.get(etiqueta) || 0) + valor);
             });
 
+            const series = [...mapaEtiquetas.entries()].map(([etiqueta, valor]) => ({ etiqueta, valor }));
             return {
                 count: registros.length,
                 total: totalNumerico,
-                series: [...mapaEtiquetas.entries()].map(([etiqueta, valor]) => ({ etiqueta, valor }))
+                series: totalNumerico > 0 ? series : []
             };
         }
 
-        function renderizarGraficosGitHubInicio({ archivos, totalRegistros, totalAcumulado, series, repoInfo, mensajeEstado }) {
+        async function listarArchivosRecursivo(repoInfo, rutaActual, acumulador = []) {
+            const ramaParam = repoInfo.branch ? `?ref=${encodeURIComponent(repoInfo.branch)}` : "";
+            const rutaCodificada = rutaActual.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${rutaCodificada}${ramaParam}`;
+            const respApi = await fetch(apiUrl, { cache: "no-store" });
+            if (!respApi.ok) return acumulador;
+
+            const listado = await respApi.json();
+            if (!Array.isArray(listado)) return acumulador;
+
+            for (const entry of listado) {
+                if (!entry) continue;
+                if (entry.type === "dir" && entry.path) {
+                    await listarArchivosRecursivo(repoInfo, entry.path, acumulador);
+                } else if (entry.type === "file" && /\.(json|csv|cvs)$/i.test(entry.name || "")) {
+                    acumulador.push({
+                        name: entry.path || entry.name,
+                        url: entry.download_url
+                    });
+                }
+            }
+            return acumulador;
+        }
+
+        function renderizarGraficosGitHubInicio({ archivos, totalRegistros, totalAcumulado, series, apartados, repoInfo, mensajeEstado }) {
             const metaEl = document.getElementById("ghDataMetaText");
             const kpiFiles = document.getElementById("ghKpiFiles");
             const kpiRecords = document.getElementById("ghKpiRecords");
@@ -1149,11 +1190,20 @@
                 `;
             }).join("");
 
+            const apartadosHtml = Array.isArray(apartados) && apartados.length > 0
+                ? `<div class="gh-apartados-list">` + apartados.map(ap => `
+                    <div class="gh-apartado-card">
+                        <span class="gh-apartado-ruta">📄 ${escaparHTML(ap.ruta)}</span>
+                        <span class="gh-apartado-badge">${ap.registros} filas · Total: ${Number.isInteger(ap.total) ? ap.total : ap.total.toFixed(1)}</span>
+                    </div>
+                `).join("") + `</div>`
+                : "";
+
             visualEl.innerHTML = `
                 <div class="gh-charts-grid">
                     <div class="gh-chart-card">
                         <div class="gh-chart-card-title">
-                            <span>Distribución por categoría</span>
+                            <span>Distribución por apartado / categoría</span>
                             <span class="gh-chart-card-sub">Top ${topBarras.length}</span>
                         </div>
                         <div class="gh-bar-list">${barrasHtml}</div>
@@ -1173,6 +1223,7 @@
                         </div>
                     </div>
                 </div>
+                ${apartadosHtml}
             `;
         }
 
@@ -1194,32 +1245,22 @@
             }
 
             const metaEl = document.getElementById("ghDataMetaText");
-            if (metaEl) metaEl.textContent = "Consultando carpeta data/ en GitHub...";
+            if (metaEl) metaEl.textContent = "Consultando carpeta data/ y subcarpetas en GitHub...";
 
             try {
                 let archivosData = [];
 
                 if (repoInfo.owner && repoInfo.repo) {
-                    const ramaParam = repoInfo.branch ? `?ref=${encodeURIComponent(repoInfo.branch)}` : "";
-                    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodeURIComponent(repoInfo.folderPath)}${ramaParam}`;
-                    const respApi = await fetch(apiUrl, { cache: "no-store" });
-                    if (respApi.ok) {
-                        const listado = await respApi.json();
-                        if (Array.isArray(listado)) {
-                            archivosData = listado
-                                .filter(f => f && f.type === "file" && /\.(json|csv)$/i.test(f.name || ""))
-                                .map(f => ({ name: f.name, url: f.download_url }));
-                        }
-                    }
+                    archivosData = await listarArchivosRecursivo(repoInfo, repoInfo.folderPath, []);
                 }
 
                 if (archivosData.length === 0) {
-                    const candidatosLocales = ["data/resumen.json", "data/indicadores.json", "data/datos.json", "data/datos.csv"];
+                    const candidatosLocales = ["data/resumen.json", "data/indicadores.json", "data/datos.json", "data/datos.csv", "data/datos.cvs"];
                     for (const ruta of candidatosLocales) {
                         try {
                             const r = await fetch(ruta, { cache: "no-store" });
                             if (r.ok) {
-                                archivosData.push({ name: ruta.split("/").pop(), url: ruta });
+                                archivosData.push({ name: ruta, url: ruta });
                             }
                         } catch (e) {}
                     }
@@ -1231,8 +1272,9 @@
                         totalRegistros: 0,
                         totalAcumulado: 0,
                         series: [],
+                        apartados: [],
                         repoInfo,
-                        mensajeEstado: "Sin archivos .json o .csv en la carpeta data/."
+                        mensajeEstado: "Sin archivos .csv, .cvs o .json en la carpeta data/ ni subcarpetas."
                     });
                     return;
                 }
@@ -1240,18 +1282,24 @@
                 let totalRegistros = 0;
                 let totalAcumulado = 0;
                 const acumuladoEtiquetas = new Map();
+                const apartados = [];
 
                 for (const archivo of archivosData) {
                     try {
                         const resFile = await fetch(archivo.url, { cache: "no-store" });
                         if (!resFile.ok) continue;
                         const texto = await resFile.text();
-                        const parsed = archivo.name.toLowerCase().endsWith(".csv")
-                            ? parsearCsvSimple(texto)
-                            : JSON.parse(texto);
+                        const parsed = archivo.name.toLowerCase().endsWith(".json")
+                            ? JSON.parse(texto)
+                            : parsearCsvSimple(texto);
                         const extraido = extraerSeriesDesdePayload(parsed, archivo.name);
                         totalRegistros += extraido.count;
                         totalAcumulado += extraido.total;
+                        apartados.push({
+                            ruta: archivo.name,
+                            registros: extraido.count,
+                            total: extraido.total
+                        });
                         extraido.series.forEach(s => {
                             acumuladoEtiquetas.set(s.etiqueta, (acumuladoEtiquetas.get(s.etiqueta) || 0) + s.valor);
                         });
@@ -1263,8 +1311,9 @@
                     archivos: archivosData.length,
                     totalRegistros,
                     totalAcumulado,
-                    series: seriesFinal,
-                    mensajeEstado: ""
+                    series: totalAcumulado > 0 ? seriesFinal : [],
+                    apartados,
+                    mensajeEstado: totalAcumulado > 0 ? "" : "Archivos leídos sin valores numéricos mayores a 0."
                 };
 
                 try { sessionStorage.setItem(cacheKey, JSON.stringify(resultado)); } catch (e) {}
@@ -1275,6 +1324,7 @@
                     totalRegistros: 0,
                     totalAcumulado: 0,
                     series: [],
+                    apartados: [],
                     repoInfo,
                     mensajeEstado: "No se pudo leer la carpeta data/ desde GitHub."
                 });
