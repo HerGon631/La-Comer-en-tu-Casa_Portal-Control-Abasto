@@ -6,7 +6,6 @@
     <title>La Comer en tu Casa - Portal de Control & Abasto</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <style>
         :root {
             --mexican-pink: #E4007C;
@@ -106,29 +105,6 @@
         .btn-logout { background-color: #c5221f; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
         .report-subpane { display: none; width: 100%; min-width: 0; }
         .report-subpane.active { display: block; }
-
-        /* ESTILOS MODULO VENTAS MI SUCURSAL (INICIO) */
-        .venta-hero-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #eef0f2; margin-bottom: 14px; }
-        .venta-pill-sucursal { background: var(--pink-transparent-30); color: var(--mexican-pink); font-size: 11px; font-weight: bold; padding: 5px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; }
-        .venta-inicio-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-        .venta-inicio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .venta-status-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 10px; padding: 8px 12px; font-size: 11px; color: var(--label-color); margin-bottom: 14px; }
-        .venta-kpis-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
-        .venta-kpi-box { background: #ffffff; border: 1px solid #e4e7eb; border-top: 4px solid var(--mexican-pink); border-radius: 12px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); min-width: 0; }
-        .venta-kpi-label { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .venta-kpi-val { font-size: 17px; font-weight: bold; color: #111; margin-top: 5px; line-height: 1.2; word-break: break-word; }
-        .venta-kpi-sub { font-size: 10px; color: var(--label-color); margin-top: 4px; }
-        .venta-charts-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin-bottom: 16px; }
-        .venta-chart-card { background: #ffffff; border: 1px solid #e4e7eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); min-width: 0; }
-        .venta-chart-title { font-size: 12px; font-weight: bold; color: #111; margin-bottom: 2px; }
-        .venta-chart-sub { font-size: 10px; color: var(--label-color); margin-bottom: 10px; }
-        .venta-chart-canvas-wrap { position: relative; height: 235px; width: 100%; }
-        .venta-table-wrap { width: 100%; max-height: 360px; overflow: auto; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff; }
-        .venta-data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-        .venta-data-table th { position: sticky; top: 0; background: var(--mexican-pink); color: #fff; padding: 8px 10px; text-align: left; white-space: nowrap; z-index: 2; }
-        .venta-data-table td { padding: 7px 10px; border-bottom: 1px solid #eef0f2; white-space: nowrap; color: var(--text-color); }
-        .venta-data-table tr:nth-child(even) td { background: #fafafa; }
-
         .upload-bar-compact { background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%); border: 2px dashed rgba(228, 0, 124, 0.4); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; width: 100%; }
         .upload-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex-grow: 1; }
         .upload-icon { font-size: 26px; flex-shrink: 0; }
@@ -242,6 +218,8 @@
         .metric-icon { font-size: 18px; margin-bottom: 4px; display: block; line-height: 1; }
         .metric-title { font-size: 10px; font-weight: bold; color: var(--label-color); text-transform: uppercase; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         .metric-value { font-size: 20px; font-weight: bold; color: var(--mexican-pink); margin-top: 6px; line-height: 1.15; max-width: 100%; }
+        .metric-month-select { padding: 3px 6px; border-radius: 6px; border: 1px solid #dadce0; font-size: 10px; font-weight: 600; color: var(--text-color); background-color: #f8f9fa; width: 100%; max-width: 120px; margin-top: 5px; cursor: pointer; }
+        .historial-filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; }
         .historial-card { background: #ffffff; border: 1px solid #e2e6ea; border-left: 4px solid #1a73e8; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
         .historial-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; cursor: pointer; }
         .historial-body { display: none; padding-top: 12px; border-top: 1px solid #eef0f2; margin-top: 10px; }
@@ -251,10 +229,34 @@
         .historial-items-list { display: flex; flex-direction: column; gap: 8px; background: #f8f9fa; padding: 12px; border-radius: 10px; border: 1px solid #eceff1; }
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
         .locked-banner { background: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 14px; line-height: 1.5; }
-        @media (max-width: 780px) {
-            .venta-kpis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .venta-charts-grid { grid-template-columns: 1fr; }
-        }
+
+        /* Estilos limpios para datos de GitHub /data en sección Inicio */
+        .gh-data-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid #eceff1; }
+        .gh-data-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .gh-data-title-wrap { display: flex; flex-direction: column; gap: 3px; }
+        .gh-data-title { font-size: 15px; font-weight: 700; color: #111; display: flex; align-items: center; gap: 8px; }
+        .gh-data-meta { font-size: 11px; color: var(--label-color); }
+        .btn-gh-refresh { background-color: #ffffff; color: var(--mexican-pink); border: 1.5px solid var(--mexican-pink); padding: 7px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+        .btn-gh-refresh:hover { background-color: var(--mexican-pink); color: #ffffff; }
+        .gh-kpis-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .gh-kpi-box { background: #fafafa; border: 1px solid #e6e8eb; border-radius: 12px; padding: 12px; text-align: center; }
+        .gh-kpi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--label-color); letter-spacing: 0.4px; }
+        .gh-kpi-num { font-size: 19px; font-weight: 700; color: var(--mexican-pink); margin-top: 4px; }
+        .gh-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .gh-chart-card { background: #ffffff; border: 1px solid #e6e8eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); min-width: 0; }
+        .gh-chart-card-title { font-size: 12px; font-weight: 700; color: var(--text-color); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .gh-chart-card-sub { font-size: 10px; font-weight: 600; color: var(--label-color); }
+        .gh-bar-list { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+        .gh-bar-row { display: flex; flex-direction: column; gap: 4px; }
+        .gh-bar-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-color); gap: 8px; }
+        .gh-bar-track { width: 100%; height: 9px; background: #f1f3f4; border-radius: 999px; overflow: hidden; }
+        .gh-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mexican-pink) 0%, #ff4da6 100%); transition: width 0.35s ease; }
+        .gh-donut-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; padding: 6px 0; }
+        .gh-legend-list { display: flex; flex-direction: column; gap: 6px; font-size: 11px; flex: 1; min-width: 140px; }
+        .gh-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-color); }
+        .gh-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block; margin-right: 6px; }
+        .gh-status-note { background: #f8f9fa; border: 1px dashed #d0d7de; border-radius: 12px; padding: 14px; font-size: 12px; color: var(--label-color); line-height: 1.5; text-align: center; }
+
         @media (max-width: 600px) {
             .content-card { padding: 14px 12px; }
             .metrics-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -266,7 +268,10 @@
             .upload-bar-compact { flex-direction: column; align-items: stretch; text-align: center; gap: 15px; }
             .upload-info { flex-direction: column; align-items: center; text-align: center; }
             .btn-upload-trigger { width: 100%; text-align: center; }
-            .venta-chart-canvas-wrap { height: 205px; }
+            .gh-kpis-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+            .gh-kpi-box { padding: 9px 6px; }
+            .gh-kpi-num { font-size: 15px; }
+            .gh-charts-grid { grid-template-columns: 1fr; }
         }
         .empty-negados { padding: 28px 20px; text-align: center; color: var(--label-color); font-size: 13px; background: #fafafa; border-radius: 10px; border: 1px dashed #dcdcdc; }
         .dashboard-footer { margin-top: auto; padding: 20px 0 10px 0; text-align: center; font-size: 11px; color: var(--footer-text); border-top: 1px solid #e0e0e0; line-height: 1.5; }
@@ -497,67 +502,39 @@
         <main class="main-content">
             <div id="pane-inicio" class="section-pane active">
                 <div class="content-card">
-                    <div class="venta-hero-banner">
-                        <div>
-                            <h2 style="font-size: 18px; color: #111;">¡Bienvenido, <span id="userNameDisplay"></span>!</h2>
-                            <p style="margin-top: 4px; color: #5f6368; font-size: 12px;">
-                                N° Empleado: <strong id="userEmpDisplay"></strong> · Departamento: <strong id="userDeptoDisplay"></strong>
-                            </p>
+                    <h2>¡Bienvenido, <span id="userNameDisplay"></span>!</h2>
+                    <p style="margin-top: 8px; color: #5f6368;">N° Empleado: <span id="userEmpDisplay"></span></p>
+                    <p style="color: #5f6368;">Departamento: <span id="userDeptoDisplay"></span></p>
+                    <div id="adminBadge" style="display:none; background: #e6f4ea; color: #137333; padding: 10px; border-radius: 8px; margin: 15px 0; font-weight: bold; font-size: 14px;">🛡️ Modo Administrador Activado</div>
+                    <p class="success" style="margin-top: 15px;">Acceso autorizado correctamente por la base de datos.</p>
+
+                    <div class="gh-data-section" id="inicioGitHubDataSection">
+                        <div class="gh-data-header">
+                            <div class="gh-data-title-wrap">
+                                <div class="gh-data-title">📈 Resumen de Carpeta <code>data/</code> (GitHub)</div>
+                                <div class="gh-data-meta" id="ghDataMetaText">Sincronizando datos del repositorio...</div>
+                            </div>
+                            <button type="button" class="btn-gh-refresh" onclick="cargarDatosGitHubInicio(true)">↻ Actualizar</button>
                         </div>
-                        <span class="venta-pill-sucursal">🏪 Fuente: mi_sucursal</span>
-                    </div>
-                    <div id="adminBadge" style="display:none; background: #e6f4ea; color: #137333; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-weight: bold; font-size: 12px;">🛡️ Modo Administrador Activado</div>
 
-                    <div class="venta-inicio-header" style="margin-top: 8px;">
-                        <div>
-                            <h3 style="font-size: 15px; font-weight: bold; color: #111;">📊 Tablero de Ventas — Mi Sucursal</h3>
-                            <p style="font-size: 11px; color: var(--label-color); margin-top: 2px;">Indicadores, gráficas y detalle sincronizados con <code>data/manifest.json</code></p>
-                        </div>
-                        <div class="venta-inicio-controls">
-                            <select class="filter-select" id="selectAnioVentaInicio" onchange="cargarVentasMiSucursalInicio()">
-                                <option value="2026" selected>2026</option>
-                                <option value="2027">2027</option>
-                            </select>
-                            <select class="filter-select" id="selectTipoVentaInicio" onchange="cargarVentasMiSucursalInicio()">
-                                <option value="venta_diaria" selected>Venta Diaria</option>
-                                <option value="venta_division">Venta por División</option>
-                                <option value="venta_seccion">Venta por Sección</option>
-                                <option value="venta_categoria">Venta por Categoría</option>
-                                <option value="venta_gral">Venta General</option>
-                            </select>
-                            <select class="filter-select" id="selectMesVentaInicio" onchange="renderizarVistaVentasMiSucursal()">
-                                <option value="todos" selected>Todos los meses</option>
-                            </select>
-                            <button type="button" class="tab-btn" style="background: var(--mexican-pink); color: white; padding: 7px 12px;" onclick="cargarVentasMiSucursalInicio(true)">🔄 Actualizar</button>
-                        </div>
-                    </div>
-
-                    <div class="venta-status-bar">
-                        <span id="ventaGralRutaInfo">Carpeta: data/data_2026/mi_sucursal/venta/venta_diaria/</span>
-                        <span id="ventaGralEstadoCarga" style="font-weight: bold; color: var(--mexican-pink);">Listo</span>
-                    </div>
-
-                    <div id="ventaGralKpisContainer" class="venta-kpis-grid"></div>
-
-                    <div id="ventaGralChartsGrid" class="venta-charts-grid" style="display: none;">
-                        <div class="venta-chart-card">
-                            <div class="venta-chart-title" id="tituloGraficaPrincipal">Tendencia del periodo</div>
-                            <div class="venta-chart-sub" id="subtituloGraficaPrincipal">Comportamiento de la métrica principal</div>
-                            <div class="venta-chart-canvas-wrap">
-                                <canvas id="chartVentasPrincipal"></canvas>
+                        <div class="gh-kpis-grid" id="ghKpisGrid">
+                            <div class="gh-kpi-box">
+                                <div class="gh-kpi-label">Archivos en data/</div>
+                                <div class="gh-kpi-num" id="ghKpiFiles">—</div>
+                            </div>
+                            <div class="gh-kpi-box">
+                                <div class="gh-kpi-label">Registros leídos</div>
+                                <div class="gh-kpi-num" id="ghKpiRecords">—</div>
+                            </div>
+                            <div class="gh-kpi-box">
+                                <div class="gh-kpi-label">Total acumulado</div>
+                                <div class="gh-kpi-num" id="ghKpiTotal">—</div>
                             </div>
                         </div>
-                        <div class="venta-chart-card">
-                            <div class="venta-chart-title" id="tituloGraficaSecundaria">Concentración por segmento</div>
-                            <div class="venta-chart-sub" id="subtituloGraficaSecundaria">Principales aportaciones en la vista actual</div>
-                            <div class="venta-chart-canvas-wrap">
-                                <canvas id="chartVentasSecundaria"></canvas>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div id="ventaGralTablaContainer">
-                        <div class="empty-negados">Inicia sesión para cargar los datos de Mi Sucursal.</div>
+                        <div id="ghDataVisualContainer">
+                            <div class="gh-status-note">Cargando gráficos desde la carpeta <code>data</code>...</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1027,6 +1004,283 @@
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
         const CLAVE_VISTA_RECARGA = "lcc_ultima_vista_recarga";
 
+        /* Configuración para extraer la carpeta "data" del repositorio de GitHub */
+        const GITHUB_DATA_CONFIG = {
+            owner: "hergon631",
+            repo: "",
+            branch: "",
+            folderPath: "data"
+        };
+
+        function detectarRepoGitHub() {
+            let owner = GITHUB_DATA_CONFIG.owner;
+            let repo = GITHUB_DATA_CONFIG.repo;
+            try {
+                const host = window.location.hostname || "";
+                const parts = window.location.pathname.split("/").filter(Boolean);
+                if (host.endsWith(".github.io")) {
+                    owner = host.replace(".github.io", "");
+                    if (!repo && parts.length > 0) repo = parts[0];
+                }
+            } catch (e) {}
+            return {
+                owner: owner || "hergon631",
+                repo: repo || "",
+                branch: GITHUB_DATA_CONFIG.branch || "",
+                folderPath: GITHUB_DATA_CONFIG.folderPath || "data"
+            };
+        }
+
+        function parsearCsvSimple(textoCsv) {
+            const lineas = String(textoCsv || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lineas.length < 2) return [];
+            const sep = lineas[0].includes(";") ? ";" : ",";
+            const headers = lineas[0].split(sep).map(h => h.replace(/^"|"$/g, "").trim());
+            return lineas.slice(1).map(linea => {
+                const cols = linea.split(sep).map(c => c.replace(/^"|"$/g, "").trim());
+                const obj = {};
+                headers.forEach((h, idx) => { obj[h || `col_${idx + 1}`] = cols[idx] ?? ""; });
+                return obj;
+            });
+        }
+
+        function extraerSeriesDesdePayload(payload, nombreArchivo) {
+            let registros = [];
+            if (Array.isArray(payload)) {
+                registros = payload;
+            } else if (payload && typeof payload === "object") {
+                const arrProp = Object.values(payload).find(v => Array.isArray(v));
+                if (arrProp) {
+                    registros = arrProp;
+                } else {
+                    registros = Object.entries(payload)
+                        .filter(([, val]) => typeof val === "number" || (!isNaN(Number(val)) && String(val).trim() !== ""))
+                        .map(([k, v]) => ({ etiqueta: k, valor: Number(v) }));
+                }
+            }
+
+            const mapaEtiquetas = new Map();
+            let totalNumerico = 0;
+
+            registros.forEach((item, idx) => {
+                if (!item || typeof item !== "object") return;
+                const keys = Object.keys(item);
+                const labelKey = keys.find(k => /label|etiqueta|nombre|depto|departamento|categoria|categoría|mes|estado|estatus|titulo|título|sku/i.test(k)) || keys[0];
+                const numKey = keys.find(k => typeof item[k] === "number" || (/valor|total|cantidad|cant|monto|conteo|porcentaje|abasto|negados/i.test(k) && !isNaN(Number(item[k])) && String(item[k]).trim() !== ""));
+                const etiqueta = String(item[labelKey] || `${nombreArchivo} #${idx + 1}`).trim();
+                const valor = numKey ? Math.max(0, Number(item[numKey]) || 0) : 1;
+                totalNumerico += valor;
+                mapaEtiquetas.set(etiqueta, (mapaEtiquetas.get(etiqueta) || 0) + valor);
+            });
+
+            return {
+                count: registros.length,
+                total: totalNumerico,
+                series: [...mapaEtiquetas.entries()].map(([etiqueta, valor]) => ({ etiqueta, valor }))
+            };
+        }
+
+        function renderizarGraficosGitHubInicio({ archivos, totalRegistros, totalAcumulado, series, repoInfo, mensajeEstado }) {
+            const metaEl = document.getElementById("ghDataMetaText");
+            const kpiFiles = document.getElementById("ghKpiFiles");
+            const kpiRecords = document.getElementById("ghKpiRecords");
+            const kpiTotal = document.getElementById("ghKpiTotal");
+            const visualEl = document.getElementById("ghDataVisualContainer");
+
+            if (kpiFiles) kpiFiles.textContent = String(archivos);
+            if (kpiRecords) kpiRecords.textContent = String(totalRegistros);
+            if (kpiTotal) kpiTotal.textContent = Number.isInteger(totalAcumulado) ? String(totalAcumulado) : totalAcumulado.toFixed(1);
+
+            const origenTexto = repoInfo && repoInfo.repo
+                ? `${repoInfo.owner}/${repoInfo.repo} · carpeta ${repoInfo.folderPath}/`
+                : `carpeta ${repoInfo ? repoInfo.folderPath : "data"}/`;
+            if (metaEl) {
+                metaEl.textContent = mensajeEstado ? `${origenTexto} — ${mensajeEstado}` : `${origenTexto} · Actualizado ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+            }
+
+            if (!visualEl) return;
+
+            if (!series || series.length === 0) {
+                visualEl.innerHTML = `<div class="gh-status-note">${escaparHTML(mensajeEstado || "No se encontraron datos numéricos o archivos válidos en la carpeta data.")}</div>`;
+                return;
+            }
+
+            const topBarras = [...series].sort((a, b) => b.valor - a.valor).slice(0, 6);
+            const maxBar = Math.max(...topBarras.map(d => d.valor), 1);
+            const barrasHtml = topBarras.map(d => {
+                const pct = Math.max(4, Math.round((d.valor / maxBar) * 100));
+                return `
+                    <div class="gh-bar-row">
+                        <div class="gh-bar-top">
+                            <span>${escaparHTML(d.etiqueta)}</span>
+                            <span><strong>${d.valor}</strong></span>
+                        </div>
+                        <div class="gh-bar-track">
+                            <div class="gh-bar-fill" style="width:${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const paleta = ["#E4007C", "#1a73e8", "#137333", "#f29900", "#9334e6", "#00897b"];
+            const sumaDonut = topBarras.reduce((acc, d) => acc + d.valor, 0) || 1;
+            const radio = 42;
+            const circunferencia = 2 * Math.PI * radio;
+            let offsetAcumulado = 0;
+
+            const segmentosSvg = topBarras.map((d, idx) => {
+                const fraccion = d.valor / sumaDonut;
+                const longitud = fraccion * circunferencia;
+                const color = paleta[idx % paleta.length];
+                const dashArray = `${longitud.toFixed(2)} ${circunferencia.toFixed(2)}`;
+                const dashOffset = (-offsetAcumulado).toFixed(2);
+                offsetAcumulado += longitud;
+                return `<circle cx="56" cy="56" r="${radio}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 56 56)"></circle>`;
+            }).join("");
+
+            const leyendaHtml = topBarras.map((d, idx) => {
+                const pct = Math.round((d.valor / sumaDonut) * 100);
+                const color = paleta[idx % paleta.length];
+                return `
+                    <div class="gh-legend-item">
+                        <span><span class="gh-legend-dot" style="background:${color};"></span>${escaparHTML(d.etiqueta)}</span>
+                        <strong>${pct}%</strong>
+                    </div>
+                `;
+            }).join("");
+
+            visualEl.innerHTML = `
+                <div class="gh-charts-grid">
+                    <div class="gh-chart-card">
+                        <div class="gh-chart-card-title">
+                            <span>Distribución por categoría</span>
+                            <span class="gh-chart-card-sub">Top ${topBarras.length}</span>
+                        </div>
+                        <div class="gh-bar-list">${barrasHtml}</div>
+                    </div>
+                    <div class="gh-chart-card">
+                        <div class="gh-chart-card-title">
+                            <span>Proporción relativa</span>
+                            <span class="gh-chart-card-sub">Total: ${sumaDonut}</span>
+                        </div>
+                        <div class="gh-donut-wrap">
+                            <svg width="112" height="112" viewBox="0 0 112 112" aria-label="Gráfico de proporción">
+                                <circle cx="56" cy="56" r="${radio}" fill="none" stroke="#f1f3f4" stroke-width="14"></circle>
+                                ${segmentosSvg}
+                                <text x="56" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#202124">${topBarras.length}</text>
+                            </svg>
+                            <div class="gh-legend-list">${leyendaHtml}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function cargarDatosGitHubInicio(forzar = false) {
+            const repoInfo = detectarRepoGitHub();
+            const cacheKey = `lcc_gh_data_${repoInfo.owner}_${repoInfo.repo || "local"}_${repoInfo.folderPath}`;
+
+            if (!forzar) {
+                try {
+                    const cachedRaw = sessionStorage.getItem(cacheKey);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && Array.isArray(cached.series) && cached.series.length > 0) {
+                            renderizarGraficosGitHubInicio({ ...cached, repoInfo });
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const metaEl = document.getElementById("ghDataMetaText");
+            if (metaEl) metaEl.textContent = "Consultando carpeta data/ en GitHub...";
+
+            try {
+                let archivosData = [];
+
+                if (repoInfo.owner && repoInfo.repo) {
+                    const ramaParam = repoInfo.branch ? `?ref=${encodeURIComponent(repoInfo.branch)}` : "";
+                    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodeURIComponent(repoInfo.folderPath)}${ramaParam}`;
+                    const respApi = await fetch(apiUrl, { cache: "no-store" });
+                    if (respApi.ok) {
+                        const listado = await respApi.json();
+                        if (Array.isArray(listado)) {
+                            archivosData = listado
+                                .filter(f => f && f.type === "file" && /\.(json|csv)$/i.test(f.name || ""))
+                                .map(f => ({ name: f.name, url: f.download_url }));
+                        }
+                    }
+                }
+
+                if (archivosData.length === 0) {
+                    const candidatosLocales = ["data/resumen.json", "data/indicadores.json", "data/datos.json", "data/datos.csv"];
+                    for (const ruta of candidatosLocales) {
+                        try {
+                            const r = await fetch(ruta, { cache: "no-store" });
+                            if (r.ok) {
+                                archivosData.push({ name: ruta.split("/").pop(), url: ruta });
+                            }
+                        } catch (e) {}
+                    }
+                }
+
+                if (archivosData.length === 0) {
+                    renderizarGraficosGitHubInicio({
+                        archivos: 0,
+                        totalRegistros: 0,
+                        totalAcumulado: 0,
+                        series: [],
+                        repoInfo,
+                        mensajeEstado: "Sin archivos .json o .csv en la carpeta data/."
+                    });
+                    return;
+                }
+
+                let totalRegistros = 0;
+                let totalAcumulado = 0;
+                const acumuladoEtiquetas = new Map();
+
+                for (const archivo of archivosData) {
+                    try {
+                        const resFile = await fetch(archivo.url, { cache: "no-store" });
+                        if (!resFile.ok) continue;
+                        const texto = await resFile.text();
+                        const parsed = archivo.name.toLowerCase().endsWith(".csv")
+                            ? parsearCsvSimple(texto)
+                            : JSON.parse(texto);
+                        const extraido = extraerSeriesDesdePayload(parsed, archivo.name);
+                        totalRegistros += extraido.count;
+                        totalAcumulado += extraido.total;
+                        extraido.series.forEach(s => {
+                            acumuladoEtiquetas.set(s.etiqueta, (acumuladoEtiquetas.get(s.etiqueta) || 0) + s.valor);
+                        });
+                    } catch (e) {}
+                }
+
+                const seriesFinal = [...acumuladoEtiquetas.entries()].map(([etiqueta, valor]) => ({ etiqueta, valor }));
+                const resultado = {
+                    archivos: archivosData.length,
+                    totalRegistros,
+                    totalAcumulado,
+                    series: seriesFinal,
+                    mensajeEstado: ""
+                };
+
+                try { sessionStorage.setItem(cacheKey, JSON.stringify(resultado)); } catch (e) {}
+                renderizarGraficosGitHubInicio({ ...resultado, repoInfo });
+            } catch (err) {
+                renderizarGraficosGitHubInicio({
+                    archivos: 0,
+                    totalRegistros: 0,
+                    totalAcumulado: 0,
+                    series: [],
+                    repoInfo,
+                    mensajeEstado: "No se pudo leer la carpeta data/ desde GitHub."
+                });
+            }
+        }
+
         function escaparHTML(valor) {
             return String(valor ?? "")
                 .replace(/&/g, "&amp;")
@@ -1149,478 +1403,6 @@
             if (!Object.prototype.hasOwnProperty.call(window.alertasNavegacionState.subreportes, subId)) return;
             window.alertasNavegacionState.subreportes[subId] = Boolean(activo);
             actualizarIndicadoresAlertaDOM();
-        }
-
-        // =========================================================================
-        // MOTOR DE EXTRACCIÓN CSV, KPIs Y GRÁFICAS — MI SUCURSAL (data/manifest.json)
-        // =========================================================================
-        let cacheManifestData = null;
-        let chartPrincipalInst = null;
-        let chartSecundariaInst = null;
-        let datosVentasMiSucursalCargados = {
-            headers: [],
-            filas: [],
-            archivos: [],
-            anio: "2026",
-            tipo: "venta_diaria"
-        };
-
-        const ORDEN_MESES_ES = [
-            "enero", "febrero", "marzo", "abril", "mayo", "junio",
-            "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-        ];
-
-        function parsearCSV(texto) {
-            const limpio = String(texto || "").replace(/^\uFEFF/, "").trim();
-            if (!limpio) return { headers: [], rows: [] };
-
-            const lineas = limpio.split(/\r?\n/).filter(l => l.trim().length > 0);
-            if (lineas.length === 0) return { headers: [], rows: [] };
-
-            const primeraLinea = lineas[0];
-            const separador = (primeraLinea.match(/;/g) || []).length > (primeraLinea.match(/,/g) || []).length ? ';' : ',';
-
-            const dividirLinea = (linea) => {
-                const res = [];
-                let actual = '';
-                let enComillas = false;
-                for (let i = 0; i < linea.length; i++) {
-                    const ch = linea[i];
-                    if (ch === '"') {
-                        if (enComillas && linea[i + 1] === '"') {
-                            actual += '"';
-                            i++;
-                        } else {
-                            enComillas = !enComillas;
-                        }
-                    } else if (ch === separador && !enComillas) {
-                        res.push(actual.trim());
-                        actual = '';
-                    } else {
-                        actual += ch;
-                    }
-                }
-                res.push(actual.trim());
-                return res;
-            };
-
-            const headers = dividirLinea(lineas[0]);
-            const rows = [];
-            for (let i = 1; i < lineas.length; i++) {
-                const cols = dividirLinea(lineas[i]);
-                if (cols.every(c => c === "")) continue;
-                const obj = {};
-                headers.forEach((h, idx) => {
-                    obj[h || `col_${idx + 1}`] = cols[idx] !== undefined ? cols[idx] : "";
-                });
-                rows.push(obj);
-            }
-            return { headers, rows };
-        }
-
-        function limpiarNumeroCSV(valor) {
-            if (valor === null || valor === undefined || valor === "") return NaN;
-            const str = String(valor).replace(/[$,%\s]/g, "").replace(/,/g, "");
-            const num = parseFloat(str);
-            return isNaN(num) ? NaN : num;
-        }
-
-        function formatearMonedaMXN(valor) {
-            if (isNaN(valor)) return "$0.00";
-            return valor.toLocaleString("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 2 });
-        }
-
-        function detectarMesEnRuta(ruta) {
-            const nombre = String(ruta || "").split("/").pop().toLowerCase();
-            const encontrado = ORDEN_MESES_ES.find(m => nombre.includes(m));
-            return encontrado ? (encontrado.charAt(0).toUpperCase() + encontrado.slice(1)) : "General";
-        }
-
-        async function obtenerManifestRepositorio(forzar = false) {
-            if (cacheManifestData && !forzar) return cacheManifestData;
-            const resp = await fetch("data/manifest.json", { cache: "no-store" });
-            if (!resp.ok) throw new Error("No se encontró data/manifest.json");
-            const json = await resp.json();
-            cacheManifestData = Array.isArray(json.archivos) ? json.archivos : (Array.isArray(json) ? json : []);
-            return cacheManifestData;
-        }
-
-        function destruirGraficasVentas() {
-            if (chartPrincipalInst) {
-                chartPrincipalInst.destroy();
-                chartPrincipalInst = null;
-            }
-            if (chartSecundariaInst) {
-                chartSecundariaInst.destroy();
-                chartSecundariaInst = null;
-            }
-            const grid = document.getElementById('ventaGralChartsGrid');
-            if (grid) grid.style.display = "none";
-        }
-
-        function renderizarGraficasVentas(filasVisibles, headers, colVenta, colPedidos, filtroMes, anio, tipo) {
-            const grid = document.getElementById('ventaGralChartsGrid');
-            const canvasP = document.getElementById('chartVentasPrincipal');
-            const canvasS = document.getElementById('chartVentasSecundaria');
-            if (!grid || !canvasP || !canvasS || typeof Chart === "undefined" || filasVisibles.length === 0) {
-                destruirGraficasVentas();
-                return;
-            }
-
-            const colEtiqueta = headers.find(h => /fecha|dia|día|mes|division|división|seccion|sección|categoria|categoría|depto|departamento|nombre|desc|concepto|tipo/i.test(h)) || headers[0];
-            const colMetrica = colVenta || colPedidos || headers.find(h => filasVisibles.some(r => !isNaN(limpiarNumeroCSV(r[h]))));
-
-            if (!colMetrica) {
-                destruirGraficasVentas();
-                return;
-            }
-
-            grid.style.display = "grid";
-
-            // Gráfica 1: Serie / evolución o top ordenado
-            const serieMap = new Map();
-            filasVisibles.forEach((row, idx) => {
-                const baseEtiqueta = colEtiqueta ? String(row[colEtiqueta] || "").trim() : "";
-                const etiqueta = baseEtiqueta || (filtroMes === "todos" ? `${row._mes} #${idx + 1}` : `Fila ${idx + 1}`);
-                const clave = filtroMes === "todos" && tipo === "venta_diaria" ? `${row._mes.slice(0, 3)} ${etiqueta}` : etiqueta;
-                const val = limpiarNumeroCSV(row[colMetrica]);
-                if (!isNaN(val)) {
-                    serieMap.set(clave, (serieMap.get(clave) || 0) + val);
-                }
-            });
-
-            let entradasPrincipal = [...serieMap.entries()];
-            const esSerieTiempo = /fecha|dia|día|mes/i.test(colEtiqueta || "") || tipo === "venta_diaria";
-            if (!esSerieTiempo) {
-                entradasPrincipal.sort((a, b) => b[1] - a[1]);
-                entradasPrincipal = entradasPrincipal.slice(0, 12);
-            } else if (entradasPrincipal.length > 35) {
-                entradasPrincipal = entradasPrincipal.slice(-35);
-            }
-
-            const labelsP = entradasPrincipal.map(e => e[0]);
-            const valoresP = entradasPrincipal.map(e => e[1]);
-
-            document.getElementById('tituloGraficaPrincipal').textContent = `${colMetrica} — ${filtroMes === "todos" ? `Año ${anio}` : `${filtroMes} ${anio}`}`;
-            document.getElementById('subtituloGraficaPrincipal').textContent = esSerieTiempo
-                ? `Comportamiento por ${colEtiqueta || "registro"} (${entradasPrincipal.length} puntos)`
-                : `Top ${entradasPrincipal.length} registros por ${colMetrica}`;
-
-            if (chartPrincipalInst) chartPrincipalInst.destroy();
-            chartPrincipalInst = new Chart(canvasP.getContext("2d"), {
-                type: esSerieTiempo ? "line" : "bar",
-                data: {
-                    labels: labelsP,
-                    datasets: [{
-                        label: colMetrica,
-                        data: valoresP,
-                        borderColor: "#E4007C",
-                        backgroundColor: esSerieTiempo ? "rgba(228, 0, 124, 0.14)" : "rgba(228, 0, 124, 0.78)",
-                        borderWidth: 2,
-                        fill: esSerieTiempo,
-                        tension: 0.3,
-                        borderRadius: esSerieTiempo ? 0 : 6,
-                        pointRadius: labelsP.length > 25 ? 1.5 : 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { maxRotation: 45, minRotation: 0, font: { size: 10 } } },
-                        y: { ticks: { font: { size: 10 } } }
-                    }
-                }
-            });
-
-            // Gráfica 2: Distribución por Mes (si hay varios meses) o Top 6 segmentos
-            let labelsS = [];
-            let valoresS = [];
-            if (filtroMes === "todos") {
-                const porMes = new Map();
-                filasVisibles.forEach(row => {
-                    const m = row._mes || "General";
-                    const val = limpiarNumeroCSV(row[colMetrica]);
-                    if (!isNaN(val)) porMes.set(m, (porMes.get(m) || 0) + val);
-                });
-                const arrMes = [...porMes.entries()].sort((a, b) => {
-                    const iA = ORDEN_MESES_ES.indexOf(a[0].toLowerCase());
-                    const iB = ORDEN_MESES_ES.indexOf(b[0].toLowerCase());
-                    return (iA === -1 ? 99 : iA) - (iB === -1 ? 99 : iB);
-                });
-                labelsS = arrMes.map(x => x[0]);
-                valoresS = arrMes.map(x => x[1]);
-                document.getElementById('tituloGraficaSecundaria').textContent = `Distribución mensual (${colMetrica})`;
-                document.getElementById('subtituloGraficaSecundaria').textContent = `Comparativa entre meses disponibles en ${anio}`;
-            } else {
-                const porSegmento = new Map();
-                filasVisibles.forEach((row, idx) => {
-                    const seg = (colEtiqueta && row[colEtiqueta]) ? String(row[colEtiqueta]).trim() : `Registro ${idx + 1}`;
-                    const val = limpiarNumeroCSV(row[colMetrica]);
-                    if (!isNaN(val)) porSegmento.set(seg, (porSegmento.get(seg) || 0) + val);
-                });
-                const topSeg = [...porSegmento.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
-                labelsS = topSeg.map(x => x[0]);
-                valoresS = topSeg.map(x => x[1]);
-                document.getElementById('tituloGraficaSecundaria').textContent = `Top 6 en ${filtroMes}`;
-                document.getElementById('subtituloGraficaSecundaria').textContent = `Participación principal por ${colEtiqueta || "concepto"}`;
-            }
-
-            const paleta = ["#E4007C", "#1a73e8", "#137333", "#f29900", "#9334e6", "#00acc1", "#e53935", "#6d4c41", "#3949ab", "#00897b", "#d81b60", "#546e7a"];
-
-            if (chartSecundariaInst) chartSecundariaInst.destroy();
-            chartSecundariaInst = new Chart(canvasS.getContext("2d"), {
-                type: "doughnut",
-                data: {
-                    labels: labelsS,
-                    datasets: [{
-                        data: valoresS,
-                        backgroundColor: labelsS.map((_, i) => paleta[i % paleta.length]),
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } }
-                    }
-                }
-            });
-        }
-
-        async function cargarVentasMiSucursalInicio(forzarRecarga = false) {
-            const selAnio = document.getElementById('selectAnioVentaInicio');
-            const selTipo = document.getElementById('selectTipoVentaInicio');
-            const selMes = document.getElementById('selectMesVentaInicio');
-            const rutaInfoEl = document.getElementById('ventaGralRutaInfo');
-            const estadoEl = document.getElementById('ventaGralEstadoCarga');
-            const kpisEl = document.getElementById('ventaGralKpisContainer');
-            const tablaEl = document.getElementById('ventaGralTablaContainer');
-
-            if (!selAnio || !selTipo || !kpisEl || !tablaEl) return;
-
-            const anio = selAnio.value || "2026";
-            const tipo = selTipo.value || "venta_diaria";
-            const prefijoRuta = `data/data_${anio}/mi_sucursal/venta/${tipo}/`;
-
-            if (rutaInfoEl) rutaInfoEl.textContent = `Carpeta: ${prefijoRuta}`;
-            if (estadoEl) {
-                estadoEl.textContent = "Leyendo manifest.json...";
-                estadoEl.style.color = "#1a73e8";
-            }
-
-            try {
-                const todosLosArchivos = await obtenerManifestRepositorio(forzarRecarga);
-                const rutasFiltradas = todosLosArchivos
-                    .filter(ruta => ruta.startsWith(prefijoRuta) && ruta.toLowerCase().endsWith(".csv"))
-                    .sort((a, b) => {
-                        const idxA = ORDEN_MESES_ES.findIndex(m => a.toLowerCase().includes(m));
-                        const idxB = ORDEN_MESES_ES.findIndex(m => b.toLowerCase().includes(m));
-                        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-                        return a.localeCompare(b);
-                    });
-
-                if (rutasFiltradas.length === 0) {
-                    destruirGraficasVentas();
-                    if (estadoEl) {
-                        estadoEl.textContent = "Sin CSV registrados";
-                        estadoEl.style.color = "#c5221f";
-                    }
-                    if (selMes) selMes.innerHTML = `<option value="todos">Todos los meses</option>`;
-                    kpisEl.innerHTML = "";
-                    tablaEl.innerHTML = `
-                        <div class="empty-negados">
-                            No hay archivos <code>.csv</code> registrados en <code>${escaparHTML(prefijoRuta)}</code> dentro de <code>data/manifest.json</code>.<br>
-                            <span style="font-size:11px;">Cambia el selector a <strong>Venta Diaria</strong>, <strong>Venta por División</strong>, <strong>Venta por Sección</strong> o <strong>Venta por Categoría</strong>, o sube un nuevo <code>data.zip</code>.</span>
-                        </div>
-                    `;
-                    return;
-                }
-
-                let headersGlobales = [];
-                let filasConsolidadas = [];
-                const mesesEncontrados = new Set();
-
-                for (const rutaCSV of rutasFiltradas) {
-                    const resp = await fetch(rutaCSV, { cache: "no-store" });
-                    if (!resp.ok) continue;
-                    const texto = await resp.text();
-                    const { headers, rows } = parsearCSV(texto);
-                    if (headersGlobales.length === 0 && headers.length > 0) {
-                        headersGlobales = headers;
-                    }
-                    const mesArchivo = detectarMesEnRuta(rutaCSV);
-                    mesesEncontrados.add(mesArchivo);
-                    const nombreCorto = rutaCSV.split("/").pop();
-
-                    rows.forEach(r => {
-                        filasConsolidadas.push({
-                            _mes: mesArchivo,
-                            _archivoOrigen: nombreCorto,
-                            ...r
-                        });
-                    });
-                }
-
-                datosVentasMiSucursalCargados = {
-                    headers: headersGlobales,
-                    filas: filasConsolidadas,
-                    archivos: rutasFiltradas,
-                    anio,
-                    tipo
-                };
-
-                if (selMes) {
-                    const mesPrevio = selMes.value;
-                    selMes.innerHTML = `<option value="todos">Todos los meses (${mesesEncontrados.size})</option>`;
-                    [...mesesEncontrados].forEach(m => {
-                        const opt = document.createElement("option");
-                        opt.value = m;
-                        opt.textContent = m;
-                        selMes.appendChild(opt);
-                    });
-                    if ([...selMes.options].some(o => o.value === mesPrevio)) {
-                        selMes.value = mesPrevio;
-                    }
-                }
-
-                renderizarVistaVentasMiSucursal();
-            } catch (err) {
-                destruirGraficasVentas();
-                if (estadoEl) {
-                    estadoEl.textContent = "Falta data/manifest.json";
-                    estadoEl.style.color = "#c5221f";
-                }
-                kpisEl.innerHTML = "";
-                tablaEl.innerHTML = `
-                    <div class="empty-negados">
-                        No se pudo cargar <code>data/manifest.json</code>.<br>
-                        <span style="font-size:11px;">Verifica que <code>data/manifest.json</code> exista en el repositorio y que la página cargue desde servidor/GitHub Pages.</span>
-                    </div>
-                `;
-            }
-        }
-
-        function renderizarVistaVentasMiSucursal() {
-            const kpisEl = document.getElementById('ventaGralKpisContainer');
-            const tablaEl = document.getElementById('ventaGralTablaContainer');
-            const estadoEl = document.getElementById('ventaGralEstadoCarga');
-            const selMes = document.getElementById('selectMesVentaInicio');
-
-            const { headers, filas, archivos, anio, tipo } = datosVentasMiSucursalCargados;
-            const filtroMes = selMes ? selMes.value : "todos";
-
-            const filasVisibles = filtroMes === "todos"
-                ? filas
-                : filas.filter(f => f._mes === filtroMes);
-
-            if (filasVisibles.length === 0) {
-                destruirGraficasVentas();
-                kpisEl.innerHTML = "";
-                tablaEl.innerHTML = `<div class="empty-negados">No hay registros para el filtro seleccionado.</div>`;
-                return;
-            }
-
-            const colVenta = headers.find(h => /venta|importe|monto|total|ingreso/i.test(h));
-            const colPedidos = headers.find(h => /pedido|orden|ticket|transaccion|pieza|unidad/i.test(h) && !/prom/i.test(h));
-            const colTicketProm = headers.find(h => /prom|tkt|ticket_prom/i.test(h));
-
-            let sumaVenta = 0;
-            let sumaPedidos = 0;
-            let sumaTicketProm = 0;
-            let countTicketProm = 0;
-
-            filasVisibles.forEach(row => {
-                if (colVenta) {
-                    const v = limpiarNumeroCSV(row[colVenta]);
-                    if (!isNaN(v)) sumaVenta += v;
-                }
-                if (colPedidos) {
-                    const p = limpiarNumeroCSV(row[colPedidos]);
-                    if (!isNaN(p)) sumaPedidos += p;
-                }
-                if (colTicketProm) {
-                    const tp = limpiarNumeroCSV(row[colTicketProm]);
-                    if (!isNaN(tp)) {
-                        sumaTicketProm += tp;
-                        countTicketProm++;
-                    }
-                }
-            });
-
-            let kpisHtml = `
-                <div class="venta-kpi-box">
-                    <div class="venta-kpi-label">Archivos / Filas</div>
-                    <div class="venta-kpi-val">${archivos.length} CSV · ${filasVisibles.length.toLocaleString("es-MX")}</div>
-                    <div class="venta-kpi-sub">Periodo: ${escaparHTML(filtroMes === "todos" ? `Año ${anio}` : `${filtroMes} ${anio}`)}</div>
-                </div>
-            `;
-
-            if (colVenta) {
-                kpisHtml += `
-                    <div class="venta-kpi-box" style="border-top-color:#137333;">
-                        <div class="venta-kpi-label">${escaparHTML(colVenta)}</div>
-                        <div class="venta-kpi-val" style="color:#137333;">${formatearMonedaMXN(sumaVenta)}</div>
-                        <div class="venta-kpi-sub">Total acumulado en vista</div>
-                    </div>
-                `;
-            }
-
-            if (colPedidos) {
-                kpisHtml += `
-                    <div class="venta-kpi-box" style="border-top-color:#1a73e8;">
-                        <div class="venta-kpi-label">${escaparHTML(colPedidos)}</div>
-                        <div class="venta-kpi-val" style="color:#1a73e8;">${sumaPedidos.toLocaleString("es-MX")}</div>
-                        <div class="venta-kpi-sub">Acumulado en vista</div>
-                    </div>
-                `;
-            }
-
-            if (colTicketProm || (colVenta && colPedidos && sumaPedidos > 0)) {
-                const valorTP = colTicketProm && countTicketProm > 0
-                    ? (sumaTicketProm / countTicketProm)
-                    : (sumaVenta / sumaPedidos);
-                kpisHtml += `
-                    <div class="venta-kpi-box" style="border-top-color:#f29900;">
-                        <div class="venta-kpi-label">${escaparHTML(colTicketProm || "Promedio")}</div>
-                        <div class="venta-kpi-val">${formatearMonedaMXN(valorTP)}</div>
-                        <div class="venta-kpi-sub">Promedio de referencia</div>
-                    </div>
-                `;
-            }
-
-            kpisEl.innerHTML = kpisHtml;
-
-            renderizarGraficasVentas(filasVisibles, headers, colVenta, colPedidos, filtroMes, anio, tipo);
-
-            const limiteRender = 250;
-            const filasTabla = filasVisibles.slice(0, limiteRender);
-            const avisoLimite = filasVisibles.length > limiteRender
-                ? `<div style="font-size:11px; color:var(--label-color); padding:6px 4px;">Mostrando las primeras ${limiteRender} filas de ${filasVisibles.length.toLocaleString("es-MX")}. Filtra por mes para acotar.</div>`
-                : "";
-
-            const thHtml = `<th>Mes</th>` + headers.map(h => `<th>${escaparHTML(h)}</th>`).join("");
-            const trHtml = filasTabla.map(row => {
-                const tds = headers.map(h => `<td>${escaparHTML(row[h] ?? "")}</td>`).join("");
-                return `<tr><td><strong>${escaparHTML(row._mes)}</strong></td>${tds}</tr>`;
-            }).join("");
-
-            tablaEl.innerHTML = `
-                ${avisoLimite}
-                <div class="venta-table-wrap">
-                    <table class="venta-data-table">
-                        <thead><tr>${thHtml}</tr></thead>
-                        <tbody>${trHtml}</tbody>
-                    </table>
-                </div>
-            `;
-
-            if (estadoEl) {
-                estadoEl.textContent = `✓ ${filasVisibles.length.toLocaleString("es-MX")} filas cargadas`;
-                estadoEl.style.color = "#137333";
-            }
         }
 
         function esReporteUrgente(sub) {
@@ -2098,7 +1880,7 @@
                     }
                     actualizarRestriccionesRol();
                     restaurarVistaGuardadaEnRecarga();
-                    cargarVentasMiSucursalInicio();
+                    cargarDatosGitHubInicio(false);
                     cargarDatosPersistidos(datos.empleado);
                     evaluarAlertasReportesNuevos(esInicioSesionManual);
                     iniciarControlInactividad();
@@ -2247,9 +2029,7 @@
             document.querySelectorAll('.section-pane').forEach(pane => pane.classList.remove('active'));
             const paneActivo = document.getElementById(`pane-${nombreSeccion}`);
             if (paneActivo) paneActivo.classList.add('active');
-            if (nombreSeccion === 'inicio') {
-                cargarVentasMiSucursalInicio();
-            }
+            if (nombreSeccion === 'inicio') cargarDatosGitHubInicio(false);
             if (nombreSeccion !== 'reportes' && window.alertasNavegacionState.secciones[nombreSeccion]) {
                 configurarAlertaSeccion(nombreSeccion, false);
             }
@@ -3454,9 +3234,9 @@
                         <div><strong>Periodo:</strong> ${escaparHTML(formatearMesAnoDesdeClave(extraerClaveMesDeItem(item)))}</div>
                         <div><strong>Estatus:</strong> ${escaparHTML(item.estatusGerencia || "Finalizado")}</div>
                         <div><strong>Fecha de creación:</strong> ${escaparHTML(item.fechaCreacion || "-")}</div>
-                        <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")} · <strong>N° Empleado:</strong> ${empTrab}</div>
+                        <div><strong>Trabajado por:</strong> ${escaparHTML(item.usuarioTrabajo || "-")} · <strong>N° Empleado:</strong> ${escaparHTML(empTrab)}</div>
                         <div><strong>Validado el:</strong> ${escaparHTML(item.validadoEn || "-")}</div>
-                        <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")} · <strong>N° Empleado:</strong> ${empVal}</div>
+                        <div><strong>Validado por:</strong> ${escaparHTML(item.validadoPor || "-")} · <strong>N° Empleado:</strong> ${escaparHTML(empVal)}</div>
                     </div>
                     <table>
                         <thead>
@@ -3869,137 +3649,115 @@
                                 <span class="negado-desc">${escaparHTML(item.desc)}</span>
                             </div>
                         </div>
-                        <div class="negado-card-bottom" style="flex-direction: column; align-items: stretch; gap: 8px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">${statusBadge}</div>
+                        <div class="negado-card-bottom" style="flex-direction: column; align-items: stretch; gap: 6px;">
+                            ${statusBadge}
                             ${controlHtml}
                         </div>
                     </div>
                 `;
             });
-            htmlRes += `</div>`;
-            container.innerHTML = htmlRes;
+            container.innerHTML = htmlRes + `</div>`;
         }
 
-        async function ejecutarAccionOperativaCarpeta(indexProd, accionSeleccionada, escaneado = false) {
-            if (!accionSeleccionada) return;
+        async function ejecutarAccionOperativaCarpeta(indexProd, opcion, esPorEscaneo = false) {
+            if (!opcion) return;
             const sub = obtenerSubreporteActual();
             if (!sub || !puedeEditarSubreporte(sub)) return;
-            const prod = sub.productos[indexProd];
-            if (!prod) return;
-            const esEscaneo = Boolean(escaneado) || accionSeleccionada === "Se exhibe en mueble";
-            const nombreUsuario = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
-            const empUsuario = sesionActualGlobal ? String(sesionActualGlobal.empleado || "") : "";
-            prod.accionAplicada = accionSeleccionada;
-            prod.escaneado = esEscaneo;
-            prod.trabajadoPor = nombreUsuario;
-            prod.empleadoTrabajo = empUsuario;
-            if (esEscaneo) prod.respuestaGerencia = "";
-            else if (!prod.respuestaGerencia) prod.respuestaGerencia = "🚫";
-            if (nombreUsuario) sub.usuarioTrabajo = nombreUsuario;
-            if (empUsuario) sub.empleadoTrabajo = empUsuario;
-            await sincronizarAbastoMensual(true);
-            guardarEstadoCompleto();
-            renderizarDetalleCarpetaAbierta();
-            renderizarReportesActivosGUI();
-            if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, accionSeleccionada, esEscaneo, nombreUsuario, empUsuario); } catch (e) {}
+            if (sub.productos[indexProd]) {
+                const empActual = sesionActualGlobal ? String(sesionActualGlobal.empleado || "") : "";
+                const usuarioActual = sesionActualGlobal ? `${sesionActualGlobal.nombre} (${sesionActualGlobal.departamento})` : "";
+                sub.productos[indexProd].accionAplicada = opcion;
+                if (esPorEscaneo) {
+                    sub.productos[indexProd].escaneado = true;
+                    sub.productos[indexProd].respuestaGerencia = "";
+                }
+                sub.productos[indexProd].trabajadoPor = usuarioActual;
+                sub.productos[indexProd].empleadoTrabajo = empActual;
+                if (usuarioActual) sub.usuarioTrabajo = usuarioActual;
+                if (empActual) sub.empleadoTrabajo = empActual;
+                const prod = sub.productos[indexProd];
+                await sincronizarAbastoMensual(true);
+                guardarEstadoCompleto();
+                renderizarDetalleCarpetaAbierta();
+                renderizarReportesActivosGUI();
+                if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, opcion, prod.escaneado, usuarioActual, empActual); } catch (e) {}
+                }
             }
         }
+
         async function quitarAccionOperativaCarpeta(indexProd) {
             const sub = obtenerSubreporteActual();
             if (!sub || !puedeEditarSubreporte(sub)) return;
-            const prod = sub.productos[indexProd];
-            if (!prod) return;
-            prod.accionAplicada = null;
-            prod.escaneado = false;
-            prod.trabajadoPor = "";
-            prod.empleadoTrabajo = "";
-            prod.respuestaGerencia = "🚫";
-            await sincronizarAbastoMensual(true);
-            guardarEstadoCompleto();
-            renderizarDetalleCarpetaAbierta();
-            renderizarReportesActivosGUI();
-            if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
-                try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false, "", ""); } catch (e) {}
+            if (sub.productos[indexProd]) {
+                sub.productos[indexProd].accionAplicada = null;
+                sub.productos[indexProd].escaneado = false;
+                sub.productos[indexProd].trabajadoPor = "";
+                sub.productos[indexProd].empleadoTrabajo = "";
+                sub.productos[indexProd].respuestaGerencia = "🚫";
+                const prod = sub.productos[indexProd];
+                await sincronizarAbastoMensual(true);
+                guardarEstadoCompleto();
+                renderizarDetalleCarpetaAbierta();
+                renderizarReportesActivosGUI();
+                if (typeof window.actualizarAccionSubreporteEnFirebase === "function") {
+                    try { await window.actualizarAccionSubreporteEnFirebase(sub.depto, sub.id, prod.sku, null, false, "", ""); } catch (e) {}
+                }
             }
         }
 
-        function abrirModalReporteError(indexProd) { indexProductoReporteError = indexProd; abrirModal('errorReportModal'); }
+        function abrirModalReporteError(index) { indexProductoReporteError = index; abrirModal('errorReportModal'); }
         function cerrarModalReporteError() { indexProductoReporteError = null; cerrarModal('errorReportModal'); }
-        function confirmarReporteErrorDato(motivoError) {
-            if (indexProductoReporteError !== null && listaPendientesGlobal[indexProductoReporteError]) {
-                let item = listaPendientesGlobal[indexProductoReporteError];
-                item.reporteErrorDato = motivoError;
-                guardarEstadoCompleto(); alert(`Reporte enviado: "${motivoError}".`); cerrarModalReporteError();
+        function confirmarReporteErrorDato(tipoError) {
+            const sub = obtenerSubreporteActual();
+            if (sub && indexProductoReporteError !== null && sub.productos[indexProductoReporteError]) {
+                const prod = sub.productos[indexProductoReporteError];
+                alert(`Inconsistencia reportada en SKU ${prod.sku}: "${tipoError}".`);
+                cerrarModalReporteError();
             }
         }
 
         if (form) {
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const empleadoInput = document.getElementById('empleado');
-                const nombreInput = document.getElementById('nombre');
-                const empValue = empleadoInput.value.trim();
-                const nomValue = nombreInput.value.trim();
-                const deptoValue = selectDepartamento.value;
-
-                if (!/^\d{9}$/.test(empValue)) {
+                const emp = document.getElementById('empleado').value.trim(), nom = document.getElementById('nombre').value.trim(), depto = selectDepartamento.value;
+                if (!/^\d{9}$/.test(emp)) {
                     mensajeAlerta.textContent = "El número de empleado debe tener exactamente 9 dígitos.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
-                if (!deptoValue || (departamentosDisponiblesGlobal.length > 0 && !departamentosDisponiblesGlobal.includes(deptoValue))) {
+                if (!depto) {
                     mensajeAlerta.textContent = "Selecciona un departamento válido de la lista.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
-
-                mensajeAlerta.textContent = "";
-                mostrarLoader("Verificando credenciales en base de datos");
-
+                mostrarLoader("Verificando acceso");
+                let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
                 try {
-                    const queryParams = new URLSearchParams({
-                        action: 'login',
-                        empleado: empValue,
-                        nombre: nomValue,
-                        departamento: deptoValue
+                    let json = await consultarAppsScriptApi({
+                        nombre: nom,
+                        departamento: depto,
+                        sessionToken: token
                     });
-                    const response = await fetch(`${WEB_APP_URL}?${queryParams.toString()}`);
-                    const data = await response.json();
-
-                    if (data.status === "authorized") {
-                        const token = "token_" + Math.random().toString(36).substring(2) + "_" + Date.now();
-                        const sesionData = {
-                            empleado: empValue,
-                            nombre: nomValue,
-                            departamento: deptoValue,
-                            isAdmin: Boolean(data.isAdmin),
-                            sessionToken: token
-                        };
-                        if (!validarEstructuraSesion(sesionData)) {
+                    if (json && json.access) {
+                        if (Array.isArray(json.departments) && json.departments.length > 0) {
+                            poblarSelectDepartamentos(json.departments);
+                            guardarCacheDepartamentosUsuarios(departamentosDisponiblesGlobal);
+                        }
+                        const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
+                        if (!validarEstructuraSesion(sesionObj)) {
                             ocultarLoader();
-                            mensajeAlerta.textContent = "Datos de sesión no válidos.";
+                            mensajeAlerta.textContent = "Datos de sesión inválidos.";
                             mensajeAlerta.className = "mensaje error";
                             return;
                         }
-                        localStorage.setItem('lcc_sesion', JSON.stringify(sesionData));
+                        modalAlertaLoginMostradoEnEstaCarga = false;
+                        localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
                         restablecerVistaIngresoInicial();
-                        modalAlertaLoginMostradoEnEstaCarga = true;
-                        setTimeout(() => {
-                            ocultarLoader();
-                            verificarSesionGuardada(true);
-                        }, 500);
-                    } else {
-                        ocultarLoader();
-                        mensajeAlerta.textContent = data.message || "Credenciales no autorizadas.";
-                        mensajeAlerta.className = "mensaje error";
-                    }
-                } catch (error) {
-                    ocultarLoader();
-                    mensajeAlerta.textContent = "Error de conexión al validar acceso.";
-                    mensajeAlerta.className = "mensaje error";
-                }
+                        verificarSesionGuardada(true); ocultarLoader();
+                    } else { ocultarLoader(); mensajeAlerta.textContent = (json && json.message) || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
+                } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
             });
         }
     </script>
