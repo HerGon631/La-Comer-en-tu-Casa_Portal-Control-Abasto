@@ -1973,15 +1973,39 @@
         }
         function leerCacheDepartamentosUsuarios() { try { const parsed = JSON.parse(localStorage.getItem(CLAVE_CACHE_DEPTOS_USUARIOS) || "null"); return parsed ? normalizarListaDepartamentos(parsed.departments || parsed) : []; } catch (e) { return []; } }
         function guardarCacheDepartamentosUsuarios(lista) { try { localStorage.setItem(CLAVE_CACHE_DEPTOS_USUARIOS, JSON.stringify({ range: RANGO_DEPTOS_USUARIOS, updatedAt: Date.now(), departments: lista })); } catch (e) {} }
+        const DEPTOS_RESPALDO_LOCAL = Object.freeze([
+            "Abarrotes", "Alimentación", "Alimentos Preparados", "Carnes",
+            "Frutas y Verduras", "Gerencia", "Hogar", "La Comer en tu Casa",
+            "Mesa de Control", "Panadería", "Perecederos", "Pescados y Mariscos",
+            "Recursos Humanos", "Repostería", "Salchichonería", "Tortillería"
+        ]);
         async function cargarDepartamentos() {
             const enCache = leerCacheDepartamentosUsuarios();
-            if (enCache.length > 0) poblarSelectDepartamentos(enCache);
-            try {
-                const result = await consultarAppsScriptApi({ action: 'getDepartamentosUsuarios', sheet: 'Usuarios', range: 'G3:G1000' });
-                const limpios = normalizarListaDepartamentos((result && (result.departments || result.departamentos || result.values)) || []);
-                if (limpios.length > 0) { guardarCacheDepartamentosUsuarios(limpios); poblarSelectDepartamentos(limpios); }
-                else if (enCache.length === 0) poblarSelectDepartamentos([], "Sin departamentos en Usuarios!G3:G1000");
-            } catch (error) { if (enCache.length === 0) poblarSelectDepartamentos([], "Error al consultar Usuarios!G3:G1000"); }
+            if (enCache.length > 0) {
+                poblarSelectDepartamentos(enCache);
+            } else {
+                poblarSelectDepartamentos(DEPTOS_RESPALDO_LOCAL);
+            }
+
+            const intentos = [
+                { action: 'getDepartamentosUsuarios', sheet: 'Usuarios', range: 'G3:G1000' },
+                { action: 'getDepartamentos', sheet: 'Usuarios', range: 'G3:G1000' },
+                { action: 'getDepartments' }
+            ];
+
+            for (const params of intentos) {
+                try {
+                    const result = await consultarAppsScriptApi(params);
+                    const limpios = normalizarListaDepartamentos(
+                        (result && (result.departments || result.departamentos || result.values || result.data)) || []
+                    );
+                    if (limpios.length > 0) {
+                        guardarCacheDepartamentosUsuarios(limpios);
+                        poblarSelectDepartamentos(limpios);
+                        return;
+                    }
+                } catch (error) {}
+            }
         }
 
         cargarDepartamentos();
