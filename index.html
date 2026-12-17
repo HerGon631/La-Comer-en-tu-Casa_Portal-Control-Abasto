@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -46,7 +45,7 @@ html
         label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: bold; color: var(--label-color); letter-spacing: 0.5px; }
         input, select { width: 100%; padding: 12px 14px; border: 1px solid #dadce0; border-radius: 10px; font-size: 14px; outline: none; background-color: #fff; color: var(--text-color); }
         input:focus, select:focus { border-color: var(--mexican-pink); box-shadow: 0 0 0 2px rgba(228, 0, 124, 0.2); }
-        .btn-create-user { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; background-color: #ffffff; color: var(--mexican-pink); border: 2px solid var(--mexican-pink); border-radius: 12px; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; margin-top: 4px; margin-bottom: 12px; }
+        .btn-create-user { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; background-color: #ffffff; color: var(--mexican-pink); border: 2px solid var(--mexican-pink); border-radius: 12px; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; margin-top: 4px; }
         .btn-create-user:hover { background-color: var(--mexican-pink); color: #ffffff; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
         .login-divider { border: 0; height: 2px; background-color: var(--mexican-pink); margin: 16px 0; border-radius: 2px; opacity: 0.85; }
         button.btn-primary { width: 100%; padding: 14px; background-color: var(--mexican-pink); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 0; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
@@ -230,9 +229,7 @@ html
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
         .locked-banner { background: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 14px; line-height: 1.5; }
 
-        /* =========================================================
-           TABLERO EJECUTIVO EN VIVO — JERARQUÍA REAL DE data/
-           ========================================================= */
+        /* TABLERO EJECUTIVO EN VIVO */
         .live-board-wrapper { margin-top: 22px; padding-top: 20px; border-top: 2px solid #f1f3f4; }
         .live-board-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
         .live-board-heading { display: flex; flex-direction: column; gap: 4px; }
@@ -540,7 +537,6 @@ html
                     <div id="adminBadge" style="display:none; background: #e6f4ea; color: #137333; padding: 10px; border-radius: 8px; margin: 15px 0; font-weight: bold; font-size: 14px;">🛡️ Modo Administrador Activado</div>
                     <p class="success" style="margin-top: 15px;">Acceso autorizado correctamente por la base de datos.</p>
 
-                    <!-- TABLERO EJECUTIVO EN VIVO (Jerarquía completa de data/) -->
                     <div class="live-board-wrapper" id="liveBoardSection">
                         <div class="live-board-topbar">
                             <div class="live-board-heading">
@@ -622,7 +618,7 @@ html
                             </div>
                             <div class="live-kpi-card amber">
                                 <div class="live-kpi-title">Registros Analizados</div>
-                                <div class="live-kpi-val" id="liveKpiFilas">—</div>
+                                <div class="live-kpi-val" id="liveKpiFilas">0</div>
                                 <div class="live-kpi-foot" id="liveKpiFuentesFoot">0 archivos en ruta</div>
                             </div>
                         </div>
@@ -853,11 +849,7 @@ html
                     };
                 }).sort((a, b) => b.creadoEnMs - a.creadoEnMs);
 
-                return {
-                    depto: deptoNombre,
-                    subreportes,
-                    seleccionadoParaEliminar: false
-                };
+                return { depto: deptoNombre, subreportes, seleccionadoParaEliminar: false };
             });
 
             window.carpetasDeptoList = carpetas;
@@ -866,9 +858,7 @@ html
             if (typeof evaluarAlertasReportesNuevos === "function") evaluarAlertasReportesNuevos(false);
             if (typeof guardarEstadoCompleto === "function") guardarEstadoCompleto();
             if (typeof renderizarReportesActivosGUI === "function") renderizarReportesActivosGUI();
-            if (window.contextoCarpetaAbierta && typeof renderizarDetalleCarpetaAbierta === "function") {
-                renderizarDetalleCarpetaAbierta();
-            }
+            if (window.contextoCarpetaAbierta && typeof renderizarDetalleCarpetaAbierta === "function") renderizarDetalleCarpetaAbierta();
         });
 
         onValue(ref(db, "historial_validado"), (snapshot) => {
@@ -910,7 +900,7 @@ html
                 if (!/^\d{4}-\d{2}$/.test(claveMes)) return;
                 const entry = raw[claveMes] || {};
                 fusionado[claveMes] = {
-                    claveMes: claveMes,
+                    claveMes,
                     etiqueta: entry.etiqueta || (typeof formatearMesAnoDesdeClave === "function" ? formatearMesAnoDesdeClave(claveMes) : claveMes),
                     puntos: Number(entry.puntos || 0),
                     total: Number(entry.total || 0),
@@ -926,7 +916,7 @@ html
         window.guardarAbastoMensualEnFirebase = async function(claveMes, dataMes) {
             if (!/^\d{4}-\d{2}$/.test(String(claveMes || "")) || !dataMes) return;
             await set(ref(db, `abasto_mensual/${encodeURIComponent(claveMes)}`), {
-                claveMes: claveMes,
+                claveMes,
                 etiqueta: String(dataMes.etiqueta || claveMes),
                 puntos: Number(dataMes.puntos || 0),
                 total: Number(dataMes.total || 0),
@@ -954,11 +944,7 @@ html
                     respuestaGerencia: p.respuestaGerencia || "🚫"
                 };
             });
-
-            await update(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}`), {
-                depto: subreporte.depto
-            });
-
+            await update(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}`), { depto: subreporte.depto });
             await set(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}/subreportes/${encodeURIComponent(subreporte.id)}`), {
                 ...subreporte,
                 id: subreporte.id,
@@ -1028,7 +1014,6 @@ html
                     respuestaGerencia: p.respuestaGerencia || "🚫"
                 };
             });
-
             await update(ref(db, `carpetas_depto/${encodeURIComponent(depto)}/subreportes/${encodeURIComponent(idSubreporte)}`), {
                 estado: "gerencia",
                 finalizadoPorTiempo: Boolean(porTiempo),
@@ -1055,13 +1040,12 @@ html
                     cant: p.cant || "",
                     img: p.img || `productos-img/${skuKey}.jpg`,
                     accionAplicada: p.accionAplicada || "No trabajado",
-                    escaneado: escaneado,
+                    escaneado,
                     trabajadoPor: p.trabajadoPor || subreporte.usuarioTrabajo || "",
                     empleadoTrabajo: p.empleadoTrabajo || subreporte.empleadoTrabajo || "",
                     respuestaGerencia: escaneado ? "" : (p.respuestaGerencia || "🚫")
                 };
             });
-
             const historialId = `${subreporte.id.replace(/[^a-zA-Z0-9_-]/g, "_")}-${Date.now()}`;
             await set(ref(db, `historial_validado/${historialId}`), {
                 ...subreporte,
@@ -1083,15 +1067,12 @@ html
                 empleadoValidacion: empleadoValidacion || subreporte.empleadoValidacion || "",
                 productos: productosMap
             });
-
             await remove(ref(db, `carpetas_depto/${encodeURIComponent(subreporte.depto)}/subreportes/${encodeURIComponent(subreporte.id)}`));
         };
 
         window.eliminarCarpetasDeptoEnFirebase = async function(deptos) {
             if (!Array.isArray(deptos)) return;
-            for (const d of deptos) {
-                await remove(ref(db, `carpetas_depto/${encodeURIComponent(d)}`));
-            }
+            for (const d of deptos) await remove(ref(db, `carpetas_depto/${encodeURIComponent(d)}`));
         };
     </script>
 
@@ -1108,16 +1089,9 @@ html
         const DEPTOS_SOLO_ALERTAS_URGENTES = Object.freeze(["La Comer en tu Casa", "Recursos Humanos"]);
         const DEPTOS_ALERTA_FINALIZADOS = Object.freeze(["Gerencia", "Recursos Humanos"]);
         const DEPTOS_CON_BUSCADOR = Object.freeze([
-            "Alimentos Preparados",
-            "Carnes",
-            "Carnicería",
-            "Salchichonería",
-            "Pescados y Mariscos",
-            "Panadería",
-            "Repostería",
-            "Panadería y Repostería",
-            "Perecederos",
-            "Frutas y Verduras"
+            "Alimentos Preparados", "Carnes", "Carnicería", "Salchichonería",
+            "Pescados y Mariscos", "Panadería", "Repostería", "Panadería y Repostería",
+            "Perecederos", "Frutas y Verduras"
         ]);
         const NOMBRES_MESES = Object.freeze([
             "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -1361,6 +1335,18 @@ html
                     if (lista.length > 0) return lista;
                 } catch (e) {}
             }
+
+            try {
+                const treeResp = await fetch(`https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/git/trees/HEAD?recursive=1`, { cache: "no-store" });
+                if (treeResp.ok) {
+                    const treeData = await treeResp.json();
+                    const blobs = Array.isArray(treeData.tree) ? treeData.tree : [];
+                    return blobs
+                        .filter(b => b.type === "blob" && /^data\/.+\.(csv|cvs|json)$/i.test(b.path) && !/manifest\.json$/i.test(b.path))
+                        .map(b => ({ archivo: b.path.replace(/^data\//, "") }));
+                }
+            } catch (e) {}
+
             return [];
         }
 
@@ -1403,7 +1389,7 @@ html
                 document.getElementById("liveTableContainer").innerHTML = `
                     <div class="live-empty-box">
                         📂 La carpeta <strong>data/${escaparHTML(rutaRelativaCarpeta)}/</strong> aún no tiene archivos CSV con datos.<br>
-                        En cuanto subas un archivo aquí y se actualice <code>data/manifest.json</code>, las gráficas y tablas aparecerán automáticamente.
+                        En cuanto subas un archivo aquí, las gráficas y tablas aparecerán automáticamente.
                     </div>`;
                 if (liveBarChartInstance) { liveBarChartInstance.destroy(); liveBarChartInstance = null; }
                 if (liveSecondaryChartInstance) { liveSecondaryChartInstance.destroy(); liveSecondaryChartInstance = null; }
@@ -1603,9 +1589,7 @@ html
         }
 
         function exportarVistaTableroCsv() {
-            if (!tableroRegistrosFiltrados || tableroRegistrosFiltrados.length === 0) {
-                return;
-            }
+            if (!tableroRegistrosFiltrados || tableroRegistrosFiltrados.length === 0) return;
             const lineas = ["Indicador,Concepto,Periodo,Valor,Unidad"];
             tableroRegistrosFiltrados.forEach(r => {
                 lineas.push(`"${String(r.indicador).replace(/"/g, '""')}","${String(r.concepto).replace(/"/g, '""')}","${String(r.periodo).replace(/"/g, '""')}",${r.valor},"${String(r.unidad || "").replace(/"/g, '""')}"`);
@@ -2684,44 +2668,40 @@ html
         if (form) {
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const emp = document.getElementById('empleado').value.trim(), nom = document.getElementById('nombre').value.trim(), depto = selectDepartamento.value;
-                if (!/^\d{9}$/.test(emp)) {
+                const empleado = document.getElementById('empleado').value.trim();
+                const nombre = document.getElementById('nombre').value.trim();
+                const depto = document.getElementById('departamento').value;
+                if (!/^\d{9}$/.test(empleado)) {
                     mensajeAlerta.textContent = "El número de empleado debe tener exactamente 9 dígitos.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
-                if (!depto) {
-                    mensajeAlerta.textContent = "Selecciona un departamento válido de la lista.";
+                if (!nombre || !depto) {
+                    mensajeAlerta.textContent = "Complete todos los campos.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
                 mostrarLoader("Verificando acceso");
-                let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
                 try {
-                    let json = await consultarAppsScriptApi({
-                        nombre: nom,
-                        departamento: depto,
-                        sessionToken: token
-                    });
-                    if (json && json.access) {
-                        if (Array.isArray(json.departments) && json.departments.length > 0) {
-                            poblarSelectDepartamentos(json.departments);
-                            guardarCacheDepartamentosUsuarios(departamentosDisponiblesGlobal);
-                        }
-                        const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
-                        if (!validarEstructuraSesion(sesionObj)) {
-                            ocultarLoader();
-                            mensajeAlerta.textContent = "Datos de sesión inválidos.";
-                            mensajeAlerta.className = "mensaje error";
-                            return;
-                        }
-                        modalAlertaLoginMostradoEnEstaCarga = false;
+                    const response = await fetch(`${WEB_APP_URL}?${new URLSearchParams({ action: 'login', empleado, nombre, departamento: depto }).toString()}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        const sesionObj = { empleado, nombre: result.nombre || nombre, departamento: depto, isAdmin: Boolean(result.isAdmin), sessionToken: result.sessionToken || ('token_' + Date.now() + '_' + Math.random().toString(36).substring(2)) };
                         localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
                         restablecerVistaIngresoInicial();
-                        verificarSesionGuardada(true); ocultarLoader();
-                    } else { ocultarLoader(); mensajeAlerta.textContent = (json && json.message) || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
-                } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
+                        modalAlertaLoginMostradoEnEstaCarga = false;
+                        setTimeout(() => { ocultarLoader(); verificarSesionGuardada(true); }, 600);
+                    } else {
+                        ocultarLoader();
+                        mensajeAlerta.textContent = result.message || "Credenciales inválidas.";
+                        mensajeAlerta.className = "mensaje error";
+                    }
+                } catch (error) {
+                    ocultarLoader();
+                    mensajeAlerta.textContent = "Error de conexión con el servidor.";
+                    mensajeAlerta.className = "mensaje error";
+                }
             });
         }
     </script>
