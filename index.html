@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -46,7 +46,7 @@
         label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: bold; color: var(--label-color); letter-spacing: 0.5px; }
         input, select { width: 100%; padding: 12px 14px; border: 1px solid #dadce0; border-radius: 10px; font-size: 14px; outline: none; background-color: #fff; color: var(--text-color); }
         input:focus, select:focus { border-color: var(--mexican-pink); box-shadow: 0 0 0 2px rgba(228, 0, 124, 0.2); }
-        .btn-create-user { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; background-color: #ffffff; color: var(--mexican-pink); border: 2px solid var(--mexican-pink); border-radius: 12px; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; margin-top: 4px; }
+        .btn-create-user { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; background-color: #ffffff; color: var(--mexican-pink); border: 2px solid var(--mexican-pink); border-radius: 12px; font-size: 14px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; margin-top: 4px; margin-bottom: 12px; }
         .btn-create-user:hover { background-color: var(--mexican-pink); color: #ffffff; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
         .login-divider { border: 0; height: 2px; background-color: var(--mexican-pink); margin: 16px 0; border-radius: 2px; opacity: 0.85; }
         button.btn-primary { width: 100%; padding: 14px; background-color: var(--mexican-pink); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 0; box-shadow: 0 4px 12px rgba(228, 0, 124, 0.25); }
@@ -2681,26 +2681,49 @@
             }
         }
 
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const empleado = document.getElementById('empleado').value.trim();
-            const nombre = document.getElementById('nombre').value.trim();
-            const depto = document.getElementById('departamento').value;
-            if (!empleado || !nombre || !depto) { mensajeAlerta.textContent = "Complete todos los campos."; return; }
-            mostrarLoader("Verificando acceso");
-            try {
-                const response = await fetch(`${WEB_APP_URL}?${new URLSearchParams({ action: 'login', empleado, nombre, departamento: depto }).toString()}`);
-                const result = await response.json();
-                if (result.success) {
-                    const sesionObj = { empleado, nombre: result.nombre || nombre, departamento: depto, isAdmin: Boolean(result.isAdmin), sessionToken: result.sessionToken || ('token_' + Date.now() + '_' + Math.random().toString(36).substring(2)) };
-                    localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
-                    localStorage.setItem('lcc_active_tab_owner', tabId);
-                    restablecerVistaIngresoInicial();
-                    modalAlertaLoginMostradoEnEstaCarga = false;
-                    setTimeout(() => { ocultarLoader(); verificarSesionGuardada(true); }, 600);
-                } else { ocultarLoader(); mensajeAlerta.textContent = result.message || "Credenciales inválidas."; }
-            } catch (error) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión con el servidor."; }
-        });
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const emp = document.getElementById('empleado').value.trim(), nom = document.getElementById('nombre').value.trim(), depto = selectDepartamento.value;
+                if (!/^\d{9}$/.test(emp)) {
+                    mensajeAlerta.textContent = "El número de empleado debe tener exactamente 9 dígitos.";
+                    mensajeAlerta.className = "mensaje error";
+                    return;
+                }
+                if (!depto) {
+                    mensajeAlerta.textContent = "Selecciona un departamento válido de la lista.";
+                    mensajeAlerta.className = "mensaje error";
+                    return;
+                }
+                mostrarLoader("Verificando acceso");
+                let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
+                try {
+                    let json = await consultarAppsScriptApi({
+                        nombre: nom,
+                        departamento: depto,
+                        sessionToken: token
+                    });
+                    if (json && json.access) {
+                        if (Array.isArray(json.departments) && json.departments.length > 0) {
+                            poblarSelectDepartamentos(json.departments);
+                            guardarCacheDepartamentosUsuarios(departamentosDisponiblesGlobal);
+                        }
+                        const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
+                        if (!validarEstructuraSesion(sesionObj)) {
+                            ocultarLoader();
+                            mensajeAlerta.textContent = "Datos de sesión inválidos.";
+                            mensajeAlerta.className = "mensaje error";
+                            return;
+                        }
+                        modalAlertaLoginMostradoEnEstaCarga = false;
+                        localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
+                        localStorage.setItem('lcc_active_tab_owner', tabId);
+                        restablecerVistaIngresoInicial();
+                        verificarSesionGuardada(true); ocultarLoader();
+                    } else { ocultarLoader(); mensajeAlerta.textContent = (json && json.message) || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
+                } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
+            });
+        }
     </script>
 </body>
 </html>
