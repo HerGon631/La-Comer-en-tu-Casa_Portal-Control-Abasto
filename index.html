@@ -1453,8 +1453,7 @@
                     else { adminBadge.style.display = "none"; profileRango.textContent = "👤 Usuario Estándar"; profileRango.className = "badge-rango badge-user"; }
                     actualizarRestriccionesRol();
                     restaurarVistaGuardadaEnRecarga();
-                    poblarSelectSubcategorias();
-                    cargarTableroEnVivo(false);
+                    if (typeof poblarSelectSubcategorias === 'function') poblarSelectSubcategorias();
                     cargarDatosPersistidos(datos.empleado);
                     evaluarAlertasReportesNuevos(esInicioSesionManual);
                     iniciarControlInactividad();
@@ -1549,7 +1548,6 @@
             document.querySelectorAll('.section-pane').forEach(pane => pane.classList.remove('active'));
             const paneActivo = document.getElementById(`pane-${nombreSeccion}`);
             if (paneActivo) paneActivo.classList.add('active');
-            if (nombreSeccion === 'inicio') cargarTableroEnVivo(false);
             if (nombreSeccion !== 'reportes' && window.alertasNavegacionState.secciones[nombreSeccion]) configurarAlertaSeccion(nombreSeccion, false);
             if (guardar) guardarVistaRecarga({ seccion: nombreSeccion, titulo: tituloFranja, subreporte: null });
             cerrarTodo();
