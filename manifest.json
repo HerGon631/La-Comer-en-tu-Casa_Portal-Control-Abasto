@@ -1,20 +1,27 @@
 {
-  "name": "La Comer en tu Casa - Control & Abasto",
-  "short_name": "LCC Abasto",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#E4007C",
-  "icons": [
-    {
-      "src": "pelicano-logo.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "pelicano-logo.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+"id": "./index.html",
+"name": "La Comer en tu Casa - Control & Abasto",
+"short_name": "LCC Abasto",
+"description": "Portal de control operativo, reportes de negados y abasto para La Comer en tu Casa.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#f4f6f9",
+"theme_color": "#E4007C",
+"categories": ["business", "productivity"],
+"icons": [
+{
+"src": "./pelicano-logo.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./pelicano-logo.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
 }
