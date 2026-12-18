@@ -228,8 +228,7 @@
         .historial-items-list { display: flex; flex-direction: column; gap: 8px; background: #f8f9fa; padding: 12px; border-radius: 10px; border: 1px solid #eceff1; }
         .historial-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; padding: 8px 10px; background: #ffffff; border-radius: 8px; border: 1px solid #e8eaed; }
         .locked-banner { background: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 14px; line-height: 1.5; }
-
-        /* TABLERO EJECUTIVO EN VIVO */
+        /* TABLERO OPERATIVO EN VIVO (ESTRUCTURA BASE) */
         .live-board-wrapper { margin-top: 22px; padding-top: 20px; border-top: 2px solid #f1f3f4; }
         .live-board-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
         .live-board-heading { display: flex; flex-direction: column; gap: 4px; }
@@ -241,23 +240,17 @@
         .btn-live-action { background: #ffffff; color: var(--mexican-pink); border: 1.5px solid var(--mexican-pink); padding: 7px 12px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 5px; }
         .btn-live-action:hover { background: var(--mexican-pink); color: #ffffff; }
         .btn-live-export { background: #137333; color: #ffffff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-
-        .live-path-banner { background: linear-gradient(90deg, #fff0f5 0%, #f8fbff 100%); border: 1px solid rgba(228, 0, 124, 0.2); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11px; }
-        .live-path-code { font-family: 'Courier New', monospace; color: var(--mexican-pink); font-weight: 700; word-break: break-all; }
-        .live-path-status { font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 10px; }
-        .live-path-status.ok { background: #e6f4ea; color: #137333; }
-        .live-path-status.empty { background: #fff3cd; color: #856404; }
-
-        .live-filters-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-        .live-filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .live-filter-label { font-size: 10px; font-weight: 700; color: var(--label-color); text-transform: uppercase; letter-spacing: 0.4px; }
-        .live-filter-control { padding: 8px 10px; border: 1px solid #dadce0; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-color); background: #fff; width: 100%; }
-
         .live-quick-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
         .live-pill-btn { background: #f1f3f4; color: var(--text-color); border: 1px solid transparent; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
         .live-pill-btn:hover { background: var(--pink-transparent-30); color: var(--mexican-pink); }
         .live-pill-btn.active { background: var(--mexican-pink); color: #ffffff; box-shadow: 0 2px 8px rgba(228,0,124,0.25); }
-
+        .live-path-banner { background: linear-gradient(90deg, #fff0f5 0%, #f8fbff 100%); border: 1px solid rgba(228, 0, 124, 0.2); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11px; }
+        .live-path-code { font-family: 'Courier New', monospace; color: var(--mexican-pink); font-weight: 700; word-break: break-all; }
+        .live-path-status { font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 10px; background: #fff3cd; color: #856404; }
+        .live-filters-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; background: #f8f9fa; border: 1px solid #e4e7eb; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+        .live-filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .live-filter-label { font-size: 10px; font-weight: 700; color: var(--label-color); text-transform: uppercase; letter-spacing: 0.4px; }
+        .live-filter-control { padding: 8px 10px; border: 1px solid #dadce0; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-color); background: #fff; width: 100%; }
         .live-kpis-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
         .live-kpi-card { background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%); border: 1px solid #e6e8eb; border-top: 3px solid var(--mexican-pink); border-radius: 12px; padding: 12px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); min-width: 0; }
         .live-kpi-card.blue { border-top-color: #1a73e8; }
@@ -266,25 +259,14 @@
         .live-kpi-title { font-size: 10px; font-weight: 700; color: var(--label-color); text-transform: uppercase; letter-spacing: 0.3px; }
         .live-kpi-val { font-size: 18px; font-weight: 800; color: #111; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .live-kpi-foot { font-size: 10px; color: var(--label-color); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
         .live-charts-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 16px; }
         .live-panel-card { background: #ffffff; border: 1px solid #e6e8eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); min-width: 0; }
         .live-panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
         .live-panel-title { font-size: 13px; font-weight: 700; color: #111; }
         .live-panel-tag { font-size: 10px; font-weight: 700; color: var(--mexican-pink); background: rgba(228, 0, 124, 0.09); padding: 3px 8px; border-radius: 999px; }
-        .live-canvas-box { position: relative; width: 100%; height: 245px; }
-
+        .live-canvas-box { position: relative; width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; background: #fafafa; border: 1px dashed #e0e0e0; border-radius: 10px; font-size: 12px; color: var(--label-color); text-align: center; padding: 12px; }
         .live-table-card { background: #ffffff; border: 1px solid #e6e8eb; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .live-table-scroll { width: 100%; overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid #eceff1; border-radius: 10px; }
-        .live-data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
-        .live-data-table thead th { position: sticky; top: 0; background: #f8f9fa; color: var(--label-color); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 10px 10px; text-align: left; border-bottom: 1px solid #dadce0; z-index: 2; }
-        .live-data-table tbody td { padding: 9px 10px; border-bottom: 1px solid #f1f3f4; color: var(--text-color); vertical-align: middle; }
-        .live-data-table tbody tr:hover td { background: #fff8fb; }
-        .live-pill-cat { display: inline-block; background: #f1f3f4; color: #3c4043; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-        .live-num-cell { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
         .live-empty-box { background: #f8f9fa; border: 1px dashed #d0d7de; border-radius: 12px; padding: 20px; text-align: center; font-size: 12px; color: var(--label-color); line-height: 1.5; }
-        .live-empty-box strong { color: var(--text-color); }
-
         @media (max-width: 720px) {
             .live-kpis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .live-charts-grid { grid-template-columns: 1fr; }
@@ -542,13 +524,13 @@
                             <div class="live-board-heading">
                                 <div class="live-board-title">
                                     📊 Tablero Operativo en Vivo
-                                    <span class="live-pulse-badge"><span class="live-pulse-dot"></span> En vivo</span>
+                                    <span class="live-pulse-badge"><span class="live-pulse-dot"></span> En espera</span>
                                 </div>
-                                <div class="live-board-sub" id="liveBoardMeta">Navegando estructura data/data_2026 &amp; data_2027...</div>
+                                <div class="live-board-sub" id="liveBoardMeta">Estructura visual lista. Sin conexión a fuentes de datos todavía.</div>
                             </div>
                             <div class="live-board-actions">
-                                <button type="button" class="btn-live-action" onclick="cargarTableroEnVivo(true)">↻ Sincronizar</button>
-                                <button type="button" class="btn-live-export" onclick="exportarVistaTableroCsv()">📥 Exportar CSV</button>
+                                <button type="button" class="btn-live-action" disabled style="opacity:0.6; cursor:not-allowed;">↻ Sincronizar</button>
+                                <button type="button" class="btn-live-export" disabled style="opacity:0.6; cursor:not-allowed;">📥 Exportar CSV</button>
                             </div>
                         </div>
 
@@ -562,41 +544,37 @@
                         </div>
 
                         <div class="live-path-banner">
-                            <div>📂 Ruta activa: <span class="live-path-code" id="liveActivePathText">data/data_2026/mi_sucursal/venta/venta_division/</span></div>
-                            <span class="live-path-status empty" id="livePathStatusBadge">Verificando...</span>
+                            <div>📂 Vista seleccionada: <span class="live-path-code" id="liveActivePathText">2026 / Mi Sucursal / Venta</span></div>
+                            <span class="live-path-status" id="livePathStatusBadge">Sin datos conectados</span>
                         </div>
 
                         <div class="live-filters-bar">
                             <div class="live-filter-group" id="liveCadenaGroup" style="display:none;">
                                 <span class="live-filter-label">Formato de Cadena</span>
-                                <select id="liveFilterCadena" class="live-filter-control" onchange="alCambiarFormatoOCategoria()">
-                                    <option value="la_comer">La Comer</option>
-                                    <option value="city_market">City Market</option>
-                                    <option value="fresko">Fresko</option>
-                                    <option value="sumesa">Sumesa</option>
+                                <select id="liveFilterCadena" class="live-filter-control" onchange="actualizarEtiquetaRutaTablero()">
+                                    <option value="La Comer">La Comer</option>
+                                    <option value="City Market">City Market</option>
+                                    <option value="Fresko">Fresko</option>
+                                    <option value="Sumesa">Sumesa</option>
                                 </select>
                             </div>
                             <div class="live-filter-group">
                                 <span class="live-filter-label">Módulo / Área</span>
-                                <select id="liveFilterModulo" class="live-filter-control" onchange="poblarSelectSubcategorias(); alCambiarFormatoOCategoria();">
-                                    <option value="venta">💰 Venta</option>
-                                    <option value="indicadores">📈 Indicadores</option>
-                                    <option value="nps">⭐ NPS</option>
+                                <select id="liveFilterModulo" class="live-filter-control" onchange="actualizarEtiquetaRutaTablero()">
+                                    <option value="Venta">💰 Venta</option>
+                                    <option value="Indicadores">📈 Indicadores</option>
+                                    <option value="NPS">⭐ NPS</option>
                                 </select>
                             </div>
                             <div class="live-filter-group">
-                                <span class="live-filter-label">Reporte / Subcarpeta</span>
-                                <select id="liveFilterSubruta" class="live-filter-control" onchange="alCambiarFormatoOCategoria()"></select>
-                            </div>
-                            <div class="live-filter-group">
                                 <span class="live-filter-label">Mes / Periodo</span>
-                                <select id="liveFilterPeriodo" class="live-filter-control" onchange="aplicarFiltrosTableroEnVivo()">
+                                <select id="liveFilterPeriodo" class="live-filter-control">
                                     <option value="todos">Todos los meses</option>
                                 </select>
                             </div>
                             <div class="live-filter-group">
                                 <span class="live-filter-label">Buscar concepto / depto</span>
-                                <input type="text" id="liveFilterBusqueda" class="live-filter-control" placeholder="Ej. Abarrotes, Vinos, SKU..." oninput="aplicarFiltrosTableroEnVivo()">
+                                <input type="text" id="liveFilterBusqueda" class="live-filter-control" placeholder="Ej. Abarrotes, Vinos, SKU...">
                             </div>
                         </div>
 
@@ -604,42 +582,42 @@
                             <div class="live-kpi-card">
                                 <div class="live-kpi-title">Importe / Total</div>
                                 <div class="live-kpi-val" id="liveKpiTotal">—</div>
-                                <div class="live-kpi-foot" id="liveKpiTotalFoot">Suma filtrada</div>
+                                <div class="live-kpi-foot">Sin datos</div>
                             </div>
                             <div class="live-kpi-card blue">
                                 <div class="live-kpi-title">Promedio por Registro</div>
                                 <div class="live-kpi-val" id="liveKpiPromedio">—</div>
-                                <div class="live-kpi-foot" id="liveKpiPromedioFoot">Media operativa</div>
+                                <div class="live-kpi-foot">Sin datos</div>
                             </div>
                             <div class="live-kpi-card green">
                                 <div class="live-kpi-title">Líder / Mayor Valor</div>
                                 <div class="live-kpi-val" id="liveKpiLider">—</div>
-                                <div class="live-kpi-foot" id="liveKpiLiderFoot">—</div>
+                                <div class="live-kpi-foot">Sin datos</div>
                             </div>
                             <div class="live-kpi-card amber">
                                 <div class="live-kpi-title">Registros Analizados</div>
                                 <div class="live-kpi-val" id="liveKpiFilas">0</div>
-                                <div class="live-kpi-foot" id="liveKpiFuentesFoot">0 archivos en ruta</div>
+                                <div class="live-kpi-foot">0 fuentes conectadas</div>
                             </div>
                         </div>
 
                         <div class="live-charts-grid">
                             <div class="live-panel-card">
                                 <div class="live-panel-header">
-                                    <span class="live-panel-title" id="liveBarChartTitle">Comparativa por Concepto / Departamento</span>
+                                    <span class="live-panel-title">Comparativa por Concepto / Departamento</span>
                                     <span class="live-panel-tag">Top 10</span>
                                 </div>
                                 <div class="live-canvas-box">
-                                    <canvas id="liveMainBarChart"></canvas>
+                                    📊 Área reservada para gráfica de barras
                                 </div>
                             </div>
                             <div class="live-panel-card">
                                 <div class="live-panel-header">
-                                    <span class="live-panel-title" id="liveTrendChartTitle">Evolución / Participación</span>
-                                    <span class="live-panel-tag" id="liveTrendChartTag">Distribución</span>
+                                    <span class="live-panel-title">Evolución / Participación</span>
+                                    <span class="live-panel-tag">Distribución</span>
                                 </div>
                                 <div class="live-canvas-box">
-                                    <canvas id="liveSecondaryChart"></canvas>
+                                    📈 Área reservada para gráfica de tendencia / dona
                                 </div>
                             </div>
                         </div>
@@ -650,7 +628,9 @@
                                 <span class="live-panel-tag" id="liveTableCountTag">0 registros</span>
                             </div>
                             <div id="liveTableContainer">
-                                <div class="live-empty-box">Cargando estructura de datos...</div>
+                                <div class="live-empty-box">
+                                    Tabla lista para mostrar registros cuando definamos la fuente de datos.
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1080,7 +1060,7 @@
         if (typeof pdfjsLib !== 'undefined') {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
         }
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxu9prKnOs1HAn3T2R72srT2vBGwIpkrIuT3JVvzU73jYWLE3jd866pbswtTz6u1nhXsw/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyvPwxbwq86oYsjcFjOkFJ3a4hH2qr7eETa15EDOYkn3g0oZl3IHtraeygV8tw_760NnA/exec";
         const RANGO_DEPTOS_USUARIOS = "Usuarios!G3:G1000";
         const CLAVE_CACHE_DEPTOS_USUARIOS = "lcc_deptos_usuarios_g3_g1000";
 
@@ -1102,509 +1082,34 @@
         const DURACION_CONTADOR_DEFECTO_MS = 36 * 60 * 60 * 1000;
         const CLAVE_VISTA_RECARGA = "lcc_ultima_vista_recarga";
 
-        /* =========================================================
-           TABLERO EJECUTIVO EN VIVO — CARPETA data/ DE GITHUB
-           ========================================================= */
-        const GITHUB_DATA_CONFIG = {
-            owner: "hergon631",
-            repo: "La-Comer-en-tu-Casa_Portal-Control-Abasto",
-            folderPath: "data"
-        };
-
-        const CATALOGO_SUBRUTAS = {
-            venta: [
-                { value: "venta/venta_division", label: "Venta por División", unidad: "$" },
-                { value: "venta/venta_seccion", label: "Venta por Sección", unidad: "$" },
-                { value: "venta/venta_categoria", label: "Venta por Categoría", unidad: "$" },
-                { value: "venta/venta_diaria", label: "Venta Diaria", unidad: "$" },
-                { value: "venta/venta_cp", label: "Venta por Código Postal", unidad: "$" },
-                { value: "venta/venta_gral", label: "Venta General", unidad: "$" },
-                { value: "venta/venta_membresia", label: "Venta por Membresía", unidad: "$" },
-                { value: "venta/tipo_pedidos", label: "Tipo de Pedidos", unidad: "" }
-            ],
-            indicadores: [
-                { value: "indicadores/productividad/armadores", label: "Productividad · Armadores", unidad: "" },
-                { value: "indicadores/productividad/repartidores", label: "Productividad · Repartidores", unidad: "" },
-                { value: "indicadores/productividad/piso_venta/abasto/data_dpto/con_sustituto", label: "Abasto · Con Sustituto", unidad: "%" },
-                { value: "indicadores/productividad/piso_venta/abasto/data_dpto/sin_sustituto", label: "Abasto · Sin Sustituto", unidad: "%" },
-                { value: "indicadores/productividad/piso_venta/top_articulos/importe", label: "Top Artículos · Importe", unidad: "$" },
-                { value: "indicadores/productividad/piso_venta/top_articulos/unidades", label: "Top Artículos · Unidades", unidad: "" },
-                { value: "indicadores/puntualidad/armado", label: "Puntualidad · Armado", unidad: "%" },
-                { value: "indicadores/puntualidad/cobro", label: "Puntualidad · Cobro", unidad: "%" },
-                { value: "indicadores/puntualidad/entrega_domicilio", label: "Puntualidad · Entrega Domicilio", unidad: "%" },
-                { value: "indicadores/puntualidad/entrega_tienda", label: "Puntualidad · Entrega Tienda", unidad: "%" }
-            ],
-            nps: [
-                { value: "nps/medallias", label: "NPS · Medallias", unidad: "%" },
-                { value: "nps/salesforce", label: "NPS · Salesforce", unidad: "" }
-            ]
-        };
-
-        let tableroAnioActivo = "data_2026";
-        let tableroAmbitoActivo = "mi_sucursal";
-        let tableroArchivosManifest = [];
-        let tableroRegistrosRuta = [];
-        let tableroRegistrosFiltrados = [];
-        let liveBarChartInstance = null;
-        let liveSecondaryChartInstance = null;
-
-        function detectarRepoGitHub() {
-            let owner = GITHUB_DATA_CONFIG.owner;
-            let repo = GITHUB_DATA_CONFIG.repo;
-            try {
-                const host = window.location.hostname || "";
-                const parts = window.location.pathname.split("/").filter(Boolean);
-                if (host.endsWith(".github.io")) {
-                    owner = host.replace(".github.io", "");
-                    if (!repo && parts.length > 0) repo = parts[0];
-                }
-            } catch (e) {}
-            return { owner, repo, folderPath: GITHUB_DATA_CONFIG.folderPath };
-        }
-
-        function construirRutaSeleccionada() {
-            const modulo = document.getElementById("liveFilterModulo")?.value || "venta";
-            let subruta = document.getElementById("liveFilterSubruta")?.value || "venta/venta_division";
-            if (tableroAmbitoActivo === "cadena" && subruta.startsWith("indicadores/")) {
-                subruta = subruta.replace(/^indicadores\//, "indicadore/");
-            }
-            const base = tableroAmbitoActivo === "cadena"
-                ? `${tableroAnioActivo}/cadena/${document.getElementById("liveFilterCadena")?.value || "la_comer"}`
-                : `${tableroAnioActivo}/${tableroAmbitoActivo}`;
-            return `${base}/${subruta}`;
-        }
-
-        function poblarSelectSubcategorias() {
-            const modulo = document.getElementById("liveFilterModulo")?.value || "venta";
-            const selSub = document.getElementById("liveFilterSubruta");
-            if (!selSub) return;
-            const opciones = CATALOGO_SUBRUTAS[modulo] || CATALOGO_SUBRUTAS.venta;
-            selSub.innerHTML = opciones.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
-        }
+        let tableroAnioActivo = "2026";
+        let tableroAmbitoActivo = "Mi Sucursal";
 
         function seleccionarAnioTablero(yearKey, btnEl) {
-            tableroAnioActivo = yearKey;
+            tableroAnioActivo = yearKey === "data_2027" ? "2027" : "2026";
             document.querySelectorAll('#liveYearPills .live-pill-btn[data-year]').forEach(b => b.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
-            cargarDatosDeRutaActual();
+            actualizarEtiquetaRutaTablero();
         }
 
         function seleccionarAmbitoTablero(scopeKey, btnEl) {
-            tableroAmbitoActivo = scopeKey;
+            const mapaAmbitos = { mi_sucursal: "Mi Sucursal", mi_zona: "Mi Zona", cadena: "Cadena" };
+            tableroAmbitoActivo = mapaAmbitos[scopeKey] || "Mi Sucursal";
             document.querySelectorAll('#liveYearPills .live-pill-btn[data-scope]').forEach(b => b.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
-
             const cadenaGroup = document.getElementById("liveCadenaGroup");
             if (cadenaGroup) cadenaGroup.style.display = scopeKey === "cadena" ? "flex" : "none";
-
-            const selModulo = document.getElementById("liveFilterModulo");
-            if (selModulo) {
-                const optNps = selModulo.querySelector('option[value="nps"]');
-                if (optNps) optNps.disabled = scopeKey !== "mi_sucursal";
-                if (scopeKey !== "mi_sucursal" && selModulo.value === "nps") {
-                    selModulo.value = "venta";
-                    poblarSelectSubcategorias();
-                }
-            }
-            cargarDatosDeRutaActual();
+            actualizarEtiquetaRutaTablero();
         }
 
-        function alCambiarFormatoOCategoria() {
-            cargarDatosDeRutaActual();
-        }
-
-        function humanizarNombreArchivo(nombreArchivo) {
-            return String(nombreArchivo || "")
-                .replace(/^.*\//, "")
-                .replace(/\.(csv|cvs|json)$/i, "")
-                .replace(/[_-]+/g, " ")
-                .replace(/\b\w/g, l => l.toUpperCase())
-                .trim();
-        }
-
-        function detectarMesEnTexto(texto) {
-            const lower = String(texto || "").toLowerCase();
-            return NOMBRES_MESES.find(m => lower.includes(m.toLowerCase())) || "";
-        }
-
-        function parsearNumeroSeguro(raw) {
-            if (typeof raw === "number") return Number.isFinite(raw) ? raw : NaN;
-            let txt = String(raw ?? "").trim();
-            if (!txt) return NaN;
-            if (/^\d{10,}$/.test(txt) || /^\d{4}-\d{2}-\d{2}/.test(txt)) return NaN;
-            txt = txt.replace(/[$%\s]/g, "");
-            if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(txt)) {
-                txt = txt.replace(/\./g, "").replace(",", ".");
-            } else if (/^-?\d+,\d{1,4}$/.test(txt)) {
-                txt = txt.replace(",", ".");
-            } else {
-                txt = txt.replace(/,/g, "");
-            }
-            if (!/^-?\d+(\.\d+)?$/.test(txt)) return NaN;
-            const n = Number(txt);
-            if (Number.isInteger(n) && n >= 2020 && n <= 2035) return NaN;
-            return Number.isFinite(n) ? n : NaN;
-        }
-
-        function dividirLineaCsv(linea, sep) {
-            const resultado = [];
-            let actual = "";
-            let enComillas = false;
-            for (let i = 0; i < linea.length; i++) {
-                const ch = linea[i];
-                if (ch === '"') enComillas = !enComillas;
-                else if (ch === sep && !enComillas) { resultado.push(actual.trim()); actual = ""; }
-                else actual += ch;
-            }
-            resultado.push(actual.trim());
-            return resultado;
-        }
-
-        function parsearCsvEstructurado(textoCsv) {
-            const lineas = String(textoCsv || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            if (lineas.length < 2) return [];
-            const sep = (lineas[0].match(/;/g) || []).length > (lineas[0].match(/,/g) || []).length ? ";" : ",";
-            const headers = dividirLineaCsv(lineas[0], sep).map(h => h.replace(/^"|"$/g, "").trim());
-            return lineas.slice(1).map(linea => {
-                const cols = dividirLineaCsv(linea, sep).map(c => c.replace(/^"|"$/g, "").trim());
-                const obj = {};
-                headers.forEach((h, idx) => { obj[h || `col_${idx + 1}`] = cols[idx] ?? ""; });
-                return obj;
-            });
-        }
-
-        function normalizarRegistrosDesdeFuente(payload, metaFuente) {
-            let filas = Array.isArray(payload) ? payload : [];
-            const indicadorNombre = metaFuente.titulo || humanizarNombreArchivo(metaFuente.archivo);
-            const periodoFuente = metaFuente.periodo || detectarMesEnTexto(metaFuente.archivo) || tableroAnioActivo.replace("data_", "");
-            const tipoMetrica = metaFuente.unidad || "";
-            const registrosLimpios = [];
-
-            filas.forEach((fila, idx) => {
-                if (!fila || typeof fila !== "object") return;
-                const keys = Object.keys(fila);
-                if (keys.length === 0) return;
-
-                const keyConcepto =
-                    keys.find(k => /division|división|seccion|sección|departamento|depto|categoria|categoría|descripcion|descripción|articulo|artículo|producto|concepto|nombre|etiqueta/i.test(k)) ||
-                    keys.find(k => Number.isNaN(parsearNumeroSeguro(fila[k])) && String(fila[k] || "").trim().length > 1) ||
-                    keys[0];
-
-                const keyValor =
-                    keys.find(k => /importe|venta|monto|total|valor|ingreso|abasto|cumplimiento|porcentaje|pct|piezas|cantidad|unidades|negados/i.test(k) && !Number.isNaN(parsearNumeroSeguro(fila[k]))) ||
-                    [...keys].reverse().find(k => k !== keyConcepto && !Number.isNaN(parsearNumeroSeguro(fila[k])));
-
-                const valorNum = keyValor ? parsearNumeroSeguro(fila[keyValor]) : NaN;
-                if (Number.isNaN(valorNum)) return;
-
-                let concepto = String(fila[keyConcepto] || `Registro ${idx + 1}`).trim();
-                concepto = concepto.replace(/\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4}.*$/i, "").trim();
-                if (!concepto) concepto = `Registro ${idx + 1}`;
-
-                registrosLimpios.push({
-                    indicador: indicadorNombre,
-                    concepto,
-                    periodo: periodoFuente,
-                    valor: valorNum,
-                    unidad: tipoMetrica
-                });
-            });
-
-            return registrosLimpios;
-        }
-
-        function formatearValorTablero(num, unidad = "") {
-            const n = Number(num || 0);
-            const u = String(unidad || "").trim();
-            const formateado = n.toLocaleString("es-MX", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
-            if (u === "$") return `$${formateado}`;
-            if (u === "%") return `${formateado}%`;
-            return u ? `${formateado} ${u}` : formateado;
-        }
-
-        async function obtenerManifestCompleto(repoInfo) {
-            const rutasManifest = [
-                `${repoInfo.folderPath}/manifest.json`,
-                `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/main/${repoInfo.folderPath}/manifest.json`,
-                `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/master/${repoInfo.folderPath}/manifest.json`
-            ];
-            for (const urlManifest of rutasManifest) {
-                try {
-                    const resp = await fetch(urlManifest, { cache: "no-store" });
-                    if (!resp.ok) continue;
-                    const data = await resp.json();
-                    const lista = Array.isArray(data) ? data : (Array.isArray(data.archivos) ? data.archivos : []);
-                    if (lista.length > 0) return lista;
-                } catch (e) {}
-            }
-
-            try {
-                const treeResp = await fetch(`https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/git/trees/HEAD?recursive=1`, { cache: "no-store" });
-                if (treeResp.ok) {
-                    const treeData = await treeResp.json();
-                    const blobs = Array.isArray(treeData.tree) ? treeData.tree : [];
-                    return blobs
-                        .filter(b => b.type === "blob" && /^data\/.+\.(csv|cvs|json)$/i.test(b.path) && !/manifest\.json$/i.test(b.path))
-                        .map(b => ({ archivo: b.path.replace(/^data\//, "") }));
-                }
-            } catch (e) {}
-
-            return [];
-        }
-
-        async function cargarTableroEnVivo(forzar = false) {
-            const repoInfo = detectarRepoGitHub();
-            if (forzar || tableroArchivosManifest.length === 0) {
-                tableroArchivosManifest = await obtenerManifestCompleto(repoInfo);
-            }
-            const selSub = document.getElementById("liveFilterSubruta");
-            if (selSub && selSub.options.length === 0) poblarSelectSubcategorias();
-            await cargarDatosDeRutaActual();
-        }
-
-        async function cargarDatosDeRutaActual() {
-            const repoInfo = detectarRepoGitHub();
-            const rutaRelativaCarpeta = construirRutaSeleccionada();
+        function actualizarEtiquetaRutaTablero() {
             const pathTextEl = document.getElementById("liveActivePathText");
-            const badgeEl = document.getElementById("livePathStatusBadge");
-            const metaEl = document.getElementById("liveBoardMeta");
-
-            if (pathTextEl) pathTextEl.textContent = `data/${rutaRelativaCarpeta}/`;
-
-            const coincidentes = tableroArchivosManifest.filter(item => {
-                const arch = String(item.archivo || item.file || "").replace(/^data\//, "").toLowerCase();
-                return arch.startsWith(rutaRelativaCarpeta.toLowerCase() + "/");
-            });
-
-            if (coincidentes.length === 0) {
-                tableroRegistrosRuta = [];
-                tableroRegistrosFiltrados = [];
-                if (badgeEl) { badgeEl.textContent = "Carpeta lista (sin datos aún)"; badgeEl.className = "live-path-status empty"; }
-                if (metaEl) metaEl.textContent = `Ruta preparada para futuros CSV en data/${rutaRelativaCarpeta}/`;
-                document.getElementById("liveKpiTotal").textContent = "—";
-                document.getElementById("liveKpiPromedio").textContent = "—";
-                document.getElementById("liveKpiLider").textContent = "—";
-                document.getElementById("liveKpiLiderFoot").textContent = "Sin archivos";
-                document.getElementById("liveKpiFilas").textContent = "0";
-                document.getElementById("liveKpiFuentesFoot").textContent = "0 archivos en ruta";
-                document.getElementById("liveTableCountTag").textContent = "0 registros";
-                document.getElementById("liveTableContainer").innerHTML = `
-                    <div class="live-empty-box">
-                        📂 La carpeta <strong>data/${escaparHTML(rutaRelativaCarpeta)}/</strong> aún no tiene archivos CSV con datos.<br>
-                        En cuanto subas un archivo aquí, las gráficas y tablas aparecerán automáticamente.
-                    </div>`;
-                if (liveBarChartInstance) { liveBarChartInstance.destroy(); liveBarChartInstance = null; }
-                if (liveSecondaryChartInstance) { liveSecondaryChartInstance.destroy(); liveSecondaryChartInstance = null; }
-                return;
-            }
-
-            if (badgeEl) { badgeEl.textContent = `${coincidentes.length} archivo(s) detectados`; badgeEl.className = "live-path-status ok"; }
-            if (metaEl) metaEl.textContent = `Leyendo ${coincidentes.length} archivo(s) desde data/${rutaRelativaCarpeta}/...`;
-
-            const registrosAcumulados = [];
-            for (const fuente of coincidentes) {
-                const rel = fuente.archivo.startsWith("data/") ? fuente.archivo : `${repoInfo.folderPath}/${fuente.archivo}`;
-                const urls = [
-                    rel,
-                    `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/main/${rel}`,
-                    `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/master/${rel}`
-                ];
-                for (const u of urls) {
-                    try {
-                        const resp = await fetch(u, { cache: "no-store" });
-                        if (!resp.ok) continue;
-                        const texto = await resp.text();
-                        const parsed = parsearCsvEstructurado(texto);
-                        registrosAcumulados.push(...normalizarRegistrosDesdeFuente(parsed, fuente));
-                        break;
-                    } catch (e) {}
-                }
-            }
-
-            tableroRegistrosRuta = registrosAcumulados;
-
-            const selPeriodo = document.getElementById("liveFilterPeriodo");
-            if (selPeriodo) {
-                const prev = selPeriodo.value || "todos";
-                const meses = [...new Set(registrosAcumulados.map(r => r.periodo).filter(Boolean))];
-                selPeriodo.innerHTML = `<option value="todos">Todos los meses (${meses.length})</option>` +
-                    meses.map(m => `<option value="${escaparHTML(m)}">${escaparHTML(m)}</option>`).join("");
-                if (prev === "todos" || meses.includes(prev)) selPeriodo.value = prev;
-            }
-
-            const horaActual = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-            if (metaEl) metaEl.textContent = `Conectado a data/${rutaRelativaCarpeta}/ · Actualizado ${horaActual}`;
-            aplicarFiltrosTableroEnVivo();
-        }
-
-        function renderizarGraficasTableroEnVivo(filtrados) {
-            const canvasBar = document.getElementById("liveMainBarChart");
-            const canvasSec = document.getElementById("liveSecondaryChart");
-            if (!canvasBar || !canvasSec || typeof Chart === "undefined") return;
-
-            const mapaConceptos = new Map();
-            filtrados.forEach(r => mapaConceptos.set(r.concepto, (mapaConceptos.get(r.concepto) || 0) + r.valor));
-            const topConceptos = [...mapaConceptos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-
-            if (liveBarChartInstance) liveBarChartInstance.destroy();
-            liveBarChartInstance = new Chart(canvasBar.getContext("2d"), {
-                type: "bar",
-                data: {
-                    labels: topConceptos.map(([k]) => k.length > 24 ? k.slice(0, 22) + "…" : k),
-                    datasets: [{
-                        label: "Total",
-                        data: topConceptos.map(([, v]) => v),
-                        backgroundColor: "rgba(228, 0, 124, 0.85)",
-                        borderColor: "#E4007C",
-                        borderWidth: 1,
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    indexAxis: "y",
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { grid: { color: "#f1f3f4" }, ticks: { font: { size: 10 } } },
-                        y: { grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } }
-                    }
-                }
-            });
-
-            const mapaPeriodos = new Map();
-            filtrados.forEach(r => mapaPeriodos.set(r.periodo, (mapaPeriodos.get(r.periodo) || 0) + r.valor));
-            const seriesSec = [...mapaPeriodos.entries()].slice(0, 12);
-            const usarLinea = seriesSec.length > 1;
-            const tagSec = document.getElementById("liveTrendChartTag");
-            if (tagSec) tagSec.textContent = usarLinea ? "Por mes" : "Participación";
-
-            if (liveSecondaryChartInstance) liveSecondaryChartInstance.destroy();
-            if (usarLinea) {
-                liveSecondaryChartInstance = new Chart(canvasSec.getContext("2d"), {
-                    type: "line",
-                    data: {
-                        labels: seriesSec.map(([k]) => k.replace(/\s+\d{4}$/, "")),
-                        datasets: [{
-                            label: "Acumulado",
-                            data: seriesSec.map(([, v]) => v),
-                            borderColor: "#1a73e8",
-                            backgroundColor: "rgba(26, 115, 232, 0.14)",
-                            fill: true,
-                            tension: 0.35,
-                            pointRadius: 4,
-                            pointBackgroundColor: "#E4007C"
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-                            y: { grid: { color: "#f1f3f4" }, ticks: { font: { size: 10 } } }
-                        }
-                    }
-                });
-            } else {
-                const topDona = topConceptos.slice(0, 6);
-                liveSecondaryChartInstance = new Chart(canvasSec.getContext("2d"), {
-                    type: "doughnut",
-                    data: {
-                        labels: topDona.map(([k]) => k.length > 20 ? k.slice(0, 18) + "…" : k),
-                        datasets: [{
-                            data: topDona.map(([, v]) => v),
-                            backgroundColor: ["#E4007C", "#1a73e8", "#137333", "#f29900", "#9334e6", "#00897b"],
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: "62%",
-                        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }
-                    }
-                });
-            }
-        }
-
-        function aplicarFiltrosTableroEnVivo() {
-            const periodoSel = document.getElementById("liveFilterPeriodo")?.value || "todos";
-            const queryTxt = (document.getElementById("liveFilterBusqueda")?.value || "").trim().toLowerCase();
-
-            const filtrados = tableroRegistrosRuta.filter(r => {
-                const okPeriodo = periodoSel === "todos" || r.periodo === periodoSel;
-                const okTexto = !queryTxt || r.concepto.toLowerCase().includes(queryTxt) || r.periodo.toLowerCase().includes(queryTxt);
-                return okPeriodo && okTexto;
-            });
-
-            tableroRegistrosFiltrados = filtrados;
-            const totalSuma = filtrados.reduce((acc, r) => acc + r.valor, 0);
-            const promedio = filtrados.length > 0 ? totalSuma / filtrados.length : 0;
-            const unidadDom = filtrados.find(r => r.unidad)?.unidad || "";
-
-            const mapaLider = new Map();
-            filtrados.forEach(r => mapaLider.set(r.concepto, (mapaLider.get(r.concepto) || 0) + r.valor));
-            const liderEntry = [...mapaLider.entries()].sort((a, b) => b[1] - a[1])[0];
-
-            document.getElementById("liveKpiTotal").textContent = formatearValorTablero(totalSuma, unidadDom);
-            document.getElementById("liveKpiPromedio").textContent = formatearValorTablero(promedio, unidadDom);
-            document.getElementById("liveKpiLider").textContent = liderEntry ? formatearValorTablero(liderEntry[1], unidadDom) : "—";
-            document.getElementById("liveKpiLiderFoot").textContent = liderEntry ? liderEntry[0] : "Sin registros";
-            document.getElementById("liveKpiFilas").textContent = filtrados.length.toLocaleString("es-MX");
-            document.getElementById("liveKpiFuentesFoot").textContent = `${new Set(filtrados.map(r => r.periodo)).size} periodo(s)`;
-            document.getElementById("liveTableCountTag").textContent = `${filtrados.length.toLocaleString("es-MX")} registros`;
-
-            const tableCont = document.getElementById("liveTableContainer");
-            if (filtrados.length === 0) {
-                tableCont.innerHTML = `<div class="live-empty-box">No hay registros que coincidan con los filtros seleccionados.</div>`;
-            } else {
-                const filasOrdenadas = [...filtrados].sort((a, b) => b.valor - a.valor).slice(0, 150);
-                tableCont.innerHTML = `
-                    <div class="live-table-scroll">
-                        <table class="live-data-table">
-                            <thead>
-                                <tr>
-                                    <th style="width:42px;">#</th>
-                                    <th>Indicador</th>
-                                    <th>Concepto / Departamento</th>
-                                    <th>Periodo</th>
-                                    <th style="text-align:right;">Valor</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${filasOrdenadas.map((r, i) => `
-                                    <tr>
-                                        <td style="color:#70757a; font-weight:bold;">${i + 1}</td>
-                                        <td><span class="live-pill-cat">${escaparHTML(r.indicador)}</span></td>
-                                        <td><strong>${escaparHTML(r.concepto)}</strong></td>
-                                        <td>${escaparHTML(r.periodo)}</td>
-                                        <td class="live-num-cell">${escaparHTML(formatearValorTablero(r.valor, r.unidad))}</td>
-                                    </tr>
-                                `).join("")}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-            }
-            renderizarGraficasTableroEnVivo(filtrados);
-        }
-
-        function exportarVistaTableroCsv() {
-            if (!tableroRegistrosFiltrados || tableroRegistrosFiltrados.length === 0) return;
-            const lineas = ["Indicador,Concepto,Periodo,Valor,Unidad"];
-            tableroRegistrosFiltrados.forEach(r => {
-                lineas.push(`"${String(r.indicador).replace(/"/g, '""')}","${String(r.concepto).replace(/"/g, '""')}","${String(r.periodo).replace(/"/g, '""')}",${r.valor},"${String(r.unidad || "").replace(/"/g, '""')}"`);
-            });
-            const blob = new Blob(["\uFEFF" + lineas.join("\n")], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `Tablero_${tableroAnioActivo}_${tableroAmbitoActivo}_${new Date().toISOString().slice(0, 10)}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const modulo = document.getElementById("liveFilterModulo")?.value || "Venta";
+            const cadena = document.getElementById("liveFilterCadena")?.value || "La Comer";
+            if (!pathTextEl) return;
+            pathTextEl.textContent = tableroAmbitoActivo === "Cadena"
+                ? `${tableroAnioActivo} / ${tableroAmbitoActivo} (${cadena}) / ${modulo}`
+                : `${tableroAnioActivo} / ${tableroAmbitoActivo} / ${modulo}`;
         }
 
         function escaparHTML(valor) {
