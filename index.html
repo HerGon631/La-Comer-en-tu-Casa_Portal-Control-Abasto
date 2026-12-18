@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Comer en tu Casa - Portal de Control & Abasto</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --mexican-pink: #E4007C;
-            --pink-transparent-30: rgba(228, 0, 124, 0.15);
             --pink-transparent-50: rgba(228, 0, 124, 0.3);
-            --success-bg: #e6f4ea;
-            --success-color: #137333;
-            --error-color: #c5221f;
-            --bg-color: #f8f9fa;
+            --pink-transparent-30: rgba(228, 0, 124, 0.15);
+            --bg-color: #f4f6f9;
             --card-bg: #ffffff;
             --text-color: #202124;
             --label-color: #5f6368;
+            --error-color: #c5221f;
+            --success-color: #137333;
+            --success-bg: #e6f4ea;
             --footer-text: #70757a;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -1888,12 +1888,12 @@
         async function consultarAppsScriptApi(paramsObj) {
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5000);
-                const res = await fetch(`${WEB_APP_URL}?${new URLSearchParams(paramsObj).toString()}`, { signal: controller.signal, cache: "no-store" });
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                const res = await fetch(`${WEB_APP_URL}?${new URLSearchParams(paramsObj).toString()}`, { signal: controller.signal });
                 clearTimeout(timeoutId);
                 if (res.ok) { const data = await res.json(); if (data) return data; }
             } catch (e) {}
-            return await consultarAppsScriptJsonp(paramsObj, 6000);
+            return await consultarAppsScriptJsonp(paramsObj, 10000);
         }
         async function cargarEvaluacionesNPS() {
             try {
@@ -1973,38 +1973,42 @@
         }
         function leerCacheDepartamentosUsuarios() { try { const parsed = JSON.parse(localStorage.getItem(CLAVE_CACHE_DEPTOS_USUARIOS) || "null"); return parsed ? normalizarListaDepartamentos(parsed.departments || parsed) : []; } catch (e) { return []; } }
         function guardarCacheDepartamentosUsuarios(lista) { try { localStorage.setItem(CLAVE_CACHE_DEPTOS_USUARIOS, JSON.stringify({ range: RANGO_DEPTOS_USUARIOS, updatedAt: Date.now(), departments: lista })); } catch (e) {} }
-        const DEPTOS_RESPALDO_LOCAL = Object.freeze([
-            "Abarrotes", "Alimentación", "Alimentos Preparados", "Carnes",
-            "Frutas y Verduras", "Gerencia", "Hogar", "La Comer en tu Casa",
-            "Mesa de Control", "Panadería", "Perecederos", "Pescados y Mariscos",
-            "Recursos Humanos", "Repostería", "Salchichonería", "Tortillería"
-        ]);
         async function cargarDepartamentos() {
             const enCache = leerCacheDepartamentosUsuarios();
             if (enCache.length > 0) {
                 poblarSelectDepartamentos(enCache);
-            } else {
-                poblarSelectDepartamentos(DEPTOS_RESPALDO_LOCAL);
             }
 
-            const intentos = [
-                { action: 'getDepartamentosUsuarios', sheet: 'Usuarios', range: 'G3:G1000' },
-                { action: 'getDepartamentos', sheet: 'Usuarios', range: 'G3:G1000' },
-                { action: 'getDepartments' }
-            ];
+            try {
+                let result = await consultarAppsScriptApi({
+                    action: 'getDepartamentosUsuarios',
+                    sheet: 'Usuarios',
+                    range: 'G3:G1000'
+                });
 
-            for (const params of intentos) {
-                try {
-                    const result = await consultarAppsScriptApi(params);
-                    const limpios = normalizarListaDepartamentos(
-                        (result && (result.departments || result.departamentos || result.values || result.data)) || []
-                    );
-                    if (limpios.length > 0) {
-                        guardarCacheDepartamentosUsuarios(limpios);
-                        poblarSelectDepartamentos(limpios);
-                        return;
-                    }
-                } catch (error) {}
+                let candidatos = (result && (result.departments || result.departamentos || result.values)) || [];
+                let limpios = normalizarListaDepartamentos(candidatos);
+
+                if (limpios.length === 0) {
+                    result = await consultarAppsScriptApi({
+                        action: 'getDepartments',
+                        sheet: 'Usuarios',
+                        range: 'G3:G1000'
+                    });
+                    candidatos = (result && (result.departments || result.departamentos || result.values)) || [];
+                    limpios = normalizarListaDepartamentos(candidatos);
+                }
+
+                if (limpios.length > 0) {
+                    guardarCacheDepartamentosUsuarios(limpios);
+                    poblarSelectDepartamentos(limpios);
+                } else if (enCache.length === 0) {
+                    poblarSelectDepartamentos([], "Sin departamentos en Usuarios!G3:G1000");
+                }
+            } catch (error) {
+                if (enCache.length === 0) {
+                    poblarSelectDepartamentos([], "Error al consultar Usuarios!G3:G1000");
+                }
             }
         }
 
@@ -2692,40 +2696,44 @@
         if (form) {
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const empleado = document.getElementById('empleado').value.trim();
-                const nombre = document.getElementById('nombre').value.trim();
-                const depto = document.getElementById('departamento').value;
-                if (!/^\d{9}$/.test(empleado)) {
+                const emp = document.getElementById('empleado').value.trim(), nom = document.getElementById('nombre').value.trim(), depto = selectDepartamento.value;
+                if (!/^\d{9}$/.test(emp)) {
                     mensajeAlerta.textContent = "El número de empleado debe tener exactamente 9 dígitos.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
-                if (!nombre || !depto) {
-                    mensajeAlerta.textContent = "Complete todos los campos.";
+                if (!depto) {
+                    mensajeAlerta.textContent = "Selecciona un departamento válido de la lista.";
                     mensajeAlerta.className = "mensaje error";
                     return;
                 }
                 mostrarLoader("Verificando acceso");
+                let token = 'token_' + Math.random().toString(36).substring(2) + '_' + Date.now().toString(36);
                 try {
-                    const response = await fetch(`${WEB_APP_URL}?${new URLSearchParams({ action: 'login', empleado, nombre, departamento: depto }).toString()}`);
-                    const result = await response.json();
-                    if (result.success) {
-                        const sesionObj = { empleado, nombre: result.nombre || nombre, departamento: depto, isAdmin: Boolean(result.isAdmin), sessionToken: result.sessionToken || ('token_' + Date.now() + '_' + Math.random().toString(36).substring(2)) };
+                    let json = await consultarAppsScriptApi({
+                        nombre: nom,
+                        departamento: depto,
+                        sessionToken: token
+                    });
+                    if (json && json.access) {
+                        if (Array.isArray(json.departments) && json.departments.length > 0) {
+                            poblarSelectDepartamentos(json.departments);
+                            guardarCacheDepartamentosUsuarios(departamentosDisponiblesGlobal);
+                        }
+                        const sesionObj = { empleado: emp, nombre: nom, departamento: depto, isAdmin: Boolean(json.isAdmin), sessionToken: token };
+                        if (!validarEstructuraSesion(sesionObj)) {
+                            ocultarLoader();
+                            mensajeAlerta.textContent = "Datos de sesión inválidos.";
+                            mensajeAlerta.className = "mensaje error";
+                            return;
+                        }
+                        modalAlertaLoginMostradoEnEstaCarga = false;
                         localStorage.setItem('lcc_sesion', JSON.stringify(sesionObj));
                         localStorage.setItem('lcc_active_tab_owner', tabId);
                         restablecerVistaIngresoInicial();
-                        modalAlertaLoginMostradoEnEstaCarga = false;
-                        setTimeout(() => { ocultarLoader(); verificarSesionGuardada(true); }, 600);
-                    } else {
-                        ocultarLoader();
-                        mensajeAlerta.textContent = result.message || "Credenciales inválidas.";
-                        mensajeAlerta.className = "mensaje error";
-                    }
-                } catch (error) {
-                    ocultarLoader();
-                    mensajeAlerta.textContent = "Error de conexión con el servidor.";
-                    mensajeAlerta.className = "mensaje error";
-                }
+                        verificarSesionGuardada(true); ocultarLoader();
+                    } else { ocultarLoader(); mensajeAlerta.textContent = (json && json.message) || "Acceso denegado."; mensajeAlerta.className = "mensaje error"; }
+                } catch (err) { ocultarLoader(); mensajeAlerta.textContent = "Error de conexión."; mensajeAlerta.className = "mensaje error"; }
             });
         }
     </script>
