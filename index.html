@@ -1077,7 +1077,9 @@
     </script>
 
     <script>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        }
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxu9prKnOs1HAn3T2R72srT2vBGwIpkrIuT3JVvzU73jYWLE3jd866pbswtTz6u1nhXsw/exec";
         const RANGO_DEPTOS_USUARIOS = "Usuarios!G3:G1000";
         const CLAVE_CACHE_DEPTOS_USUARIOS = "lcc_deptos_usuarios_g3_g1000";
