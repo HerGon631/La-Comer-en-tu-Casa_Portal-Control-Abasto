@@ -1061,12 +1061,13 @@
             const raw = snapshot.val();
             if (!raw) return;
             const lista = Array.isArray(raw) ? raw : Object.values(raw);
-            if (typeof normalizarListaDepartamentos === "function" && typeof poblarSelectDepartamentos === "function") {
-                const limpios = normalizarListaDepartamentos(lista);
+            window.departamentosDesdeFirebase = lista;
+            if (typeof window.normalizarListaDepartamentos === "function" && typeof window.poblarSelectDepartamentos === "function") {
+                const limpios = window.normalizarListaDepartamentos(lista);
                 if (limpios.length > 0) {
-                    poblarSelectDepartamentos(limpios);
-                    if (typeof guardarCacheDepartamentosUsuarios === "function") {
-                        guardarCacheDepartamentosUsuarios(limpios);
+                    window.poblarSelectDepartamentos(limpios);
+                    if (typeof window.guardarCacheDepartamentosUsuarios === "function") {
+                        window.guardarCacheDepartamentosUsuarios(limpios);
                     }
                 }
             }
@@ -1699,13 +1700,6 @@
                 document.body.appendChild(script);
             });
         }
-        async function consultarAppsScriptApi(paramsObj) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 10000);
-                const res = await fetch(`${WEB_APP_URL}?${new URLSearchParams(paramsObj).toString()}`, { signal: controller.signal });
-                clearTimeout(timeoutId);
-                if (res.ok) { const data = await res.json(); if (data) return data; }
         async function consultarAppsScriptApi(paramsObj, timeoutMs = 4500) {
             return await consultarAppsScriptJsonp(paramsObj, timeoutMs);
         }
@@ -1802,6 +1796,15 @@
             "Recursos Humanos", "Repostería", "Salchichonería", "Tortillería"
         ];
         async function cargarDepartamentos() {
+            if (Array.isArray(window.departamentosDesdeFirebase) && window.departamentosDesdeFirebase.length > 0) {
+                const limpiosFb = normalizarListaDepartamentos(window.departamentosDesdeFirebase);
+                if (limpiosFb.length > 0) {
+                    poblarSelectDepartamentos(limpiosFb);
+                    guardarCacheDepartamentosUsuarios(limpiosFb);
+                    return;
+                }
+            }
+
             const enCache = leerCacheDepartamentosUsuarios();
             if (enCache.length > 0) {
                 poblarSelectDepartamentos(enCache);
